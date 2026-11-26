@@ -8,14 +8,16 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts/check-url-shape.mjs",
     "postbuild": "node scripts/build-id.mjs && node scripts/check-links.mjs && node scripts/check-anchors.mjs && node scripts/check-dist-content.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
     "check:links": "node scripts/check-links.mjs",
     "check:voz": "node scripts/check-voz.mjs",
-    "check:anchors": "node scripts/check-anchors.mjs"
+    "check:anchors": "node scripts/check-anchors.mjs",
+    "check:url-shape": "node scripts/check-url-shape.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.8",
