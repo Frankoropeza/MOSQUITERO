@@ -18,7 +18,7 @@
 // direcciones, precios, reseñas ni clientes inventados).
 // ============================================================================
 
-import { anchorText } from './anchors'; // anchors de palabra clave (Ahrefs 2026-09-28) para NAV.
+import { anchorText } from './anchors'; // anchors de palabra clave (el estudio de keywords 2026-09-28) para NAV.
 
 // ── SITE — identidad de marca + SEO + organización + negocio local ───────────
 export const SITE = {
@@ -171,9 +171,9 @@ export const SITE = {
 // kw1 = principal (va primero, sobrevive el truncado) · kw2 = secundaria ·
 // kw3 = variante/long-tail. Title: "kw1 | kw2 | kw3" ≤60, sin marca ni relleno.
 // Description: abre con kw1, teje kw2/kw3 natural, 140–160 chars.
-// Tripleta validada con Ahrefs (México) el 2026-09-28: ver OBSIDIAN/OrigenLab/Proyectos/MOSQUITERO.
+// Tripleta validada con el estudio de keywords (México) el 2026-09-28: ver OBSIDIAN/OrigenLab/Proyectos/MOSQUITERO.
 export const KEYWORDS = [
-  'mosquiteros para ventanas', // kw1 · principal — 2,700/mes + «mosquitero para ventana» 3,800 (Ahrefs MX, 2026-09-28)
+  'mosquiteros para ventanas', // kw1 · principal — 2,700/mes + «mosquitero para ventana» 3,800 (estudio de keywords, 2026-09-28)
   'mosquiteros a medida', // kw2 · diferenciador del negocio (volumen bajo, intención de compra)
   'mosquiteros para puertas', // kw3 · 1,300 + «mosquitero para puerta» 2,600; página propia /mosquiteros/para-puertas/
 ] as const;

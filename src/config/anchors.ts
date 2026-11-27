@@ -1,4 +1,4 @@
-// Anchors SEO — Ahrefs Keywords Explorer, México, 2026-09-28.
+// Anchors SEO — el estudio de keywords Keywords Explorer, México, 2026-09-28.
 // Regla: una keyword principal por URL, sin canibalizar. Los volúmenes son MX/mes.
 
 export const ANCHORS: Record<string, { kw: string; variantes: readonly string[] }> = {
@@ -33,7 +33,7 @@ export const ANCHORS: Record<string, { kw: string; variantes: readonly string[] 
   '/blog/por-que-mosquiteros-a-medida/': { kw: 'Por qué un mosquitero a medida', variantes: [] },
   '/blog/que-preguntar-antes-de-contratar-mosquiteros/': { kw: 'Qué preguntar antes de contratar mosquiteros', variantes: [] },
   '/blog/como-trabajamos-de-la-medida-a-la-instalacion/': { kw: 'Cómo fabricamos e instalamos mosquiteros', variantes: [] },
-  // ── Tanda K (2026-09-28): 32 artículos. kw = keyword objetivo del brief (Ahrefs MX). ──
+  // ── Tanda K (2026-09-28): 32 artículos. kw = keyword objetivo del brief (estudio de keywords). ──
   '/blog/zancudos-grandes-son-peligrosos/': { kw: 'Zancudos grandes', variantes: ['¿Los zancudos grandes pican?'] }, // 1,400 (variantes: 200)
   '/blog/tipos-de-zancudos-en-mexico/': { kw: 'Tipos de zancudos', variantes: ['Zancudos en México'] }, // 300
   '/blog/como-eliminar-zancudos-del-cuarto/': { kw: 'Cómo eliminar zancudos del cuarto', variantes: ['Cómo ahuyentar zancudos'] }, // 350 (variantes: 300)

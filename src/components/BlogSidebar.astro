@@ -28,7 +28,7 @@ const catalogo = PRODUCT_CATEGORIES.flatMap((categoria) => {
   const referencia = precio?.ventana ?? precio?.puerta;
   return referencia === undefined || referencia === null ? [] : [{ ...categoria, precio: referencia }];
 });
-// Orden por volumen de búsqueda (Ahrefs): primero las categorías con más demanda.
+// Orden por volumen de búsqueda (el estudio de keywords): primero las categorías con más demanda.
 const rango = (href: string) => { const i = (PRIORIDAD_ENLACES as readonly string[]).indexOf(href); return i === -1 ? 99 : i; };
 catalogo.sort((a, b) => rango(a.href) - rango(b.href));
 const waLink = waUrl(waMessage);
