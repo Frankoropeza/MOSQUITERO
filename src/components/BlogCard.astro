@@ -1,4 +1,5 @@
 ---
+import { imagenDeArticulo } from '@lib/lectura';
 import { anchorText } from '@config/anchors';
 // BlogCard.astro — Tarjeta de artículo para los listados del blog (/blog, categoría, tag).
 // ============================================================================
@@ -39,11 +40,7 @@ interface Props {
   minutos?: number;
   /** El contexto de la página decide la jerarquía del título. */
   headingLevel?: 2 | 3;
-  /**
-   * Índice en el listado. Las 2 primeras imágenes cargan eager (están sobre el
-   * pliegue → candidatas a LCP); el resto lazy. Sin esto, o se penaliza el LCP
-   * (todo lazy) o se descargan 12 imágenes de golpe (todo eager).
-   */
+  /** Solo la primera imagen del listado tiene prioridad alta. */
   index?: number;
 }
 
@@ -62,7 +59,8 @@ const {
   index = 0,
 } = Astro.props;
 
-const eager = index < 2;
+const eager = index === 0;
+const src = imagenDeArticulo(image);
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const isCard = variant === 'card';
 const isLead = variant === 'lead';
@@ -75,12 +73,12 @@ const fechaCorta = pubDate.toLocaleDateString('es-MX', { day: 'numeric', month: 
   <a class="bcard__link" href={href}>
     <div class="bcard__media">
       <img
-        src={image}
+        src={src}
         alt={imageAlt ?? title}
         width={featured ? 1200 : 600}
         height={featured ? 675 : 338}
         loading={eager ? 'eager' : 'lazy'}
-        fetchpriority={eager ? 'high' : 'auto'}
+        fetchpriority={eager ? 'high' : undefined}
         decoding="async"
       />
     </div>
@@ -108,12 +106,12 @@ const fechaCorta = pubDate.toLocaleDateString('es-MX', { day: 'numeric', month: 
   <a class="bcard__link" href={href}>
     <div class="bcard__media">
       <img
-        src={image}
+        src={src}
         alt={imageAlt ?? title}
         width={isLead ? 1200 : 600}
         height={isLead ? 750 : 450}
-        loading={isLead || eager ? 'eager' : 'lazy'}
-        fetchpriority={isLead || eager ? 'high' : 'auto'}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
         decoding="async"
       />
     </div>

@@ -335,7 +335,7 @@ const faqs: { question: string; answer: string }[] = [
         ]}
       />
       <ol class="pasos">
-        {proceso.map((e, i) => (
+        {proceso.map((e) => (
           <li class="paso">
             <div class="paso__media">
               <img
@@ -343,7 +343,7 @@ const faqs: { question: string; answer: string }[] = [
                 alt={e.alt}
                 width="800"
                 height="600"
-                loading={i === 0 ? "eager" : "lazy"}
+                loading="lazy"
                 decoding="async"
                 class="paso__img"
               />
