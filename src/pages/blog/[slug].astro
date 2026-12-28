@@ -18,6 +18,8 @@
 // ============================================================================
 import type { GetStaticPaths } from "astro";
 import { getCollection, getEntry, render } from "astro:content";
+import Prosa from "@components/Prosa.astro";
+import { anchorText } from "@config/anchors";
 import ArticleLayout from "@layouts/ArticleLayout.astro";
 import { minutosLectura } from "@lib/lectura";
 
@@ -50,6 +52,22 @@ const relacionados = (
     }),
   )
 ).filter((r): r is { label: string; href: string; description: string } => r !== null);
+const publicados = await getCollection("articulos", ({data}) => !data.draft);
+const candidatos = publicados.filter(entry => entry.id !== post.id).sort((a,b) =>
+  Number(b.data.category === post.data.category) - Number(a.data.category === post.data.category) || a.id.localeCompare(b.id));
+for (const entry of candidatos) {
+  if (relacionados.length >= 4) break;
+  const href = `/blog/${entry.id}/`;
+  if (!relacionados.some(item => item.href === href)) relacionados.push({href,label:entry.data.title,description:entry.data.description});
+}
+const servicios = (post.data.relatedServices ?? []).map(ref => {
+  const href = `/servicios/${ref.id}/`;
+  return {label:anchorText(href), href};
+});
+const argumento = (post.body ?? "").split(/\n\s*\n/).map(p => p.trim())
+  .filter(p => p && !/^[#<>!|*-]/.test(p)).slice(0,2)
+  .map(p => p.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`]/g, "").replace(/\s+/g," "));
+
 ---
 
 <ArticleLayout
@@ -67,7 +85,9 @@ const relacionados = (
   faqs={post.data.faqs}
   showReferencePrices={post.data.showReferencePrices}
   minutos={minutosLectura(post.body)}
-  related={relacionados}
+  related={relacionados.slice(0,4)}
+  servicios={servicios}
+  argumento={argumento}
 >
-  <Content />
+  <Prosa contenido={Content} />
 </ArticleLayout>

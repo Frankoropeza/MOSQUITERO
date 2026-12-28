@@ -1,0 +1,38 @@
+---
+// ============================================================================
+// Prosa.astro — render ÚNICO del cuerpo Markdown/MDX de cualquier colección.
+// ----------------------------------------------------------------------------
+// Uso en toda página que pinte el cuerpo de una entrada:
+//
+//     const { Content } = await render(entrada)
+//     <Prosa contenido={Content} />
+//
+// POR QUÉ existe: el mapa de componentes (`components={{ img }}`) estaba escrito
+// a mano en la ruta del blog y SOLO ahí. Productos, servicios y zonas pintaban
+// `<Content />` desnudo, así que una imagen escrita en Markdown dentro de una
+// ficha salía sin width/height: salto de maquetación (CLS) y fallo de check-seo
+// (seo-img). El mismo Markdown daba resultados distintos según la colección.
+//
+// REGLA: el mapa se amplía AQUÍ, nunca en una página. Lo que no esté en el mapa
+// sale con el HTML por defecto de Sätteri y lo estiliza `.prosa`
+// (src/styles/typography.css, DIS-23).
+// ============================================================================
+import ImagenProsa from './ImagenProsa.astro'
+import TablaProsa from './TablaProsa.astro'
+import ElementoListaProsa from './ElementoListaProsa.astro'
+
+interface Props {
+  /** El `Content` que devuelve `render(entrada)` de astro:content. */
+  contenido: any
+}
+const { contenido: Contenido } = Astro.props
+
+const COMPONENTES = {
+  // `![alt](/images/…)` → imagen con las dimensiones reales del archivo.
+  img: ImagenProsa,
+  table: TablaProsa,
+  li: ElementoListaProsa,
+}
+---
+
+<Contenido components={COMPONENTES} />

@@ -34,8 +34,9 @@
 // ============================================================================
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
+import SectionMenu from "@components/SectionMenu.astro";
+import Hero from "@components/Hero.astro";
 import PageLayout from "@layouts/PageLayout.astro";
-import SectionHeading from "@components/SectionHeading.astro";
 import QuoteForm from "@components/QuoteForm.astro";
 import { COVERAGE_STATES, SERVICES, CONTACT, WA_MESSAGES, waUrl, servicioHref } from "@config/site";
 import { anchorText } from '@config/anchors';
@@ -67,20 +68,15 @@ const esOperativo = zona.type === "operativo";
   ]}
   schemaData={{ areaServed: [zona.label] }}
 >
-  <section class="section">
-    <div class="container">
-      {/* as="h1": página sin <Hero>. */}
-      <SectionHeading
-        as="h1"
-        eyebrow="Cobertura"
-        title={`Mosquiteros en ${zona.label}`}
-        body={[
+  <Hero badge="Cobertura" title="Mosquiteros en" accent={zona.label} subtitle={description} descRight={[
           esOperativo
             ? `Atendemos ${zona.label} completo: vamos a tu domicilio, medimos el vano, fabricamos la pieza a esas dimensiones exactas y volvemos a instalarla. No hay que llevar nada a ningún lado.`
             : `Atendemos buena parte del ${zona.label}. Como es un área grande, confírmanos tu ubicación antes de cotizar: te decimos en el momento si llegamos, sin hacerte perder el tiempo.`,
           "Trabajamos ventanas y puertas de cualquier tipo. Si ya tienes mosquiteros y solo se rompió la malla, también los reparamos: cuando el marco aguanta, se cambia solo la tela.",
-        ]}
-      />
+        ]} />
+  <SectionMenu />
+  <section class="section">
+    <div class="container">
 
       <div class="zona-grid">
         <div class="zona-col">
@@ -109,15 +105,6 @@ const esOperativo = zona.type === "operativo";
           </a>
           <p class="zona-tel">O llámanos al {CONTACT.phone} · {CONTACT.hours.display}</p>
         </div>
-
-        <div class="zona-col">
-          <QuoteForm
-            as="h2"
-            eyebrow="Cotización"
-            title={`Cotiza tu mosquitero en ${zona.label}`}
-            desc="Déjanos tus datos y te contactamos con el precio por pieza."
-          />
-        </div>
       </div>
 
       <nav class="otras" aria-label="Otras zonas">
@@ -126,13 +113,24 @@ const esOperativo = zona.type === "operativo";
           {COVERAGE_STATES.filter((z) => z.slug !== zona.slug).map((z) => (
             <li><a href={`/cobertura/${z.slug}/`} class="otras__link">Mosquiteros en {z.label}</a></li>
           ))}
+          <li><a href="/cobertura/" class="otras__link otras__link--all">{anchorText('/cobertura/')}</a></li>
+        </ul>
+      </nav>
+      <nav class="otras" aria-label="Mosquiteros por abertura">
+        <h2 class="otras__titulo">Mosquiteros por abertura</h2>
+        <ul class="otras__list">
           <li><a href="/mosquiteros/para-puertas/" class="otras__link">{anchorText('/mosquiteros/para-puertas/')}</a></li>
           <li><a href="/mosquiteros/para-ventanas-de-aluminio/" class="otras__link">{anchorText('/mosquiteros/para-ventanas-de-aluminio/')}</a></li>
-          <li><a href="/cobertura/" class="otras__link otras__link--all">{anchorText('/cobertura/')}</a></li>
         </ul>
       </nav>
     </div>
   </section>
+<QuoteForm slot="formulario"
+            as="h2"
+            eyebrow="Cotización"
+            title={`Cotiza tu mosquitero en ${zona.label}`}
+            desc="Déjanos tus datos y te contactamos con el precio por pieza."
+          />
 </PageLayout>
 
 <style>
@@ -152,7 +150,7 @@ const esOperativo = zona.type === "operativo";
     flex-shrink: 0; display: grid; place-items: center;
     width: 22px; height: 22px; margin-top: 2px;
     border-radius: var(--radius-full);
-    background: rgba(var(--c-primary-rgb), .1); color: var(--c-primary);
+    background: color-mix(in oklab, var(--c-primary) 10%, transparent); color: var(--c-primary);
   }
   .servicio__body { display: flex; flex-direction: column; gap: 1px; }
   .servicio__label { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--c-ink); }
@@ -194,7 +192,7 @@ const esOperativo = zona.type === "operativo";
   .otras__link--all { color: var(--c-primary); font-weight: var(--weight-semibold); }
 
   @media (min-width: 768px) {
-    .section { padding: var(--sp-10) 0; }
-    .zona-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; }
+
+    .zona-grid { grid-template-columns: 1fr; gap: var(--sp-8); align-items: start; }
   }
 </style>

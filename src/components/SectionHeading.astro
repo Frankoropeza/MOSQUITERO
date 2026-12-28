@@ -185,7 +185,7 @@ if (layout === 'simple' && body.length > 0) {
      recalcula sola. Se pueden sobreescribir por instancia desde la página.
      ========================================================================== */
   .sech {
-    --sech-title-size: clamp(2rem, 1.15rem + 2.9vw, 3.25rem);  /* display del H2 */
+    --sech-title-size: var(--text-fluid-32-52);  /* display del H2 */
     --sech-title-lh: 1.05;                                      /* display = leading corto */
     --sech-body-size: 1.0625rem;                                /* párrafos col. 2 */
     --sech-body-lh: 1.7;                                        /* lectura cómoda */
@@ -258,7 +258,7 @@ if (layout === 'simple' && body.length > 0) {
   .sech--duo {
     display: grid;
     grid-template-columns: 5fr 7fr;
-    column-gap: clamp(2rem, 5vw, 4.5rem);
+    column-gap: var(--space-fluid-32-64);
     align-items: center;                     /* ← las 2 columnas, centradas entre sí */
     border-top: 1px solid var(--sech-rule);  /* la regla editorial */
     padding-top: var(--sp-5, 1.5rem);
@@ -269,7 +269,7 @@ if (layout === 'simple' && body.length > 0) {
   .sech--duo .sech__body {
     /* Filete vertical: refuerza que son DOS columnas, no un párrafo suelto. */
     border-left: 1px solid var(--sech-rule);
-    padding-left: clamp(1.25rem, 2.5vw, 2.25rem);
+    padding-left: var(--space-fluid-20-32);
   }
 
   .sech__body { display: flex; flex-direction: column; gap: var(--sp-4, 1rem); }

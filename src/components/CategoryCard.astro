@@ -1,4 +1,5 @@
 ---
+import Img from "./Img.astro";
 // ============================================================================
 // CategoryCard.astro — Tarjeta de categoría para la vitrina de la home.
 // ----------------------------------------------------------------------------
@@ -60,23 +61,18 @@ const {
   blurb,
   subcategories = [],
   ctaLabel = anchorText(href),
-  index = 99,
   precio,
   variant,
 } = Astro.props;
-const eager = index < 4; // las 4 primeras tarjetas (1.ª fila) cargan imagen sin lazy.
 ---
 
 <article class:list={["ccard", { "ccard--wide": variant === "wide" }]}>
   {image && (
     <a class="ccard__media-link" href={href} tabindex="-1" aria-hidden="true">
       <div class="ccard__media">
-        <img
+        <Img uso="tarjeta"
           src={image}
           alt={imageAlt ?? label}
-          width="640" height="400"
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
           class="ccard__img"
         />
         <span class="ccard__overlay" aria-hidden="true"></span>
@@ -179,7 +175,7 @@ const eager = index < 4; // las 4 primeras tarjetas (1.ª fila) cargan imagen si
   }
   .ccard__sub:hover, .ccard__sub:focus-visible {
     color: var(--c-primary); background: var(--c-accent); border-color: var(--c-accent);
-    outline: none;
+    outline: 2px solid transparent;
   }
   .ccard__sub:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
 

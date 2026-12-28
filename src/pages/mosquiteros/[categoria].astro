@@ -1,4 +1,5 @@
 ---
+import Img from "@components/Img.astro";
 // ============================================================================
 // mosquiteros/[categoria].astro — FICHA DE TIPO (L4). Ruta: /mosquiteros/<slug>
 // ----------------------------------------------------------------------------
@@ -73,7 +74,7 @@ import {
   servicioHref,
   zonaHref,
 } from "@config/site";
-import { navIcon } from "@config/nav-icons";
+import IconoFicha from "@components/IconoFicha.astro";
 import "../../styles/ficha.css";
 import { anchorText, PRIORIDAD_ENLACES } from '@config/anchors';
 
@@ -196,6 +197,7 @@ const menuCta = { label: "Cotizar por WhatsApp", href: waUrl(waMsg), sub: "Mánd
       SIN `ctas`: regla canónica «el hero presenta, la franja convierte» — el CTA
       va en el SectionMenu de abajo, igual que en la home. */}
   <Hero
+    badge="Mosquiteros a medida"
     title={heroTitle}
     accent={heroAccent}
     subtitle={heroSubtitle}
@@ -211,19 +213,15 @@ const menuCta = { label: "Cotizar por WhatsApp", href: waUrl(waMsg), sub: "Mánd
       <div class="ficha">
         <article class="ficha__main">
           <figure class="galeria">
-            <img
+            <Img uso="galeria"
               src={afondo.gallery.main.src}
               alt={afondo.gallery.main.alt}
-              width="800"
-              height="600"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
+              priority
               class="galeria__main"
             />
             <div class="galeria__thumbs">
               {afondo.gallery.thumbs.map((t) => (
-                <img src={t.src} alt={t.alt} width="400" height="300" loading="lazy" decoding="async" class="galeria__thumb" />
+                <Img uso="galeria" src={t.src} alt={t.alt} class="galeria__thumb" />
               ))}
             </div>
           </figure>
@@ -231,7 +229,7 @@ const menuCta = { label: "Cotizar por WhatsApp", href: waUrl(waMsg), sub: "Mánd
           {/* ── Cómo funciona ── */}
           <section class="bloque" id="como-funciona">
             <h2 class="bloque__h2">
-              <span class="bloque__icon" aria-hidden="true"><Fragment set:html={navIcon(cat.icon)} /></span>
+              <IconoFicha class="bloque__icon" nombre={cat.icon} />
               {esAccesorios ? "Cómo funciona" : `Cómo funciona el mosquitero ${singular}`}
             </h2>
             {ficha.comoFunciona.map((p) => <p class="bloque__p">{p}</p>)}
@@ -448,7 +446,7 @@ const menuCta = { label: "Cotizar por WhatsApp", href: waUrl(waMsg), sub: "Mánd
                   {SERVICES.map((s) => (
                     <li>
                       <a href={servicioHref(s.id)} class="enlace">
-                        <span class="enlace__icon" aria-hidden="true"><Fragment set:html={navIcon(s.id)} /></span>
+                        <IconoFicha class="enlace__icon" nombre={s.id} />
                         <span class="enlace__txt">{anchorText(servicioHref(s.id))}</span>
                       </a>
                     </li>
@@ -497,7 +495,7 @@ const menuCta = { label: "Cotizar por WhatsApp", href: waUrl(waMsg), sub: "Mánd
           {otros.map((c) => (
             <li>
               <a href={c.href} class="otros-l4__card">
-                <span class="otros-l4__icon" aria-hidden="true"><Fragment set:html={navIcon(c.icon)} /></span>
+                <IconoFicha class="otros-l4__icon" nombre={c.icon} />
                 <span class="otros-l4__body">
                   <span class="otros-l4__label">{anchorText(c.href)}</span>
                   <span class="otros-l4__desc">{c.desc}</span>

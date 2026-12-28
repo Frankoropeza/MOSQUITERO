@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import { COVERAGE_STATES } from "@config/site";
+import CategoryCard from "@components/CategoryCard.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+
+const zonas = await getCollection("zonas");
+---
+<section class="section section--surface">
+  <div class="container">
+    <SectionHeading eyebrow="Cobertura" title="Medición e instalación por zona" body={[
+      "La visita empieza con tu ubicación. En la Ciudad de México atendemos todas las alcaldías y en el Estado de México confirmamos el municipio antes de agendar.",
+      "Indícanos también si se trata de una pieza nueva o de cambiar la malla de un mosquitero que ya tienes.",
+    ]} />
+    <ul class="reticula reticula--par" role="list">
+      {COVERAGE_STATES.map(z => {
+        const { gallery, blurb } = zonas.find(entry => entry.data.id === z.slug)!.data;
+        return <li><CategoryCard label={`Mosquiteros en ${z.label}`} href={`/cobertura/${z.slug}/`}
+          image={gallery.main.src} imageAlt={gallery.main.alt} blurb={blurb} /></li>;
+      })}
+    </ul>
+  </div>
+</section>

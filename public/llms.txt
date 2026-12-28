@@ -32,8 +32,9 @@ Servicios:
 
 ## Páginas clave
 - [Inicio](https://mosquitero.mx/): mosquiteros a medida para ventanas y puertas
-- [Catálogo de mosquiteros](https://mosquitero.mx/mosquiteros/): los 7 tipos disponibles
+- [Catálogo de mosquiteros](https://mosquitero.mx/mosquiteros/): seis tipos de mosquitero y accesorios
 - [Mosquiteros para puertas](https://mosquitero.mx/mosquiteros/para-puertas/): opciones según el tipo de acceso
+- [Ventanas de aluminio](https://mosquitero.mx/mosquiteros/para-ventanas-de-aluminio/): opciones según el tipo de apertura
 - [Enrollables](https://mosquitero.mx/mosquiteros/enrollables/): mosquitero retráctil para uso frecuente
 - [Corredizos](https://mosquitero.mx/mosquiteros/corredizos/): para ventanas y puertas corredizas
 - [Plisados](https://mosquitero.mx/mosquiteros/plisados/): para vanos amplios y puertas de cristal

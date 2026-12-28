@@ -4,11 +4,7 @@
    El bloque "PUENTE DE ALIAS" mapea nombres heredados (MESECI --color-*, --space-*) al canónico
    para que los componentes extraídos rendericen sin reescritura. Migrar a nombres canónicos es deuda de roadmap. */
 
-/* ── Fuentes self-hosted — 2026-09-28 · rediseño «Ronnsquare adaptado» ─────────
-   Títulos/UI: Space Grotesk (variable 300–700, SIL OFL 1.1, subset latin).
-   Texto: Gambetta 400/400i/500/600 (Indian Type Foundry, Fontshare Free Font
-   License: uso comercial y web permitido, self-hosting incluido).
-   Sustituyen a Outfit + Inter. No añadir más pesos sin medir peso de página. */
+/* Fuentes variables autohospedadas. */
 @font-face {
   font-family: 'Space Grotesk';
   font-style: normal;
@@ -17,12 +13,53 @@
   src: url('/fonts/spacegrotesk-latin-wght.woff2') format('woff2-variations'), url('/fonts/spacegrotesk-latin-wght.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face { font-family: 'Gambetta'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/gambetta-400.woff2') format('woff2'); }
-@font-face { font-family: 'Gambetta'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/gambetta-400-italic.woff2') format('woff2'); }
-@font-face { font-family: 'Gambetta'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/gambetta-500.woff2') format('woff2'); }
-@font-face { font-family: 'Gambetta'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/gambetta-600.woff2') format('woff2'); }
+
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-italic.woff2') format('woff2');
+}
 
 :root {
+  /* ---------- ESPACIO FLUIDO (generado: scripts/escala-fluida.mjs) ----------
+     Cada token va de su mínimo (a 768 px de ancho) a su máximo (a 1440 px) en
+     línea recta. El nombre es el rango en px. NO editar a mano: cambia RANGOS
+     en el script y vuelve a emitir (node scripts/escala-fluida.mjs --emit). */
+  --space-fluid-16-32: clamp(1rem, -0.1429rem + 2.381vi, 2rem);
+  --space-fluid-20-32: clamp(1.25rem, 0.3929rem + 1.7857vi, 2rem);
+  --space-fluid-24-36: clamp(1.5rem, 0.6429rem + 1.7857vi, 2.25rem);
+  --space-fluid-24-72: clamp(1.5rem, -1.9286rem + 7.1429vi, 4.5rem);
+  --space-fluid-32-56: clamp(2rem, 0.2857rem + 3.5714vi, 3.5rem);
+  --space-fluid-32-64: clamp(2rem, -0.2857rem + 4.7619vi, 4rem);
+  --space-fluid-32-80: clamp(2rem, -1.4286rem + 7.1429vi, 5rem);
+  --space-fluid-40-52: clamp(2.5rem, 1.6429rem + 1.7857vi, 3.25rem);
+  --space-fluid-40-64: clamp(2.5rem, 0.7857rem + 3.5714vi, 4rem);
+  --space-fluid-40-80: clamp(2.5rem, -0.3571rem + 5.9524vi, 5rem);
+  --space-fluid-48-80: clamp(3rem, 0.7143rem + 4.7619vi, 5rem);
+  --space-fluid-56-96: clamp(3.5rem, 0.6429rem + 5.9524vi, 6rem);
+
+  /* ---------- TIPO FLUIDO (generado: scripts/escala-fluida.mjs) -------------
+     Seis tamaños y nada más: del h1 del hero al h3 de un artículo. Misma curva
+     que el espacio, mismo criterio de nombre. Un titular que no entre en uno de
+     estos seis no necesita un tamaño nuevo: necesita otra jerarquía. */
+  --text-fluid-40-68: clamp(2.5rem, 0.5rem + 4.1667vi, 4.25rem);
+  --text-fluid-32-52: clamp(2rem, 0.5714rem + 2.9762vi, 3.25rem);
+  --text-fluid-30-48: clamp(1.875rem, 0.5893rem + 2.6786vi, 3rem);
+  --text-fluid-26-34: clamp(1.625rem, 1.0536rem + 1.1905vi, 2.125rem);
+  --text-fluid-22-30: clamp(1.375rem, 0.8036rem + 1.1905vi, 1.875rem);
+  --text-fluid-20-26: clamp(1.25rem, 0.8214rem + 0.8929vi, 1.625rem);
+
+  color-scheme: light;
+  --space-fluid-section: var(--space-fluid-32-64);
   /* ---------- COLOR — sistema «Ronnsquare adaptado» (2026-09-28) ----------
      Tres colores hacen todo el trabajo, como en la referencia:
        · LINO   (--c-bg)      fondo cálido claro de casi todo el sitio
@@ -38,8 +75,6 @@
   --c-primary-dark: #0b130e;
   --c-accent: #bfe6cd;           /* menta */
   --c-accent-strong: #9fd8b5;    /* menta en hover de botón */
-  /* Canal RGB del primario para rgba(var(--c-primary-rgb), a). #15231b = 21,35,27. */
-  --c-primary-rgb: 21, 35, 27;
 
   /* ---------- COLOR (tinta / neutros) ---------- */
   --c-ink: #15231b;              /* texto principal (tinta) */
@@ -59,23 +94,23 @@
   /* ---------- TIPOGRAFÍA ---------- */
   --font-heading: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-ui: var(--font-heading);   /* botones, etiquetas, eyebrows, nav de acción */
-  --font-body: 'Gambetta', Georgia, 'Times New Roman', serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
 
   /* Títulos al estilo de la referencia: grotesca en MAYÚSCULAS, bold, interlineado apretado */
   --heading-transform: uppercase;
   --heading-weight: 700;
   --heading-leading: 1.02;
   --heading-tracking: -0.01em;
-  --text-display: clamp(2.35rem, 1.1rem + 4.4vw, 4.5rem);   /* H1 del hero */
-  --text-section: clamp(2.1rem, 0.9rem + 4.4vw, 4.75rem);   /* H2 de sección */
-  --text-card: clamp(1.2rem, 1rem + .7vw, 1.55rem);         /* H3 de tarjeta/bloque */
-  --text-body: 1.0625rem;                                   /* 17px: Gambetta pide un punto más que Inter */
+  --text-display: var(--text-fluid-40-68);   /* H1 del hero */
+  --text-section: var(--text-fluid-32-52);   /* H2 de sección */
+  --text-card: var(--text-fluid-20-26);         /* H3 de tarjeta/bloque */
+  --text-body: 1.0625rem;                                   /* 17px: texto de lectura */
 
-  --text-xs: .75rem;   --text-sm: .875rem;  --text-base: 1rem;
+  --text-xs: .875rem;   --text-sm: .875rem;  --text-base: 1rem;
   --text-lg: 1.125rem; --text-xl: 1.25rem;  --text-2xl: 1.5rem;
   --text-3xl: 1.875rem; --text-4xl: 2.25rem;
-  --text-fluid-3xl: clamp(1.6rem, 1.1rem + 2.2vw, 2.25rem);
-  --text-fluid-4xl: clamp(2rem, 1.3rem + 3vw, 3rem);
+  --text-fluid-3xl: var(--text-fluid-26-34);
+  --text-fluid-4xl: var(--text-fluid-30-48);
 
   --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600;
   --weight-bold: 700; --weight-black: 800;
@@ -93,9 +128,9 @@
   /* ---------- LAYOUT ---------- */
   --container-max: 90%;          /* Ancho del sitio = 90% del viewport, centrado con margin-inline:auto → gutters ~5% izq/der. %-based (antes 1200px fijo). */
   --container-prose: 720px;      /* Ancho de lectura (prose en artículos). Se mantiene en px por legibilidad (line-length); NO es el ancho del sitio. */
-  --container-px: clamp(1rem, 4vw, 2rem);  /* Padding interior dentro del 90%. */
+  --container-px: var(--space-fluid-16-32);  /* Padding interior dentro del 90%. */
   /* Padding vertical estándar de sección (RelatedLinks/FAQAccordion). */
-  --section-py: clamp(3rem, 6vw, 5rem);
+  --section-py: var(--space-fluid-48-80);
 
   /* ---------- CHROME (topbar + header) ----------
      FUENTE ÚNICA de las alturas del chrome. Header.astro y TopBar.astro LEEN
@@ -163,18 +198,18 @@
   /* ============ PUENTE DE ALIAS (heredados → canónico) ============ */
   /* Permite que componentes extraídos de MESECI/otros funcionen sin reescritura. */
   --color-red: var(--c-primary);
-  --color-red-dark: var(--c-primary-dark);
-  --color-red-light: var(--c-primary-light);
+
+
   --color-primary: var(--c-primary);
   --color-accent: var(--c-accent);
   --color-text-muted: var(--c-muted);
   --text-muted: var(--c-muted);
   --color-border: var(--c-border);
   --color-surface: var(--c-surface);
-  --color-gray-50: #f5eee1; --color-gray-100: #ede5d6; --color-gray-200: #d8cfbe;
-  --color-gray-400: #9ca3af; --color-gray-500: #6b7280;
-  --color-gray-700: #374151; --color-gray-900: #111827;
-  --space-1: var(--sp-1); --space-2: var(--sp-2); --space-3: var(--sp-3);
+  --color-gray-50: #f5eee1; --color-gray-100: #ede5d6;
+
+   --color-gray-900: #111827;
+   --space-2: var(--sp-2); --space-3: var(--sp-3);
   --space-4: var(--sp-4); --space-5: var(--sp-5); --space-6: var(--sp-6);
   --space-8: var(--sp-8); --space-10: var(--sp-10); --space-12: var(--sp-12);
   --ft-accent: var(--font-heading); --ft-text: var(--font-body); --ft-border: var(--c-border);
@@ -207,6 +242,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+:where(img) { height: auto; }
 img, picture, video, canvas { max-width: 100%; }
 
 /* Accesibilidad: respeta "reducir movimiento" del SO.
@@ -226,3 +262,6 @@ img, picture, video, canvas { max-width: 100%; }
     scroll-behavior: auto !important;
   }
 }
+
+html { scrollbar-gutter: stable; }
+a, button, input, select, textarea, summary { touch-action: manipulation; }

@@ -1,0 +1,33 @@
+---
+import {getCollection} from "astro:content";
+import {anchorText} from "@config/anchors";
+import SectionHeading from "@components/SectionHeading.astro";
+import CategoryDetail from "@components/CategoryDetail.astro";
+const showcaseHome = (await getCollection("productos"))
+  .sort((a, b) => a.data.order - b.data.order)
+
+  .map((entry) => entry.data);
+---
+<section class="section"><div class="container"><SectionHeading eyebrow="Mecanismos" title="Las familias de mosquiteros a fondo" body={[
+      "Cada mecanismo necesita un espacio distinto para abrir, correr o guardar la tela. Las fotografías muestran cómo queda la pieza en el marco.",
+      "En la ficha de cada familia puedes revisar el tipo de apertura y las condiciones de instalación antes de elegir.",
+    ]} /><div class="afondo bandas-alternas">
+        {showcaseHome.map((cat) => (
+          <CategoryDetail
+            id={`afondo-${cat.category}`}
+            as="h3"
+            eyebrow="El tipo a fondo"
+            title={cat.label}
+            body={cat.body}
+            points={cat.points}
+            gallery={cat.gallery}
+            cta={{ label: anchorText(cat.href), href: cat.href }}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+<style>
+ .afondo { margin-top:var(--space-fluid-56-96); }
+</style>

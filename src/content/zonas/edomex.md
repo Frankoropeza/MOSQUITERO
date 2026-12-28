@@ -12,7 +12,7 @@ gallery:
     - src: /images/zonas/edomex-3.webp
       alt: Medición a domicilio de una ventana en el Estado de México
 body:
-  - "El Estado de México no es una zona: son 125 municipios repartidos en un área enorme, desde los que pegan con la ciudad hasta los que están a dos horas. Por eso aquí no decimos \"cubrimos Edomex\" y ya. Depende de dónde estés exactamente."
+  - "El Estado de México no es una zona: son 125 municipios repartidos en un área enorme, desde los que pegan con la ciudad hasta los que están a dos horas. Por eso aquí no decimos «cubrimos Edomex» y ya. Depende de dónde estés exactamente."
   - "Lo que sí podemos prometer es una respuesta rápida y honesta: dinos tu municipio y te confirmamos en el momento si llegamos. Preferimos decirte que no de entrada a hacerte esperar una visita que no va a pasar."
 points:
   - Buena parte del área, sobre todo la conurbada con CDMX

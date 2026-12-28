@@ -1,4 +1,5 @@
 ---
+import Img from "@components/Img.astro";
 {/* ProductLayout — ficha de producto schema-driven con bloques opcionales + sidebar. L4 | Origen: BOMBERO (ProductoLayout, generalizado y desinflado del god-layout de 40 props) */}
 
 // ============================================================================
@@ -104,10 +105,10 @@ const schemaData = {
   <header class="prod-hero">
     <div class="container prod-hero__grid">
       <div class="prod-hero__media">
-        {image && <img src={image} alt={title} width="640" height="480" fetchpriority="high" />}
+        {image && <Img uso="prosa" src={image} alt={title} priority />}
         {gallery.length > 0 && (
           <div class="prod-hero__thumbs">
-            {gallery.map((g) => <img src={g.src} alt={g.alt} loading="lazy" width="120" height="90" />)}
+            {gallery.map((g) => <Img uso="prosa" src={g.src} alt={g.alt} />)}
           </div>
         )}
       </div>

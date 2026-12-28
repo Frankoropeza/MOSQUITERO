@@ -1,3 +1,4 @@
+import { stripTags } from "./faq";
 /* ============================================================================
  * src/lib/seo.ts — Librería SEO canónica (Vault Maestro · EJEMPLOS)
  * ----------------------------------------------------------------------------
@@ -524,12 +525,12 @@ export function productSchema(p: ProductData) {
     '@type': 'Offer',
     url,
     priceCurrency: 'MXN',
-    availability: `https://schema.org/${p.availability ?? 'MadeToOrder'}`, // se fabrica al pedido: no hay stock
+    ...(p.availability && {availability: `https://schema.org/${p.availability}`}), // se fabrica al pedido: no hay stock
     itemCondition: 'https://schema.org/NewCondition',
     seller: { '@id': BUSINESS_ID },
     areaServed: 'MX',
     price: Number(p.price),
-    priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
+
   };
   return {
     '@type': 'Product',
@@ -642,7 +643,7 @@ export function faqSchema(items: FaqItem[]) {
     mainEntity: items.map((f) => ({
       '@type': 'Question',
       name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      acceptedAnswer: { '@type': 'Answer', text: stripTags(f.answer) },
     })),
   };
 }
@@ -788,4 +789,8 @@ export function buildSchema(pageType: PageType, data: SchemaData = {}): object[]
   if (data.faqs?.length) out.push({ '@context': CTX, ...faqSchema(data.faqs) });
 
   return out;
+}
+
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 }

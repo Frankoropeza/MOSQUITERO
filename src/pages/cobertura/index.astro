@@ -46,15 +46,17 @@ import SectionHeading from "@components/SectionHeading.astro";
 import CategoryCard from "@components/CategoryCard.astro";
 import CategoryDetail from "@components/CategoryDetail.astro";
 import MarcadoresGrid from "@components/MarcadoresGrid.astro";
-import FAQAccordion from "@components/FAQAccordion.astro";
-import QuoteForm from "@components/QuoteForm.astro";
+import FAQWithContact from "@components/FAQWithContact.astro";
+import CoberturaSeccion from "@components/CoberturaSeccion.astro";
+import PorQueElegirnos from "@components/PorQueElegirnos.astro";
+import ProcessSteps from "@components/ProcessSteps.astro";
+import ContenidoSeo from "@components/ContenidoSeo.astro";
+
 import { anchorText } from '@config/anchors';
 import { getCollection } from "astro:content";
 import {
   COVERAGE_STATES,
   CONTACT,
-  WA_MESSAGES,
-  waUrl,
   zonaHref,
 } from "@config/site";
 import {
@@ -94,12 +96,7 @@ const menuSecciones = [
   { label: anchorText("/contacto/"), href: "/contacto/", sub: "Teléfono, WhatsApp y correo" },
   { label: anchorText("/blog/"), href: "/blog/", sub: "Guías y mantenimiento" },
 ];
-const menuCta = {
-  label: "Preguntar por mi zona",
-  href: waUrl(WA_MESSAGES.cotizar),
-  sub: "Dinos dónde estás",
-  external: true,
-};
+const menuCta = { label: "Cotización de mosquiteros", href: "/contacto/", sub: "Medidas y contacto", icon: "arrow" as const };
 
 // Guías de intención de COBERTURA: quien pregunta si llegamos ya va a agendar.
 // Distintas de las de /mosquiteros (elección de tipo) y /servicios (cómo trabajan).
@@ -228,6 +225,7 @@ const faqs: { question: string; answer: string }[] = [
 >
   {/* ═══ 1) HERO — H1 único. ═══ */}
   <Hero
+    badge="Mosquiteros a medida"
     title="Vamos a tu casa: CDMX y Estado de"
     accent="México"
     subtitle={`No hay mostrador ni piezas de línea. Vamos, medimos tu ventana, fabricamos a esa medida y volvemos a instalarla. El precio de referencia es el mismo en las dos zonas: desde ${precioVentana} por ventana, ya instalado.`}
@@ -251,7 +249,7 @@ const faqs: { question: string; answer: string }[] = [
           "Entra a tu zona para ver qué implica en tu caso y qué necesitamos de ti para arrancar.",
         ]}
       />
-      <div class="zonas-grid">
+      <div class="reticula zonas-grid">
         {COVERAGE_STATES.map((z, i) => {
           const afondo = zonasPorId.get(z.slug)!;
           return (
@@ -368,6 +366,10 @@ const faqs: { question: string; answer: string }[] = [
   {/* ═══ 6) FAQ + COTIZACIÓN — misma estructura que las otras L2 ═════════════
       El JSON-LD FAQPage lo emite lib/seo.ts vía schemaData → <FAQAccordion> va
       SIN `emitSchema` (anti-patrón B3: doble FAQPage). ══════════════════════ */}
+  <CoberturaSeccion />
+  <PorQueElegirnos />
+  <ProcessSteps />
+  <ContenidoSeo />
   <section class="section section--faq">
     <div class="container">
       <SectionHeading
@@ -380,9 +382,7 @@ const faqs: { question: string; answer: string }[] = [
         ]}
       />
       <div class="faq-bloque">
-        <FAQAccordion items={faqs} title="" flush>
-          <QuoteForm slot="aside" />
-        </FAQAccordion>
+        <FAQWithContact items={faqs} title="" flush />
       </div>
     </div>
   </section>

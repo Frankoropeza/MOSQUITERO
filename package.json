@@ -1,15 +1,14 @@
 {
-  "_comment": "package.json — deps canónicas Astro 6 SSG. Origen: PROYECTORED/package.json (deps mínimas y limpias) + @astrojs/mdx ^6 para el blog. El blog vive en colección .mdx (D3): @astrojs/mdx es OBLIGATORIO y debe ser ^6 (peer astro@^6.4); @astrojs/mdx@^4 exige astro@^5 y ROMPE con astro@^6. Regístralo en astro.config.mjs. NO incluir @tailwindcss/typography ni plugins rotos (anti-patrón FIREFIGHTERMX). CSS canónico = vanilla + tokens :root (C1).",
   "name": "mosquitero-mx",
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/check-url-shape.mjs",
-    "postbuild": "node scripts/build-id.mjs && node scripts/check-links.mjs && node scripts/check-ids.mjs && node scripts/check-anchors.mjs && node scripts/check-dist-content.mjs && node scripts/check-anclas.mjs",
+    "build": "node scripts/escala-fluida.mjs && astro check && astro build && node scripts/check-url-shape.mjs",
+    "postbuild": "node scripts/variantes.mjs && node scripts/build-id.mjs && node scripts/check-links.mjs && node scripts/check-ids.mjs && node scripts/check-anchors.mjs && node scripts/check-dist-content.mjs && node scripts/check-anclas.mjs && node scripts/check-seo-titulos.mjs && node scripts/check-demo.mjs && node scripts/check-seo.mjs && node scripts/check-codigo.mjs && node scripts/check-regresiones.mjs && node scripts/check-duplicacion.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
@@ -18,14 +17,29 @@
     "check:voz": "node scripts/check-voz.mjs",
     "check:anchors": "node scripts/check-anchors.mjs",
     "check:url-shape": "node scripts/check-url-shape.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:codigo": "node scripts/check-codigo.mjs",
+    "check:regresiones": "node scripts/check-regresiones.mjs",
+    "check:duplicacion": "node scripts/check-duplicacion.mjs"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.8",
-    "@astrojs/mdx": "^6.0.0",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.2",
-    "astro": "^6.1.1",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "astro": "^7.5.2",
     "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  },
+  "overrides": {
+    "sharp": "^0.35.6",
+    "browserslist": "^4.29.6",
+    "svgo": {
+      "css-select": "^7.0.0"
+    }
   }
 }

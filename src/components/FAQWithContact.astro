@@ -1,0 +1,10 @@
+---
+import FAQAccordion from './FAQAccordion.astro';
+import QuoteForm from './QuoteForm.astro';
+import { completarFaq } from '@lib/faq';
+interface Props { items?: {question:string; answer:string}[]; title?:string; flush?:boolean; }
+const {items, flush, title = "Preguntas sobre los mosquiteros a medida"} = Astro.props;
+---
+<div data-fwc-modulo><FAQAccordion items={completarFaq(items)} title={title} flush={flush}>
+  <Fragment slot="aside"><slot><QuoteForm /></slot></Fragment>
+</FAQAccordion></div>

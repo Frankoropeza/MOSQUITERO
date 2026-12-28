@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import ProductCard from './ProductCard.astro';
+import { PRECIOS_REFERENCIA, precioDesde, type PrecioSlug } from '@config/precios';
+const familias = (await getCollection('productos')).sort((a,b) => a.data.order - b.data.order);
+import SectionHeading from "@components/SectionHeading.astro";
+import {anchorText} from "@config/anchors";
+---
+<section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Catálogo"
+        title="Tipos de mosquitero para puertas y ventanas"
+        body={[
+          "No todos los mosquiteros sirven para todas las ventanas. El tipo correcto lo define el marco que ya tienes y el uso que le das: no es lo mismo una ventana que abres dos veces al día que la puerta por la que entra y sale toda la familia, y por eso los mosquiteros para puertas se resuelven con otros tipos.",
+          "Abajo está cada tipo con el caso que resuelve. Si tu ventana no encaja claro en ninguno, mándanos una foto por WhatsApp: con verla sabemos cuál corresponde y te evitamos comprar la pieza equivocada.",
+        ]}
+      />
+      <div class="reticula">
+  {familias.map(({data}) => {
+    const precio = PRECIOS_REFERENCIA[data.category as PrecioSlug];
+    return <ProductCard title={data.label} href={data.href} image={data.image} imageAlt={data.imageAlt}
+      badge={data.badge} description={data.blurb} variants={data.subcategories.map(item => item.label)}
+      price={precio ? (precioDesde(precio.ventana ?? precio.puerta) ?? undefined) : undefined} />;
+  })}
+</div>
+
+      <p class="showcase-links"><a href="/mosquiteros/para-puertas/">{anchorText('/mosquiteros/para-puertas/')}</a> · <a href="/mosquiteros/para-ventanas-de-aluminio/">{anchorText('/mosquiteros/para-ventanas-de-aluminio/')}</a> · <a href="/mosquiteros/magneticos/">{anchorText('/mosquiteros/magneticos/', { variante: 0 })}</a></p>
+
+</div></section>

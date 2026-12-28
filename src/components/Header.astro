@@ -33,7 +33,7 @@
 //
 // Origen del patrón de interacción: PROYECTORED/src/components/global/Header.astro.
 // ============================================================================
-import { NAV, SITE, CONTACT, waUrl, telUrl, WA_MESSAGES } from '@config/site'
+import { NAV, SITE, CONTACT, waUrl, mensajeDePagina, telUrl } from '@config/site'
 import { anchorText } from '@config/anchors'
 
 const currentPath = Astro.url.pathname
@@ -59,7 +59,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
 
     <a href="/" class="hdr-logo">
       <span class="hdr-logo__mark" aria-hidden="true">{SITE.brand.charAt(0)}</span>
-      <span class="hdr-logo__word">{SITE.brand}<span class="hdr-logo__tld">.mx</span></span>
+      <span class="hdr-logo__word" translate="no">{SITE.brand}<span class="hdr-logo__tld">{SITE.domain.slice(SITE.domain.lastIndexOf('.'))}</span></span>
     </a>
 
     <nav class="hdr-nav" aria-label="Navegación principal">
@@ -115,18 +115,18 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
       </a>
 
       <a
-        href={waUrl(WA_MESSAGES.cotizar)}
+        href={waUrl(mensajeDePagina(Astro.url.pathname))}
         class="hdr-cta"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Solicitar cotización por WhatsApp"
+        aria-label="Cotizar por WhatsApp"
       >
         <Fragment set:html={WA_SVG} />
         <span>Cotizar</span>
       </a>
 
       <button class="hdr-burger" id="hdr-burger-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="hdr-drawer">
-        <span class="hdr-burger__box" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="hdr-burger__txt">Menú</span><span class="hdr-burger__box" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
     </div>
   </div>
@@ -184,7 +184,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
   <div class="drawer__head">
     <a href="/" class="hdr-logo">
       <span class="hdr-logo__mark" aria-hidden="true">{SITE.brand.charAt(0)}</span>
-      <span class="hdr-logo__word">{SITE.brand}<span class="hdr-logo__tld">.mx</span></span>
+      <span class="hdr-logo__word" translate="no">{SITE.brand}<span class="hdr-logo__tld">{SITE.domain.slice(SITE.domain.lastIndexOf('.'))}</span></span>
     </a>
     <button class="drawer__close" id="hdr-drawer-close" aria-label="Cerrar menú">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -218,7 +218,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
   {/* Contacto: cierra el drawer. Quien abre el menú en móvil suele querer
       contactar, no navegar — el CTA no debería obligarlo a buscar. */}
   <div class="drawer__foot">
-    <a href={waUrl(WA_MESSAGES.cotizar)} class="drawer__cta" target="_blank" rel="noopener noreferrer">
+    <a href={waUrl(mensajeDePagina(Astro.url.pathname))} class="drawer__cta" target="_blank" rel="noopener noreferrer">
       <Fragment set:html={WA_SVG} />
       Cotizar por WhatsApp
     </a>
@@ -376,7 +376,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
        filete se quedaba escalado a 0 y no se veía NUNCA.) */
     background: transparent;
   }
-  .nav-card:hover, .nav-card:focus-visible { background: rgba(var(--c-primary-rgb), .06); }
+  .nav-card:hover, .nav-card:focus-visible { background: color-mix(in oklab, var(--c-primary) 6%, transparent); }
   .nav-card:hover::before, .nav-card:focus-visible::before { background: var(--c-primary); }
   .nav-card:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 1px; }
   .nav-card__label {
@@ -569,7 +569,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
     text-decoration: none;
     transition: color var(--transition-btn), border-color var(--transition-btn), background-color var(--transition-btn);
   }
-  .hdr-call:hover { color: var(--c-primary); border-color: var(--c-primary); background: rgba(var(--c-primary-rgb), .06); }
+  .hdr-call:hover { color: var(--c-primary); border-color: var(--c-primary); background: color-mix(in oklab, var(--c-primary) 6%, transparent); }
   .hdr-call:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
 
   /* Burger: 44×44 (objetivo táctil mínimo). Se cruza a ✕ al abrir. */
@@ -610,7 +610,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
     right: 0;
     bottom: 0;
     z-index: var(--z-panel);
-    width: min(380px, 88vw);
+    width: min(380px, 88vi);
     display: flex;
     flex-direction: column;
     background: var(--c-white);
@@ -719,10 +719,10 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   }
   .mob-link:hover, .mob-link:focus-visible {
-    background: rgba(var(--c-primary-rgb), .07);
+    background: color-mix(in oklab, var(--c-primary) 7%, transparent);
     color: var(--c-primary);
     border-left-color: var(--c-primary);
-    outline: none;
+    outline: 2px solid transparent;
   }
   .mob-link:focus-visible { outline: 2px solid var(--c-primary); outline-offset: -2px; }
   .mob-link--all {
@@ -822,7 +822,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
   @media (max-width: 960px) {
     .hdr-nav { display: none; }
     .hdr-actions { margin-left: auto; }
-    .hdr-call, .hdr-burger { display: grid; }
+    .hdr-call { display:grid; } .hdr-burger { display:flex; gap:.35rem; width:auto; align-items:center; padding-inline:.45rem; }
     .hdr-cta { padding: .6rem 1rem; }
   }
 
@@ -836,6 +836,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
   @media (max-width: 360px) {
     .hdr-call { display: none; }
   }
+@media(max-width:430px){ .hdr-inner { max-width:100%; width:100%; gap:.35rem; box-sizing:border-box; } .hdr-actions { gap:.25rem; } .hdr-logo__mark { display:none; } }
 </style>
 
 <script>
@@ -843,6 +844,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
   // Header — estado sticky, paneles (hover + teclado) y drawer móvil.
   // ══════════════════════════════════════════════════════════════════════════
   ;(function () {
+    const OPEN_DELAY = 120
     const CLOSE_DELAY = 140 // ms de gracia: deja cruzar el hueco trigger→panel.
     const DESKTOP_BP = 960 // debe coincidir con el @media de arriba.
 
@@ -941,7 +943,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
     function closeAllPanels() { items.forEach(closeItem); syncOverlay() }
 
     items.forEach((item) => {
-      item.trigger.addEventListener('mouseenter', () => openItem(item))
+      item.trigger.addEventListener('mouseenter', () => { clearTimer(item); item.timer = setTimeout(() => openItem(item), OPEN_DELAY) })
       item.trigger.addEventListener('mouseleave', () => scheduleClose(item))
       item.panel.addEventListener('mouseenter', () => clearTimer(item))
       item.panel.addEventListener('mouseleave', () => scheduleClose(item))
@@ -986,15 +988,10 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
       burger.setAttribute('aria-label', 'Cerrar menú')
       // Bloqueo de scroll que NO pierde la posición (position:fixed en <body>
       // desplaza al top; se compensa con el offset y se restaura al cerrar).
-      // El padding compensa el ANCHO DE LA BARRA DE SCROLL: al sacar el body del
-      // flujo, <html> se queda sin contenido scrolleable, la barra desaparece y
-      // la página gana ~15px de ancho de golpe (salto lateral visible en
-      // Windows/Linux; en macOS con barras superpuestas mide 0 y no se nota).
-      const sbw = window.innerWidth - document.documentElement.clientWidth
       document.body.style.position = 'fixed'
       document.body.style.top = `-${savedScrollY}px`
       document.body.style.width = '100%'
-      if (sbw > 0) document.body.style.paddingRight = `${sbw}px`
+
       syncOverlay()
       drawerClose?.focus()
     }
@@ -1009,7 +1006,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
       document.body.style.position = ''
       document.body.style.top = ''
       document.body.style.width = ''
-      document.body.style.paddingRight = ''
+
       window.scrollTo(0, savedScrollY)
       syncOverlay()
       lastFocused?.focus()

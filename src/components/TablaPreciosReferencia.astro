@@ -20,7 +20,7 @@ const filas = slugs.map((slug) => ({ slug, ...PRECIOS_REFERENCIA[slug] })).filte
 ---
 
 {titulo && <h2 class="precios__h2">{titulo}</h2>}
-<div class="precios__wrap">
+<div class="precios__wrap" tabindex="0" role="region" aria-label={titulo ?? "Precios de referencia de mosquiteros"}>
   <table class="precios">
     <thead>
       <tr>

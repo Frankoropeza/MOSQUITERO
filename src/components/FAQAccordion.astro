@@ -22,6 +22,8 @@
 //      mientras se recorren las respuestas. Invertirlo pone el formulario antes
 //      de haber resuelto la duda que lo bloquea.
 // ─────────────────────────────────────────────────────────────────────────────
+import { serializeJsonLd } from "@lib/seo";
+import { completarFaq } from "@lib/faq";
 export interface FAQItem {
   question: string
   answer: string   // admite HTML (set:html)
@@ -42,7 +44,8 @@ interface Props {
    */
   flush?: boolean
 }
-const { items = [], title = 'Preguntas frecuentes', headingId = 'faq-heading', emitSchema = false, openFirst = true, flush = false } = Astro.props
+const idDeTexto = (text:string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const { items = [], title = 'Preguntas frecuentes', headingId = 'faq-' + idDeTexto(title || items[0]?.question || 'mosquiteros'), emitSchema = false, openFirst = true, flush = false } = Astro.props
 
 // El layout de 2 columnas depende del CONTENIDO, no de una bandera: si la página
 // mandó `aside`, hay dos columnas. Una prop `columns` podría contradecir al slot.
@@ -51,7 +54,7 @@ const hasAside = Astro.slots.has('aside')
 const faqSchema = emitSchema ? {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: items.map((item) => ({
+  mainEntity: completarFaq(items).map((item) => ({
     '@type': 'Question',
     name: item.question,
     acceptedAnswer: { '@type': 'Answer', text: item.answer.replace(/<[^>]+>/g, '') },
@@ -59,12 +62,12 @@ const faqSchema = emitSchema ? {
 } : null
 ---
 
-<section class:list={['faq', flush && 'faq--flush', hasAside && 'faq--split']} aria-labelledby={headingId}>
+<section class:list={['faq', flush && 'faq--flush', hasAside && 'faq--split']} aria-labelledby={title ? headingId : undefined} aria-label={title ? undefined : "Preguntas sobre mosquiteros"}>
   <div class="faq__inner">
     {title && <h2 id={headingId} class="faq__title">{title}</h2>}
     <div class="faq__cols">
       <div class="faq__list">
-        {items.map((item, idx) => (
+        {completarFaq(items).map((item, idx) => (
           <details class="faq__item tone-light" open={openFirst && idx === 0}>
             <summary class="faq__q">
               <span>{item.question}</span>
@@ -81,11 +84,11 @@ const faqSchema = emitSchema ? {
       )}
     </div>
   </div>
-  {faqSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  {faqSchema && <script is:inline type="application/ld+json" set:html={serializeJsonLd(faqSchema)} />}
 </section>
 
 <style>
-  .faq { padding: var(--section-py, clamp(3rem, 6vw, 5rem)) 0; }
+  .faq { padding: var(--section-py, var(--space-fluid-48-80)) 0; }
   .faq__inner { max-width: 820px; margin-inline: auto; padding-inline: var(--container-px, 1.5rem); }
 
   /* flush → el ancho y el padding los pone el .container de la página. */
@@ -97,7 +100,7 @@ const faqSchema = emitSchema ? {
   .faq--split .faq__inner { max-width: var(--container-max, 1200px); }
   .faq--split.faq--flush .faq__inner { max-width: none; }
 
-  .faq__title { font-size: var(--text-3xl, clamp(2rem, 3.5vw, 3rem)); font-weight: var(--weight-bold, 700); margin: 0 0 var(--sp-8, 2rem); text-align: center; color: var(--c-ink, var(--color-gray-900, #111827)); }
+  .faq__title { font-size: var(--text-3xl, var(--text-fluid-30-48)); font-weight: var(--weight-bold, 700); margin: 0 0 var(--sp-8, 2rem); text-align: center; color: var(--c-ink, var(--color-gray-900, #111827)); }
 
   /* Móvil: una sola columna y el aside CAE DEBAJO de las preguntas (orden del
      DOM = orden de lectura, sin `order` que desincronice foco y vista).
@@ -134,7 +137,7 @@ const faqSchema = emitSchema ? {
        apretada y el form estirado y hueco. */
     .faq--split .faq__cols {
       grid-template-columns: minmax(0, 1.35fr) minmax(340px, 440px);
-      gap: clamp(2rem, 4vw, 3.5rem);
+      gap: var(--space-fluid-32-56);
     }
   }
 
@@ -162,4 +165,5 @@ const faqSchema = emitSchema ? {
     }
   }
 
+@media (prefers-reduced-motion: no-preference) { details::details-content { transition: opacity .15s; opacity:0; } details[open]::details-content { opacity:1; } }
 </style>

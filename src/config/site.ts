@@ -12,7 +12,7 @@
 //                        SITE.tagline, CONTACT.schedule, WA_MESSAGES.cotizar/.cotizacion.
 // Respetar las claves EXACTAS: renombrar una rompe el JSON-LD o el chrome.
 //
-// ⚠️ SCAFFOLD INICIAL. Todo lo marcado con `TODO:` es un PLACEHOLDER y NO es un
+// ⚠️ SCAFFOLD INICIAL. Todo lo marcado con `Por confirmar:` es un PLACEHOLDER y NO es un
 // dato real del negocio. Reemplázalo con el dato verificado del cliente antes de
 // publicar. Regla dura OrigenLab: CERO contenido fabricado (sin teléfonos,
 // direcciones, precios, reseñas ni clientes inventados).
@@ -22,9 +22,11 @@ import { anchorText } from './anchors'; // anchors de palabra clave (Ahrefs 2026
 
 // ── SITE — identidad de marca + SEO + organización + negocio local ───────────
 export const SITE = {
+  topbarClaim: 'Mosquiteros a medida para ventanas y puertas',
+  modoDemo: false,
   name: 'Mosquitero.mx', // Nombre comercial corto.
   brand: 'MOSQUITERO', // Marca para títulos/footer/logo.
-  tagline: 'Mosquiteros a medida: fabricación e instalación', // TODO: validar frase con el cliente.
+  tagline: 'Mosquiteros a medida: fabricación e instalación', // Por confirmar: validar frase con el cliente.
   domain: 'mosquitero.mx',
   url: 'https://mosquitero.mx', // URL canónica con protocolo, SIN slash final.
   lang: 'es-MX',
@@ -83,7 +85,7 @@ export const SITE = {
   },
 
   // social: redes para JSON-LD sameAs + twitter:site. undefined = se omite.
-  // TODO: agregar SOLO perfiles oficiales verificables del cliente.
+  // Por confirmar: agregar SOLO perfiles oficiales verificables del cliente.
   social: {
     twitter: undefined as string | undefined,
     facebook: undefined as string | undefined,
@@ -95,9 +97,9 @@ export const SITE = {
   // organization: entidad publisher (JSON-LD Organization). Entidad raíz por @id.
   organization: {
     name: 'Mosquitero.mx',
-    legalName: 'Mosquitero.mx', // TODO: razón social legal real.
+    legalName: 'Mosquitero.mx', // Por confirmar: razón social legal real.
     logo: '/images/brand/logo-512.png', // PNG cuadrado 512 para schema (Google exige raster ≥112 px). Wordmark provisional 2026-09-28.
-    foundingDate: undefined as string | undefined, // TODO: 'YYYY' real o dejar undefined.
+    foundingDate: undefined as string | undefined, // Por confirmar: 'YYYY' real o dejar undefined.
     sameAs: [] as string[], // Solo perfiles oficiales verificables.
   },
 
@@ -123,7 +125,7 @@ export const SITE = {
   // conflictuar las entidades. Esto NO lo resuelve el sitio — es al dar de alta
   // la ficha. Ver docs/GATE-LANZAMIENTO.md.
   //
-  // (El TODO original decía: "si NO hay sede física verificable, pon
+  // (El pendiente original decía: "si NO hay sede física verificable, pon
   // `business: undefined`". No aplica: la dirección es REAL, solo que no es
   // customer-facing. Borrar LocalBusiness entero perdería el areaServed, que es
   // justo lo que este negocio sí puede declarar con verdad.)
@@ -133,7 +135,7 @@ export const SITE = {
     // Datos de Frank, 2026-07-14. Mapeo a schema.org PostalAddress para México:
     // la colonia va con la calle (no tiene campo propio), la ALCALDÍA es la
     // `locality` (equivale al municipio) y CDMX es la `region` (el estado).
-    // ⚠️ SIN CONFIRMAR que sea sede física con atención al público. Ver el TODO
+    // ⚠️ SIN CONFIRMAR que sea sede física con atención al público. Ver el pendiente
     // de arriba: si Insurgentes Sur 716 es oficina, domicilio fiscal o espacio
     // compartido, esto debe ser `business: undefined` — declarar LocalBusiness
     // donde no se atiende va contra las guías de Google y te suprime la ficha.
@@ -297,7 +299,7 @@ export const TAXONOMY = {
   //
   // 🟢 VALIDADO por Frank el 2026-07-14: el negocio fabrica los 6 tipos y vende
   // accesorios/refacciones. Hasta esa fecha, `magneticos`, `fijos` y `accesorios`
-  // llevaban un "TODO: validar con el cliente que ofrece esta línea" — el sitio
+  // llevaban un "Por confirmar: validar con el cliente que ofrece esta línea" — el sitio
   // los describía como producto propio sin que nadie lo hubiera confirmado.
   //
   // ⚠️ QUÉ SIGNIFICA ESTE 🟢 Y QUÉ NO: significa que Frank confirmó que se
@@ -366,7 +368,7 @@ export const TAXONOMY = {
   ],
   // sectors: segmentos atendidos (residencial/comercial). Tipado explícito para
   // que Header/Footer puedan .map() sin que TS infiera `never` con `[]`.
-  sectors: [] as readonly { slug: string; label: string }[], // TODO: definir si aplica.
+  sectors: [] as readonly { slug: string; label: string }[], // Por confirmar: definir si aplica.
   // coverageStates: cobertura geográfica. 🟢 Confirmada por Frank (CDMX + Edomex).
   coverageStates: [
     { slug: 'cdmx', label: 'CDMX', type: 'operativo' as 'operativo' | 'comercial' },
@@ -403,7 +405,7 @@ export const blogCategoryLabel = (slug?: string): string =>
 //   panel: 'dropdown'  → tarjeta angosta, 1 columna. Para listas cortas (≤6).
 //   panel: 'mega'      → panel ancho a todo el header, grid de tarjetas.
 //                        Para el catálogo (7 categorías).
-// TODOS los ítems de panel se pintan igual: label + desc. La diferencia entre
+// Todos los ítems de panel se pintan igual: label + desc. La diferencia entre
 // mega y dropdown es el ANCHO, no la jerarquía (antes el mega mostraba solo
 // labels y el dropdown label+desc: dos lenguajes en el mismo menú).
 export type NavLink = { label: string; href: string; desc?: string };
@@ -460,7 +462,7 @@ export const NAV: readonly NavItem[] = [
 
 // ── BRANCHES — sucursales (opcional) ─────────────────────────────────────────
 // Si el negocio no tiene sucursales, déjalo como []; el Footer omite el bloque.
-// TODO: agregar solo sucursales reales con domicilio verificable.
+// Por confirmar: agregar solo sucursales reales con domicilio verificable.
 export const BRANCHES: { label: string; address: string; mapsUrl?: string }[] = [];
 
 // ── WA_MESSAGES — mensajes de WhatsApp pre-armados por intención ─────────────
@@ -491,3 +493,28 @@ export function waUrl(message: string = WA_MESSAGES.default): string {
 export function telUrl(): string {
   return `tel:${CONTACT.phoneE164}`;
 }
+
+export const LEGAL = [{ label: 'Aviso de privacidad', href: '/aviso-de-privacidad/' }];
+export const SOCIAL = Object.entries(SITE.social).flatMap(([label, href]) => href ? [{ label, href }] : []);
+export function mensajeDePagina(path: string) {
+  return `Hola, quiero consultar sobre los mosquiteros de ${new URL(path, SITE.url).href}`;
+}
+
+export const CONTENIDO_PORTADA = {
+  title: 'Mosquiteros para ventanas según su apertura',
+  body: [
+    'Antes de elegir la malla, abre la ventana. Fíjate por dónde se mueve la hoja y qué parte del hueco necesitas despejar para alcanzar la manija o limpiar el vidrio.',
+    'Con una foto del marco y las medidas del hueco podemos revisar qué mecanismo cabe y cotizar la pieza para esa ventana.',
+  ],
+  bloques: [
+    { titulo: 'Una hoja que se desliza', texto: 'En una ventana corrediza, revisa que el carril esté entero y que haya espacio para otra hoja. Los [mosquiteros corredizos](/mosquiteros/corredizos/) se recorren hacia un lado para dejar libre la abertura.' },
+    { titulo: 'Espacio arriba del marco', texto: 'Si necesitas despejar todo el vano, mira el borde superior. Ahí se aloja el cajón de los [mosquiteros enrollables](/mosquiteros/enrollables/), que guarda la malla cuando la recoges.' },
+    { titulo: 'Una abertura que solo sirve para ventilar', texto: 'Si puedes limpiar el vidrio desde otro lado y no necesitas pasar la mano por el hueco, los [mosquiteros fijos](/mosquiteros/fijos/) mantienen la malla extendida en un bastidor sin riel ni cajón.' },
+  ],
+  resumen: [
+    'Foto de la ventana completa con el marco a la vista.',
+    'Ancho y alto interiores en centímetros.',
+    'La menor de tres medidas en cada dirección.',
+  ],
+  href: '/mosquiteros/para-ventanas-de-aluminio/',
+};

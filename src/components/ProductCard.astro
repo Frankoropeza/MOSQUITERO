@@ -1,4 +1,5 @@
 ---
+import Img from "./Img.astro";
 import { anchorText } from '@config/anchors'
 // ProductCard.astro — Tarjeta de producto del catálogo: imagen con overlay + badge de norma + título + descripción + CTA "Ver detalles". ORIGEN: PROYECTORED .ccard (CatalogoProductos/CatalogoServicios) extraído a componente autónomo + RelatedProducts de MESECI.
 // Pensada para grids de catálogo (auto-fit minmax). Imagen estática con width/height (anti-CLS). Para WhatsApp directo usa waUrl en el href que pases.
@@ -9,6 +10,8 @@ interface Props {
   imageAlt?: string
   /** Badge superior (ej. norma o categoría). */
   badge?: string
+  price?: string
+  variants?: string[]
   description?: string
   /** Texto del CTA. */
   ctaLabel?: string
@@ -17,21 +20,16 @@ interface Props {
   /** Recurso LCP (primer card del primer grid). */
   priority?: boolean
 }
-const { title, href, image, imageAlt, badge, description, ctaLabel = anchorText(href), index = 99, priority = false } = Astro.props
-const eager = priority || index < 4
+const { title, href, image, imageAlt, badge, description, price, variants = [], ctaLabel = anchorText(href) } = Astro.props
 ---
 
 <article class="pcard" aria-label={title}>
   <a href={href} class="pcard__link">
     {image && (
       <div class="pcard__media">
-        <img
+        <Img uso="tarjeta"
           src={image}
           alt={imageAlt ?? title}
-          width="640" height="360"
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchpriority={priority ? 'high' : undefined}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
           class="pcard__img"
         />
@@ -42,6 +40,8 @@ const eager = priority || index < 4
     <div class="pcard__body">
       <h3 class="pcard__title">{title}</h3>
       {description && <p class="pcard__desc">{description}</p>}
+      {price && <strong>{price}</strong>}
+      {variants.length > 0 && <ul class="pcard__variants">{variants.map(label => <li>{label}</li>)}</ul>}
       <span class="pcard__cta">
         {ctaLabel}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -62,7 +62,9 @@ const eager = priority || index < 4
   .pcard__overlay { position: absolute; inset: 0; background: transparent; }
   .pcard__badge { position: absolute; top: var(--sp-3, .75rem); left: var(--sp-3, .75rem); font-size: var(--text-xs, .6875rem); font-weight: var(--weight-bold, 700); letter-spacing: .04em; text-transform: uppercase; color: var(--c-bg); background: var(--c-primary); padding: .25rem .55rem; border-radius: 0; }
   .pcard__body { display: flex; flex-direction: column; flex-grow: 1; padding: var(--sp-5, 1.25rem); }
-  .pcard__title { font-size: var(--text-lg, 1.0625rem); font-weight: var(--weight-semibold, 600); line-height: var(--leading-snug, 1.35); color: var(--c-ink, var(--color-gray-900, #111827)); margin: 0 0 var(--sp-2, .5rem); }
+  .pcard__variants { display:flex; flex-wrap:wrap; gap:.4rem; list-style:none; padding:0; }
+  .pcard__variants li { border:1px solid var(--c-border); padding:.25rem .4rem; }
+  .pcard__title { text-wrap: balance; font-size: var(--text-lg, 1.0625rem); font-weight: var(--weight-semibold, 600); line-height: var(--leading-snug, 1.35); color: var(--c-ink, var(--color-gray-900, #111827)); margin: 0 0 var(--sp-2, .5rem); }
   .pcard__desc { font-size: var(--text-sm, .875rem); color: var(--text-muted, var(--c-muted, #6b7280)); line-height: var(--leading-normal, 1.5); margin: 0 0 auto; }
   .pcard__cta { display: inline-flex; align-items: center; gap: var(--sp-2, .5rem); margin-top: var(--sp-4, 1rem); font-size: var(--text-sm, .875rem); font-weight: var(--weight-semibold, 600); color: var(--c-ink); }
   .pcard:hover .pcard__cta { color: var(--c-primary-dark); }

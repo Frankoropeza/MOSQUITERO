@@ -1,0 +1,15 @@
+---
+// ============================================================================
+// ImagenProsa.astro — imagen del cuerpo Markdown/MDX de un artículo.
+// ----------------------------------------------------------------------------
+// El Markdown (`![alt](/images/…)`) no trae width/height: la imagen saltaría al
+// cargar (CLS) y check-seo lo rechaza. La ruta del blog mapea `img` a este
+// componente (components={{ img }}): lee las dimensiones REALES del archivo en
+// public/ durante el build y lo pinta con Img (diferida: nunca es la LCP, COD-01).
+// ============================================================================
+import Img from './Img.astro'
+
+interface Props { src: string; alt?: string; title?: string }
+const { src, alt = '', title } = Astro.props
+---
+<Img src={src} alt={alt} title={title} uso="prosa" />

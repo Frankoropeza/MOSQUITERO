@@ -43,7 +43,7 @@ const faqSchema = z
     z.object({
       question: z.string(),
       answer: z.string(),
-    }),
+    }).strict(),
   )
   .optional();
 

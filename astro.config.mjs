@@ -1,7 +1,8 @@
-// astro.config.mjs — config Astro 6 SSG. Canónico: PROYECTORED/astro.config.mjs + MESECI (trailingSlash:'never')
+// Sitio estático con rutas canónicas terminadas en diagonal.
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 
@@ -21,21 +22,27 @@ const r = (p) => fileURLToPath(new URL(p, import.meta.url));
 // correcto → canonical normalizado. Ajusta el regex de categorías a los slugs
 // reales del cliente (deben coincidir con TAXONOMY en src/config/site.ts).
 // ─────────────────────────────────────────────────────────────────────────────
+// Fecha del último commit que modificó la fuente de cada ruta.
+const fechas = new Map();
+for (const bloque of execFileSync('git', ['log','--format=%x00%cI','--name-only','--','src/pages','src/content'], {encoding:'utf8'}).split('\0')) {
+  const [fecha, ...archivos] = bloque.trim().split(/\n+/);
+  for (const archivo of archivos) if (!fechas.has(archivo)) fechas.set(archivo, fecha);
+}
+/** @param {string} url */
+function fechaDeRuta(url) {
+  const ruta = new URL(url).pathname.replace(/^\/|\/$/g, '');
+  const [area, slug] = ruta.split('/');
+  const colecciones = new Map([['blog','articulos'],['servicios','servicios'],['mosquiteros','productos'],['cobertura','zonas']]);
+  const base = 'src/pages/' + ruta;
+  const coleccion = 'src/content/' + colecciones.get(area) + '/' + slug;
+  let fuenteBlog = 'src/pages/blog/[...page].astro';
+  if (slug === 'tag') fuenteBlog = 'src/pages/blog/tag/[tag]/[...page].astro';
+  if (slug === 'categoria') fuenteBlog = 'src/pages/blog/categoria/[categoria]/[...page].astro';
+  return fechas.get(ruta ? base + '.astro' : 'src/pages/index.astro') ?? fechas.get(`${base}/index.astro`) ??
+    fechas.get(coleccion + '.md') ?? fechas.get(coleccion + '.mdx') ?? (area === 'blog' ? fechas.get(fuenteBlog) : undefined);
+}
 /** @type {import('@astrojs/sitemap').SitemapOptions} */
 const sitemapOptions = {
-  // Excluye rutas internas, drafts y páginas que no deben indexarse.
-  //
-  // /blog/tag/* — los archivos de tags se sirven con `noindex` (ver la nota en
-  // src/pages/blog/tag/[tag].astro: son etiquetas, no taxonomía, y cada una
-  // duplica el contenido de su categoría). Listar en el sitemap una URL que
-  // luego responde noindex es una contradicción: el sitemap le dice a Google
-  // "indexa esto" y la página le dice "no lo indexes". Google resuelve el
-  // conflicto obedeciendo al noindex y anotando el sitemap como poco fiable —
-  // lo que degrada la confianza en el resto de las URLs del archivo. Un sitemap
-  // solo debe contener URLs canónicas e indexables.
-  //
-  // NOTA: las CATEGORÍAS (/blog/categoria/*) sí van al sitemap: son enum cerrado,
-  // indexables y con intención de búsqueda propia. La diferencia es deliberada.
   filter: (page) =>
     !page.includes('/404') &&
     !page.includes('/_') &&
@@ -71,28 +78,23 @@ const sitemapOptions = {
       item.changefreq = /** @type {any} */ ('monthly');
     }
 
-    // lastmod omitido a propósito: poner new Date() en cada build hace que
-    // Google ignore el campo en todo el sitio (señal no confiable). — PROYECTORED
+    item.lastmod = fechaDeRuta(url);
     return item;
   },
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Config canónica del Master System: Astro 6 SSG, salida estática, sitemap +
-// mdx como integraciones base (A3). mdx es OBLIGATORIO porque el blog vive en
-// colección .mdx (content.config.ts → `articulos`). Usa @astrojs/mdx@^6 (peer
-// astro@^6.4); @astrojs/mdx@^4 ROMPE con astro@^6. NO agregar adapter: SSG (A1).
-// Si el proyecto NO tiene blog .mdx, puedes quitar mdx() y la dep del package.json.
-// ─────────────────────────────────────────────────────────────────────────────
 export default defineConfig({
   site: 'https://mosquitero.mx', // URL canónica con protocolo, sin slash final. Debe = SITE.url en config/site.ts.
   output: 'static',
+  compressHTML: true,
   trailingSlash: 'always', // MEDIDO en producción 2026-08-12: mosquitero.mx redirige 308 sin-slash→con-slash. Debe = SITE.trailingSlash.
   build: { format: 'directory' }, // Explícito: coincide con el trailingSlash:'always' medido (dist/ruta/index.html).
 
   integrations: [sitemap(sitemapOptions), mdx()],
 
   vite: {
+    build: { assetsInlineLimit: (file) => file.endsWith('.js') ? false : undefined },
     // cacheDir local: evita colisiones de permisos entre sesiones/worktrees.
     cacheDir: '.astro/vite',
     resolve: {

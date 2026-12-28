@@ -1,4 +1,6 @@
 ---
+import SectionHeading from "./SectionHeading.astro";
+import Img from "@components/Img.astro";
 // CategoryDetail.astro — MÓDULO "A FONDO": bloque de 2 columnas que amplía UNA
 // categoría. Origen del patrón: ejemplos.mx/modulos/category-detail.
 // ============================================================================
@@ -72,8 +74,7 @@ const hasGallery = Boolean(gallery);
 
 <div class:list={['cdetail', 'band-bleed', { 'cdetail--solo': !hasGallery }]} id={id}>
   <div class="cdetail__info">
-    {eyebrow && <p class="cdetail__eyebrow">{eyebrow}</p>}
-    <Tag class="cdetail__title">{title}</Tag>
+    <SectionHeading layout="simple" eyebrow={eyebrow} title={title} as={Tag} />
 
     {/* Params anotados explícitamente: es la convención del repo (ver
         SectionHeading.astro) y evita el implicit-any que dispara astro check. */}
@@ -110,13 +111,9 @@ const hasGallery = Boolean(gallery);
           la imagen cargue. Sin ellos, cada bloque da un salto de layout (CLS)
           al terminar de descargar. */}
       <figure class="cdetail__figure cdetail__figure--main">
-        <img
+        <Img uso="galeria"
           src={gallery.main.src}
           alt={gallery.main.alt}
-          width="800"
-          height="600"
-          loading="lazy"
-          decoding="async"
         />
       </figure>
 
@@ -124,7 +121,7 @@ const hasGallery = Boolean(gallery);
         <div class="cdetail__thumbs">
           {thumbs.map((t: GalleryImage) => (
             <figure class="cdetail__figure cdetail__figure--thumb">
-              <img src={t.src} alt={t.alt} width="400" height="300" loading="lazy" decoding="async" />
+              <Img uso="prosa" src={t.src} alt={t.alt} />
             </figure>
           ))}
         </div>
@@ -162,7 +159,7 @@ const hasGallery = Boolean(gallery);
   }
 
   @media (min-width: 768px) {
-    .cdetail { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+    .cdetail { grid-template-columns: 1fr 1fr; gap: var(--space-fluid-32-64); }
     /* Sin galería no hay segunda columna que llenar: el texto se acota a ancho
        de lectura en vez de estirarse a 90% del viewport (líneas de 200
        caracteres son ilegibles). */
@@ -172,31 +169,13 @@ const hasGallery = Boolean(gallery);
   .cdetail__info { min-width: 0; }
 
   /* Eyebrow con barra de acento a la izquierda. */
-  .cdetail__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    margin: 0 0 var(--sp-2);
-    font-family: var(--font-heading);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-bold);
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: currentColor;
-  }
-  .cdetail__eyebrow::before {
-    content: '';
-    width: 9px;
-    height: 9px;
-    border-radius: 0;
-    background: currentColor;
-    flex-shrink: 0;
-  }
+
+
 
   .cdetail__title {
     margin: 0 0 var(--sp-3);
     font-family: var(--font-heading);
-    font-size: clamp(1.9rem, 1rem + 3vw, 3.25rem);
+    font-size: var(--text-fluid-32-52);
     font-weight: var(--weight-black);
     line-height: var(--leading-tight);
     letter-spacing: -.02em;

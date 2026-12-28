@@ -23,7 +23,10 @@
 // buildSchema NO emite aggregateRating/Review sin reseñas verificables (B4).
 // ============================================================================
 
+import { serializeJsonLd } from "@lib/seo";
 import { SITE } from "@config/site";
+import "../styles/typography.css";
+import { METAS, claveMeta } from "@config/metas";
 import { buildMeta, buildSchema, buildKeywordTitle, buildKeywordDescription, type PageType, type SchemaData } from "@lib/seo";
 
 // Tokens de diseño (FUENTE ÚNICA, C2). Se importa UNA sola vez aquí — todo el
@@ -94,9 +97,10 @@ const resolvedDescription = hasKw
 const resolvedNoindex = noindex || SITE.noindexAll === true;
 
 // SEO centralizado: metas resueltas (title ≤60, description ≤160, canonical abs).
+const editorial = METAS[claveMeta(Astro.url.pathname)];
 const meta = buildMeta({
-  title: resolvedTitle,
-  description: resolvedDescription,
+  title: editorial?.title ?? resolvedTitle,
+  description: editorial?.desc ?? resolvedDescription,
   canonical: path,
   image,
   type: ogType,
@@ -106,7 +110,13 @@ const meta = buildMeta({
 });
 
 // JSON-LD por tipo de página (firma posicional: pageType, schemaData).
-const jsonLd = buildSchema(pageType, schemaData);
+const jsonLd = buildSchema(pageType, {
+  ...schemaData,
+  ...(schemaData.list && {list:{...schemaData.list, description:meta.description}}),
+  ...(schemaData.service && {service:{...schemaData.service, description:meta.description}}),
+  ...(schemaData.article && {article:{...schemaData.article, description:meta.description}}),
+  ...(schemaData.product && {product:{...schemaData.product, description:meta.description}}),
+});
 ---
 
 <!doctype html>
@@ -151,11 +161,10 @@ const jsonLd = buildSchema(pageType, schemaData);
         sale de SITE.themeColor, que documenta los 3 sitios donde vive. */}
     <meta name="theme-color" content={SITE.themeColor} />
 
-    {/* ── Fuentes self-hosted (C3): Space Grotesk (títulos/UI) + Gambetta (texto),
+    {/* ── Fuentes self-hosted (C3): Space Grotesk (títulos/UI) + Instrument Sans (texto),
          desde el rediseño del 2026-09-28. Se precargan las dos que pinta el primer
          pantallazo. @font-face en tokens.css. Sin Google Fonts CDN. */}
     <link rel="preload" href="/fonts/spacegrotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin />
 
     {/*
       ── Preconnect CDN de imágenes (E3) — opcional ──
@@ -170,9 +179,14 @@ const jsonLd = buildSchema(pageType, schemaData);
     <slot name="head" />
 
     {/* ── JSON-LD: un <script> por nodo del grafo, generado por buildSchema ── */}
-    {jsonLd.map((node) => (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(node)} />
-    ))}
+    <script is:inline type="application/ld+json" set:html={serializeJsonLd({
+      "@context": "https://schema.org",
+      "@graph": jsonLd.flatMap(node => {
+        if ("@graph" in node) return node["@graph"] as object[];
+        const { "@context": context, ...data } = node as Record<string,unknown>;
+        return [data];
+      }),
+    })} />
 
     {/* ── Ahrefs Web Analytics (proyecto mosquitero.mx) ── */}
   </head>

@@ -1,0 +1,6 @@
+---
+const { class: clase, className, ...attrs } = Astro.props;
+const clases = clase ?? className ?? "";
+const tarea = clases.split(/\s+/).includes("task-list-item");
+---
+<li class={clases || undefined} {...attrs}>{tarea ? <label><slot /></label> : <slot />}</li>

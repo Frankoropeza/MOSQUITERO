@@ -1,0 +1,23 @@
+---
+import SectionHeading from "@components/SectionHeading.astro";
+import MarcadoresGrid from "@components/MarcadoresGrid.astro";
+import {SERVICES, servicioHref} from "@config/site";
+const marcadoresServicios = SERVICES.map((service) => ({
+  titulo: service.label,
+  texto: service.desc,
+  href: servicioHref(service.id),
+}));
+---
+<section class="section section--mint">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Servicios"
+        title="Servicios para tus mosquiteros"
+        body={[
+          "Cubrimos el mosquitero completo, de la medida a la instalación: lo fabricamos a las dimensiones exactas de tu vano, lo adaptamos al marco que ya tienes, lo colocamos y verificamos que cierre y corra bien antes de irnos.",
+          "Si ya tienes mosquiteros, no siempre hay que reponerlos. Cuando el marco aguanta, se cambia solo la malla; cuando no, te decimos con franqueza qué conviene más — reparar o reponer la pieza.",
+        ]}
+      />
+      <MarcadoresGrid items={marcadoresServicios} />
+    </div>
+  </section>

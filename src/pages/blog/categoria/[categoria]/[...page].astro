@@ -17,6 +17,7 @@
 // ============================================================================
 import type { GetStaticPaths, Page } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
+import { METAS, metaPaginada } from "@config/metas";
 import PageLayout from "@layouts/PageLayout.astro";
 import SectionHeading from "@components/SectionHeading.astro";
 import BlogCard from "@components/BlogCard.astro";
@@ -66,10 +67,12 @@ const description = esPrimera
   ? `${cat.desc} Conoce opciones para elegir y cuidar tus mosquiteros.`
   : `Página ${page.currentPage} de ${page.lastPage} de ${cat.label}: ${cat.desc} Encuentra consejos claros para elegir o instalar mosquiteros según tu ventana.`;
 
+const clave = `categoria/${cat.slug}`;
+const editorial = esPrimera ? {title: METAS[clave]?.title ?? title, description: METAS[clave]?.desc ?? description} : metaPaginada(clave, cat.label + " de mosquiteros", page.currentPage, page.lastPage);
 const schemaData = {
   list: {
     name: `${cat.label} — blog de Mosquitero.mx`,
-    description,
+    description: editorial.description,
     path: page.url.current,
     items: posts.map((post) => ({
       name: post.data.title,
@@ -84,8 +87,8 @@ const breadcrumbs = esPrimera ? [{ label: "Blog", href: "/blog/" }, { label: cat
 ---
 
 <PageLayout
-  title={title}
-  description={description}
+  title={editorial.title}
+  description={editorial.description}
   pageType="directory"
   schemaData={schemaData}
   breadcrumbs={breadcrumbs}
@@ -97,7 +100,7 @@ const breadcrumbs = esPrimera ? [{ label: "Blog", href: "/blog/" }, { label: cat
       <SectionHeading
         as="h1"
         eyebrow="Categoría"
-        title={cat.label}
+        title={(METAS[clave]?.h1 ?? cat.label) + (esPrimera ? "" : ` · página ${page.currentPage}`)}
         body={[
           cat.desc,
           "Si después de leer sigues con la duda, mándanos una foto de tu ventana por WhatsApp: con verla sabemos qué corresponde y te evitamos comprar la pieza equivocada.",
@@ -199,11 +202,7 @@ const breadcrumbs = esPrimera ? [{ label: "Blog", href: "/blog/" }, { label: cat
     outline-offset: 2px;
   }
 
-  @media (min-width: 768px) {
-    .section {
-      padding: var(--sp-10) 0;
-    }
-  }
+
   @media (min-width: 1024px) {
     .blog {
       grid-template-columns: minmax(0, 1fr) 20rem;

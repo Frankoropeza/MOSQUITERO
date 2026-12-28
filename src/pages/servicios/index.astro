@@ -39,14 +39,15 @@ import SectionHeading from "@components/SectionHeading.astro";
 import CategoryCard from "@components/CategoryCard.astro";
 import CategoryDetail from "@components/CategoryDetail.astro";
 import MarcadoresGrid from "@components/MarcadoresGrid.astro";
-import FAQAccordion from "@components/FAQAccordion.astro";
-import QuoteForm from "@components/QuoteForm.astro";
+import FAQWithContact from "@components/FAQWithContact.astro";
+import ServiciosSeccion from "@components/ServiciosSeccion.astro";
+import PorQueElegirnos from "@components/PorQueElegirnos.astro";
+import ProcessSteps from "@components/ProcessSteps.astro";
+
 import { anchorText } from '@config/anchors';
 import { getCollection } from "astro:content";
 import {
   SERVICES,
-  WA_MESSAGES,
-  waUrl,
   servicioHref,
 } from "@config/site";
 import {
@@ -105,12 +106,7 @@ const menuSecciones = [
   { label: anchorText("/contacto/"), href: "/contacto/", sub: "Teléfono, WhatsApp y correo" },
   { label: anchorText("/blog/"), href: "/blog/", sub: "Guías y mantenimiento" },
 ];
-const menuCta = {
-  label: "Cotizar por WhatsApp",
-  href: waUrl(WA_MESSAGES.servicios ?? WA_MESSAGES.cotizar),
-  sub: "Cuéntanos tu caso",
-  external: true,
-};
+const menuCta = { label: "Cotización de mosquiteros", href: "/contacto/", sub: "Medidas y contacto", icon: "arrow" as const };
 
 // Guías de intención de SERVICIO — distintas de las de /mosquiteros (que son de
 // elección de tipo). Un menú idéntico en las dos páginas no aporta enlazado
@@ -256,6 +252,7 @@ const faqs: { question: string; answer: string }[] = [
 >
   {/* ═══ 1) HERO — H1 único. ═══ */}
   <Hero
+    badge="Mosquiteros a medida"
     title="Mosquiteros a domicilio, sin"
     accent="intermediarios"
     subtitle={`Medimos, fabricamos, instalamos y reparamos. Todo lo hace el mismo equipo, y la instalación va incluida en el precio: una ventana desde ${precioVentana} y una puerta desde ${precioPuerta}, ya puestas en CDMX y Edomex.`}
@@ -279,7 +276,7 @@ const faqs: { question: string; answer: string }[] = [
           "No hay que llevar nada a ningún taller ni esperar a que pases a recoger. Nosotros vamos, tomamos lo que haga falta y volvemos con la pieza puesta.",
         ]}
       />
-      <div class="showcase">
+      <div class="reticula showcase">
         {SERVICES.map((s, i) => {
           const afondo = serviciosPorId.get(s.id)!;
           return (
@@ -395,6 +392,9 @@ const faqs: { question: string; answer: string }[] = [
       El JSON-LD FAQPage lo emite lib/seo.ts vía schemaData → <FAQAccordion> va
       SIN `emitSchema` (anti-patrón B3: doble FAQPage). `flush` hace que herede
       el .container en vez de crear el suyo. ══════════════════════════════════ */}
+  <ServiciosSeccion />
+  <PorQueElegirnos />
+  <ProcessSteps />
   <section class="section section--faq">
     <div class="container">
       <SectionHeading
@@ -407,9 +407,7 @@ const faqs: { question: string; answer: string }[] = [
         ]}
       />
       <div class="faq-bloque">
-        <FAQAccordion items={faqs} title="" flush>
-          <QuoteForm slot="aside" />
-        </FAQAccordion>
+        <FAQWithContact items={faqs} title="" flush />
       </div>
     </div>
   </section>
@@ -522,11 +520,7 @@ const faqs: { question: string; answer: string }[] = [
     margin-top: var(--sp-6);
   }
 
-  @media (min-width: 768px) {
-    .section {
-      padding: var(--sp-10) 0;
-    }
-  }
+
   @media (min-width: 640px) {
     .showcase {
       grid-template-columns: repeat(2, 1fr);

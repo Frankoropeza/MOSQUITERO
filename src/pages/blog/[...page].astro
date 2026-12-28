@@ -23,8 +23,10 @@
 // ============================================================================
 import type { GetStaticPaths, Page } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
+import SectionMenu from "@components/SectionMenu.astro";
+import Hero from "@components/Hero.astro";
+import { METAS, metaPaginada } from "@config/metas";
 import PageLayout from "@layouts/PageLayout.astro";
-import SectionHeading from "@components/SectionHeading.astro";
 import BlogCard from "@components/BlogCard.astro";
 import BlogSidebar from "@components/BlogSidebar.astro";
 import BlogCategoryNav from "@components/BlogCategoryNav.astro";
@@ -102,10 +104,12 @@ const description = esPrimera
 
 // schemaData → CollectionPage + ItemList (pageType 'directory'). Contrato EXACTO
 // de lib/seo.ts: list { name, description, path, items:[{ name, path, image?, description? }] }.
+const clave = "blog";
+const editorial = esPrimera ? {title: METAS[clave]?.title ?? title, description: METAS[clave]?.desc ?? description} : metaPaginada(clave, "Blog de mosquiteros", page.currentPage, page.lastPage);
 const schemaData = {
   list: {
     name: "Blog de Mosquitero.mx",
-    description,
+    description: editorial.description,
     path: page.url.current,
     items: page.data.map((post) => ({
       name: post.data.title,
@@ -122,29 +126,21 @@ const breadcrumbs = esPrimera
 ---
 
 <PageLayout
-  title={title}
-  description={description}
+  title={editorial.title}
+  description={editorial.description}
   pageType="directory"
   schemaData={schemaData}
   breadcrumbs={breadcrumbs}
 >
-  <section class="section">
-    <div class="container">
-      {/* SectionHeading en su layout CANÓNICO (duo, 2 párrafos): el índice del
-          blog es una SECCIÓN del sitio y abre igual que todas las demás.
-          as="h1" porque esta página NO tiene Hero: este encabezado es el título
-          del documento. Con el default (h2) la página se quedaba sin H1. */}
-      <SectionHeading
-        as="h1"
-        eyebrow="Blog"
-        title="Guías de mosquiteros"
-        body={[
+  <Hero badge="Blog" ctas={[{text:"Artículos sobre mosquiteros",href:"#guias-publicadas"}]} title="Guías de" accent={esPrimera ? "mosquiteros" : `mosquiteros · página ${page.currentPage}`} subtitle={editorial.description} descRight={[
           "Casi todas las dudas que nos llegan por WhatsApp se repiten: cómo medir el vano, qué tipo de mosquitero va con cada ventana y qué malla aguanta un gato. Aquí las respondemos con calma y por escrito.",
           "Lo que leas aquí es lo mismo que te diríamos por teléfono, sin letra chica. Si tu caso no encaja en ninguna guía, mándanos una foto de tu ventana y lo vemos contigo.",
-        ]}
-      />
+        ]} />
+  <SectionMenu />
+  <section class="section">
+    <div class="container">
 
-      <dl class="blog-datos">
+      <dl class="blog-datos" id="guias-publicadas">
         <div>
           <dt class="blog-datos__term">Guías publicadas</dt>
           <dd>{page.total} guías publicadas</dd>
@@ -326,9 +322,7 @@ const breadcrumbs = esPrimera
     border-radius: var(--radius-lg);
   }
 
-  @media (min-width: 768px) {
-    .section { padding: var(--sp-10) 0; }
-  }
+
   @media (min-width: 1024px) {
     .blog__lead {
       grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);

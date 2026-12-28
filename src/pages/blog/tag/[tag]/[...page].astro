@@ -18,6 +18,7 @@
 // ============================================================================
 import type { GetStaticPaths, Page } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
+import { METAS, metaPaginada } from "@config/metas";
 import PageLayout from "@layouts/PageLayout.astro";
 import SectionHeading from "@components/SectionHeading.astro";
 import BlogCard from "@components/BlogCard.astro";
@@ -61,10 +62,12 @@ const description = esPrimera
   ? `${page.total === 1 ? "Artículo" : "Artículos"} del blog de Mosquitero.mx sobre ${labelMin}: guías para elegir, medir, instalar y mantener mosquiteros a medida.`
   : `Página ${page.currentPage} de ${page.lastPage} de artículos sobre ${labelMin}: consulta guías prácticas para elegir, medir, instalar y mantener mosquiteros a medida.`;
 
+const clave = `tag/${tag}`;
+const editorial = esPrimera ? {title: METAS[clave]?.title ?? title, description: METAS[clave]?.desc ?? description} : metaPaginada(clave, label + " · mosquiteros", page.currentPage, page.lastPage);
 const schemaData = {
   list: {
     name: `${label} — blog de Mosquitero.mx`,
-    description,
+    description: editorial.description,
     path: page.url.current,
     items: posts.map((post) => ({
       name: post.data.title,
@@ -79,8 +82,8 @@ const breadcrumbs = esPrimera ? [{ label: "Blog", href: "/blog/" }, { label }] :
 ---
 
 <PageLayout
-  title={title}
-  description={description}
+  title={editorial.title}
+  description={editorial.description}
   pageType="directory"
   schemaData={schemaData}
   breadcrumbs={breadcrumbs}
@@ -92,7 +95,7 @@ const breadcrumbs = esPrimera ? [{ label: "Blog", href: "/blog/" }, { label }] :
       <SectionHeading
         as="h1"
         eyebrow="Tema"
-        title={label}
+        title={(METAS[clave]?.h1 ?? label) + (esPrimera ? "" : ` · página ${page.currentPage}`)}
         body={[
           `Todo lo que hemos escrito sobre ${labelMin}. Los temas cruzan las categorías del blog: un mismo artículo puede resolver una duda de medición y otra de mantenimiento.`,
           "Si buscas algo más concreto, el índice del blog está ordenado por categoría — o escríbenos y te decimos directamente qué aplica a tu ventana.",
@@ -194,11 +197,7 @@ const breadcrumbs = esPrimera ? [{ label: "Blog", href: "/blog/" }, { label }] :
     outline-offset: 2px;
   }
 
-  @media (min-width: 768px) {
-    .section {
-      padding: var(--sp-10) 0;
-    }
-  }
+
   @media (min-width: 1024px) {
     .blog {
       grid-template-columns: minmax(0, 1fr) 20rem;

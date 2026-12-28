@@ -22,7 +22,7 @@ const visiblePages = [...new Set([1, currentPage - 1, currentPage, currentPage +
   <nav class="bp" aria-label="Paginación">
     <div class="bp__controls">
       {prevUrl ? (
-        <a class="bp__control" href={prevUrl} rel="prev" aria-label="Página anterior"><span aria-hidden="true">←</span><span class="bp__word"> Anteriores</span></a>
+        <a class="bp__control" href={prevUrl} rel="prev" aria-label="Anteriores páginas"><span aria-hidden="true">←</span><span class="bp__word"> Anteriores</span></a>
       ) : (
         <span class="bp__control is-off" aria-hidden="true">←<span class="bp__word"> Anteriores</span></span>
       )}
@@ -43,7 +43,7 @@ const visiblePages = [...new Set([1, currentPage - 1, currentPage, currentPage +
       </ol>
 
       {nextUrl ? (
-        <a class="bp__control" href={nextUrl} rel="next" aria-label="Página siguiente"><span class="bp__word">Siguientes </span><span aria-hidden="true">→</span></a>
+        <a class="bp__control" href={nextUrl} rel="next" aria-label="Siguientes páginas"><span class="bp__word">Siguientes </span><span aria-hidden="true">→</span></a>
       ) : (
         <span class="bp__control is-off" aria-hidden="true"><span class="bp__word">Siguientes </span>→</span>
       )}

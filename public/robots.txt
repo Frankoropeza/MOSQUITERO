@@ -5,6 +5,7 @@
 
 # ─── Reglas globales ───
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /api/
 Disallow: /draft/
@@ -14,9 +15,11 @@ Disallow: /gracias
 
 # ─── Google (prioritario) ───
 User-agent: Googlebot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Googlebot-Image
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /img/
 Allow: /images/
 Allow: /*.avif
@@ -27,122 +30,160 @@ Allow: /*.png
 Allow: /*.svg
 
 User-agent: Googlebot-News
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /blog/
 
 # ─── Bing y otros buscadores ───
 User-agent: Bingbot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: DuckDuckBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Yandex
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ─── Redes sociales (necesario para previews OG / Twitter Cards) ───
 User-agent: facebookexternalhit
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Facebot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Twitterbot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: LinkedInBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: WhatsApp
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Pinterest
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Slackbot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: TelegramBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ─── Motores de IA / GEO (PERMITIDOS por defecto — ver DECISIÓN arriba) ───
 User-agent: GPTBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: ChatGPT-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: OAI-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Google-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: GoogleOther
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: anthropic-ai
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Claude-Web
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: ClaudeBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Perplexity-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Applebot-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: CCBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Bytespider
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Amazonbot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Meta-ExternalAgent
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: meta-externalfetcher
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: DuckAssistBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: cohere-ai
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: YouBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: MistralAI-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Google-CloudVertexBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ─── Bots/scrapers bloqueados ───
 #   del portafolio; caen en las reglas globales (User-agent: *).
 User-agent: SemrushBot
+Content-Signal: search=no, ai-input=no, ai-train=no
 Disallow: /
 
 User-agent: MJ12bot
+Content-Signal: search=no, ai-input=no, ai-train=no
 Disallow: /
 
 User-agent: DotBot
+Content-Signal: search=no, ai-input=no, ai-train=no
 Disallow: /
 
 User-agent: BLEXBot
+Content-Signal: search=no, ai-input=no, ai-train=no
 Disallow: /
 
 User-agent: DataForSeoBot
+Content-Signal: search=no, ai-input=no, ai-train=no
 Disallow: /
 
 # ─── Sitemaps (REEMPLAZA el dominio) ───

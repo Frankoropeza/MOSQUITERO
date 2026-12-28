@@ -1,0 +1,27 @@
+---
+import SectionHeading from "@components/SectionHeading.astro";
+import { MEDICION_CONDICION, GARANTIA_TEXTO, GARANTIA_EXCLUYE, NOTA_PRECIOS_REFERENCIA } from "@config/precios";
+const RAZONES = [
+  {titulo:"Fabricación sobre tu vano",texto:"Tomamos la medida de tu ventana para fabricar la pieza.",href:"/servicios/fabricacion/"},
+  {titulo:"Medición a domicilio",texto:`La visita es ${MEDICION_CONDICION.toLowerCase()}.`,href:"/servicios/medicion/"},
+  {titulo:"Garantía del mosquitero",texto:GARANTIA_TEXTO + ". " + GARANTIA_EXCLUYE + ".",href:"/servicios/instalacion/"},
+  {titulo:"Precios con IVA",texto:NOTA_PRECIOS_REFERENCIA,href:"/blog/de-que-depende-el-precio-de-un-mosquitero/"},
+  {titulo:"Cambio de malla",texto:"Si el marco está sano, puedes conservar la pieza.",href:"/servicios/reparacion/"},
+];
+---
+<section class="section">
+  <div class="container">
+    <SectionHeading eyebrow="Condiciones" title="Por qué pedir tu mosquitero a medida" body={[
+      "Desde la medición puedes revisar qué incluye el precio por pieza y qué cubre la garantía una vez instalado el mosquitero.",
+      "Si ya tienes uno y la tela se rasgó, también podemos revisar si el marco sirve para un cambio de malla.",
+    ]} />
+    <ul class="reticula razones" role="list">
+      {RAZONES.map(r => <li><h3><a href={r.href}>{r.titulo}</a></h3><p>{r.texto}</p></li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .razones li { padding:var(--sp-4); border-top:2px solid var(--c-ink); background:var(--c-surface); }
+  .razones h3 { margin:0; font-size:var(--text-lg); }
+  .razones p { margin:var(--sp-2) 0 0; }
+</style>

@@ -256,6 +256,7 @@ const faqs: { question: string; answer: string }[] = [
 >
   {/* ═══ 1) HERO — H1 único. Las secciones de abajo abren en H2. ═══ */}
   <Hero
+    badge="Mosquiteros a medida"
     title="Tipos de mosquiteros para cada"
     accent="ventana"
     subtitle={`Seis tipos a medida —enrollable, corredizo, abatible, plisado, magnético y fijo— con instalación en CDMX y Edomex desde ${formatearPrecio(precioMasBajo("ventana"))}. Te decimos cuál va con tu ventana antes de que pidas la pieza equivocada.`}
@@ -279,7 +280,7 @@ const faqs: { question: string; answer: string }[] = [
           "Además vendemos malla, perfiles y herrajes por separado para quien repara por su cuenta. Entra a cualquier tipo para ver cómo funciona y en qué ventana encaja.",
         ]}
       />
-      <div class="showcase">
+      <div class="reticula showcase">
         {showcase.map((cat, i) => (
           <CategoryCard
             label={cat.label}
@@ -551,11 +552,7 @@ const faqs: { question: string; answer: string }[] = [
       grid-template-columns: repeat(2, 1fr);
     }
   }
-  @media (min-width: 768px) {
-    .section {
-      padding: var(--sp-10) 0;
-    }
-  }
+
   @media (min-width: 1024px) {
     .showcase {
       grid-template-columns: repeat(3, 1fr);

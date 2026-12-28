@@ -1,0 +1,41 @@
+---
+import { carga, medidas, variantes } from '@lib/imagenes.mjs';
+
+interface Props {
+  src: string;
+  alt: string;
+  title?: string;
+  uso?: keyof typeof medidas;
+  /** Medidas obligatorias cuando la imagen no vive en /images/. */
+  width?: number;
+  height?: number;
+  priority?: boolean;
+  loading?: 'eager' | 'lazy';
+  sizes?: string;
+  class?: string;
+}
+const { src, alt, title, uso = 'prosa', priority = false, loading, sizes, class: className } = Astro.props;
+const load = carga(priority, loading);
+const anchos = uso === 'lateral' ? [192] : [480, 768];
+const local = src.startsWith('/images/');
+const original = local ? await variantes(src, import.meta.env.DEV || src.endsWith('.svg') ? [] : anchos) : undefined;
+const { width, height } = original ?? Astro.props;
+if (!width || !height) throw new Error('Img: faltan dimensiones para ' + src);
+const ancho = sizes ?? medidas[uso];
+// Al extraer el <img> de la tarjeta hay que conservar su selector scoped de Astro.
+const scope = Object.fromEntries(Object.entries(Astro.props).filter(([key]) => key.startsWith('data-astro-cid-')));
+---
+<img
+  src={src}
+  alt={alt}
+  title={title}
+  width={width}
+  height={height}
+  loading={load}
+  decoding={priority ? undefined : 'async'}
+  fetchpriority={priority ? 'high' : undefined}
+  srcset={original?.srcset}
+  sizes={original?.srcset ? (priority ? ancho : 'auto, ' + ancho) : undefined}
+  class={className}
+  {...scope}
+/>

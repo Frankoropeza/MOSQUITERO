@@ -1,4 +1,5 @@
 ---
+import Img from "./Img.astro";
 import { imagenDeArticulo } from '@lib/lectura';
 import { anchorText } from '@config/anchors';
 // BlogCard.astro — Tarjeta de artículo para los listados del blog (/blog, categoría, tag).
@@ -56,10 +57,8 @@ const {
   variant = 'card',
   minutos,
   headingLevel = 3,
-  index = 0,
 } = Astro.props;
 
-const eager = index === 0;
 const src = imagenDeArticulo(image);
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const isCard = variant === 'card';
@@ -72,14 +71,9 @@ const fechaCorta = pubDate.toLocaleDateString('es-MX', { day: 'numeric', month: 
 <article class:list={['bcard', { 'bcard--featured': featured }]}>
   <a class="bcard__link" href={href}>
     <div class="bcard__media">
-      <img
+      <Img uso="tarjeta"
         src={src}
         alt={imageAlt ?? title}
-        width={featured ? 1200 : 600}
-        height={featured ? 675 : 338}
-        loading={eager ? 'eager' : 'lazy'}
-        fetchpriority={eager ? 'high' : undefined}
-        decoding="async"
       />
     </div>
 
@@ -105,14 +99,9 @@ const fechaCorta = pubDate.toLocaleDateString('es-MX', { day: 'numeric', month: 
 <article class:list={['bcard', { 'bcard--lead': isLead, 'bcard--row': !isLead }]}>
   <a class="bcard__link" href={href}>
     <div class="bcard__media">
-      <img
+      <Img uso="tarjeta"
         src={src}
         alt={imageAlt ?? title}
-        width={isLead ? 1200 : 600}
-        height={isLead ? 750 : 450}
-        loading={eager ? 'eager' : 'lazy'}
-        fetchpriority={eager ? 'high' : undefined}
-        decoding="async"
       />
     </div>
 
@@ -147,7 +136,7 @@ const fechaCorta = pubDate.toLocaleDateString('es-MX', { day: 'numeric', month: 
      hover con movimiento. El feedback de "esto se puede pulsar" lo dan el color
      del título y el anillo de foco — no un levantamiento de 3px. */
   .bcard:hover {
-    border-color: color-mix(in srgb, var(--c-primary) 35%, transparent);
+    border-color: color-mix(in oklab, var(--c-primary) 35%, transparent);
   }
   /* :focus-within, no :focus — el foco lo recibe el <a> interno, no la tarjeta.
      Sin esto, navegar con teclado no muestra ningún anillo alrededor del bloque. */
@@ -162,7 +151,7 @@ const fechaCorta = pubDate.toLocaleDateString('es-MX', { day: 'numeric', month: 
     text-decoration: none;
     color: inherit;
   }
-  .bcard__link:focus-visible { outline: none; } /* el anillo lo pinta :focus-within */
+  .bcard__link:focus-visible { outline: 2px solid transparent; } /* el anillo lo pinta :focus-within */
 
   /* ── Media: aspect-ratio fijo → cero CLS, todas las tarjetas de la misma altura ── */
   .bcard__media {

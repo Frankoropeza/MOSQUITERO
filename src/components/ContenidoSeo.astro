@@ -1,0 +1,33 @@
+---
+import SectionHeading from "@components/SectionHeading.astro";
+import { CONTENIDO_PORTADA as contenido } from "@config/site";
+import { segmentos } from "@lib/texto";
+---
+<section class="section" aria-labelledby="ventanas-apertura">
+  <div class="container">
+    <SectionHeading id="ventanas-apertura" eyebrow="Apertura" title={contenido.title} body={contenido.body} />
+    <div class="apertura">
+      <div>
+        {contenido.bloques.map(bloque => (
+          <div>
+            <h3>{bloque.titulo}</h3>
+            <p>{segmentos(bloque.texto).map(s => s.tipo === "enlace" ? <a href={s.href}>{s.valor}</a> : s.tipo === "negrita" ? <strong>{s.valor}</strong> : s.valor)}</p>
+          </div>
+        ))}
+      </div>
+      <aside class="resumen">
+        <h3>Qué mandar para cotizar</h3>
+        <ul>{contenido.resumen.map(punto => <li>{punto}</li>)}</ul>
+        <a href={contenido.href}>Mosquiteros para ventanas de aluminio</a>
+      </aside>
+    </div>
+  </div>
+</section>
+<style>
+  .apertura { display:grid; gap:var(--sp-6); align-items:start; }
+  .apertura h3 { margin:0 0 var(--sp-2); }
+  .apertura p { max-width:65ch; margin:0 0 var(--sp-5); }
+  .resumen { padding:var(--sp-5); border-top:2px solid var(--c-primary); background:var(--c-surface); }
+  .resumen ul { padding-inline-start:var(--sp-5); margin-block:var(--sp-4); }
+  @media (min-width:768px) { .apertura { grid-template-columns:2fr 1fr; } }
+</style>

@@ -19,7 +19,7 @@
 
 /* Las secciones se distinguen por banda, no por sombras. */
 .section {
-  padding: var(--sp-8) 0;
+  padding: var(--space-fluid-section) 0;
   background: var(--c-bg);
   color: var(--c-ink);
 }
@@ -101,7 +101,7 @@
 .bandas-alternas > * {
   --text-muted: var(--c-muted);
   --color-border: var(--c-border);
-  padding-block: clamp(2.5rem, 6vw, 5rem);
+  padding-block: var(--space-fluid-40-80);
   background: var(--band-bg);
   box-shadow: 0 0 0 100vmax var(--band-bg);
   clip-path: inset(0 -100vmax);
@@ -196,7 +196,7 @@
 .btn--sm {
   min-height: 0;
   padding: .45rem .8rem;
-  font-size: .8125rem;
+  font-size: var(--text-sm);
 }
 
 .btn--block {
@@ -244,6 +244,51 @@ a:hover {
 
 @media (min-width: 768px) {
   .section {
-    padding: var(--sp-10) 0;
+    padding: var(--space-fluid-40-64) 0;
   }
+}
+
+
+.container { container: contenido / inline-size; }
+.reticula {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--sp-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+.reticula > li { display: flex; flex-direction: column; }
+/* Una tarjeta sola dentro del <li> estira a la altura de la fila. */
+.reticula > li > :only-child { flex: 1; }
+@media (min-width: 640px)  { .reticula { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .reticula { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Filas equilibradas (DIS-18/DIS-33): evita tarjetas huérfanas cuando una
+     sección tiene exactamente 3, 5 o 6 elementos a todo el ancho. :where()
+     conserva especificidad (0,1,0) para que @container contenido gane siempre
+     en columnas con barra lateral. */
+  .reticula:where(:has(> :nth-child(3):last-child), :has(> :nth-child(5):last-child), :has(> :nth-child(6):last-child)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .reticula:where(:has(> :nth-child(5):last-child)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* ── Columnas por el ancho de la COLUMNA, no del navegador (DIS-18) ─────────
+   Las medias de arriba preguntan por el ancho del NAVEGADOR, y eso miente en
+   cuanto la retícula vive junto a una barra lateral: a 1100 px el listado del
+   blog pedía 4 columnas (3 con la variante) dentro de una columna de 666 px y
+   las tarjetas quedaban en 206 px, con el título roto en cinco líneas. Lo
+   mismo en las fichas, cuya barra entra a 1280.
+   Donde una columna se declara `container: contenido / inline-size`, estas
+   reglas mandan y la retícula se mide a sí misma. Donde no hay contenedor con
+   ese nombre no coinciden, así que la retícula a todo el ancho no cambia.
+   Los cortes salen de un piso de tarjeta de ~240 px:
+     2 columnas ≥ 34rem · 3 ≥ 48rem. Sin cuarta columna: en una columna con barra
+     lateral la tarjeta se queda sin ancho (ver tope de tres, abajo).
+   Esto sustituye a .reticula--sidebar, que hacía lo mismo a ojo. */
+@container contenido (min-width: 34rem) { .reticula { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container contenido (min-width: 48rem) { .reticula { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+@container contenido (min-width: 34rem) {
+  .reticula--par { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }

@@ -55,7 +55,7 @@ faqs:
   - question: ¿Qué pasa si las medidas que les di están mal?
     answer: "La pieza sale a la medida que nos diste, así que si el número está mal, la pieza está mal. Y en un producto a medida <strong>no hay devolución</strong>. Por eso pedimos las tres mediciones y la <strong>menor</strong> de cada terna: es la que garantiza que entre. Si te da inseguridad, pide <a href=\"/servicios/medicion/\">medición</a>: sale más barato que una pieza que no entra."
   - question: ¿Puedo cambiar de tipo de mosquitero después de pedirlo?
-    answer: "Antes de cortar el perfil, sí, y sin problema. Después ya no: el corte es a la medida y para el mecanismo de ese tipo concreto. Por eso el tipo se decide <strong>antes</strong>, con la foto de tu ventana delante. Por eso insistimos tanto en la columna de \"piénsalo si\" de cada tipo."
+    answer: "Antes de cortar el perfil, sí, y sin problema. Después ya no: el corte es a la medida y para el mecanismo de ese tipo concreto. Por eso el tipo se decide <strong>antes</strong>, con la foto de tu ventana delante. Por eso insistimos tanto en la columna de «piénsalo si» de cada tipo."
   - question: ¿Fabrican una sola pieza o hay mínimo?
     answer: "Una sola. Cotizamos <strong>por pieza</strong>, así que una ventana suelta es un trabajo válido. Ahora bien, si tienes varias, dilo de entrada: se aprovecha mejor la visita y el material."
   - question: ¿Fabrican para ventanas que no son rectangulares?

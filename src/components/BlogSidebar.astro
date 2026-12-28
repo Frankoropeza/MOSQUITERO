@@ -1,4 +1,5 @@
 ---
+import Img from "@components/Img.astro";
 import { getCollection } from "astro:content";
 import { BLOG_CATEGORIES, PRODUCT_CATEGORIES, WA_MESSAGES, waUrl } from "@config/site";
 import { tagLabel } from "@config/tags";
@@ -58,7 +59,7 @@ const fmtCorta = (fecha: Date) => fecha.toLocaleDateString("es-MX", { day: "nume
   {recientes.length > 0 && <section class="bsb__w" aria-labelledby="bsb-recientes">
     <h2 class="bsb__title" id="bsb-recientes">Artículos recientes</h2>
     <ul class="bsb__list bsb__list--posts" role="list">
-      {recientes.map((post) => <li><a class="bsb__post" href={`/blog/${post.id}/`}><img class="bsb__thumb" src={imagenDeArticulo(post.data.heroImage)} alt="" width="64" height="64" loading="lazy" decoding="async" /><span class="bsb__post-body"><span class="bsb__post-title">{post.data.title}</span><span class="bsb__post-meta"><time datetime={post.data.pubDate.toISOString()}>{fmtCorta(post.data.pubDate)}</time><span aria-hidden="true">·</span><span>{minutosLectura(post.body)} min</span></span></span></a></li>)}
+      {recientes.map((post) => <li><a class="bsb__post" href={`/blog/${post.id}/`}><Img uso="lateral" class="bsb__thumb" src={imagenDeArticulo(post.data.heroImage)} alt="" /><span class="bsb__post-body"><span class="bsb__post-title">{post.data.title}</span><span class="bsb__post-meta"><time datetime={post.data.pubDate.toISOString()}>{fmtCorta(post.data.pubDate)}</time><span aria-hidden="true">·</span><span>{minutosLectura(post.body)} min</span></span></span></a></li>)}
     </ul>
   </section>}
 

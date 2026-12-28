@@ -1,4 +1,5 @@
 ---
+import Img from "@components/Img.astro";
 {/* ArticleLayout — artículo de blog (colección .mdx): hero, prose, sidebar compartido, FAQ, relacionados. L3 blog | Origen: BOMBERO (BlogMdxLayout) + EVENTECH (Article schema) */}
 
 // ============================================================================
@@ -28,18 +29,23 @@ import { imagenDeArticulo } from "@lib/lectura";
 import PageLayout from "./PageLayout.astro";
 import BlogSidebar from "@components/BlogSidebar.astro";
 import RelatedLinks from "@components/RelatedLinks.astro";
-import FAQAccordion from "@components/FAQAccordion.astro";
+import FAQWithContact from "@components/FAQWithContact.astro";
+import Hero from "@components/Hero.astro";
+import SectionMenu from "@components/SectionMenu.astro";
+import { completarFaq } from "@lib/faq";
 import CTABanner from "@components/CTABanner.astro";
 import TablaPreciosReferencia from "@components/TablaPreciosReferencia.astro";
 import { SITE, blogCategoryLabel, waUrl } from "@config/site";
 import { tagLabel } from "@config/tags";
 
-// Hoja tipográfica del cuerpo largo (.prose). Import global a propósito: el HTML
+// Hoja tipográfica del cuerpo largo (.prosa). Import global a propósito: el HTML
 // del .mdx no lleva clases y hay que alcanzarlo por descendencia desde .prose.
-import "../styles/typography.css";
+
 
 export interface Props {
   title: string;
+  servicios: {href:string; label:string}[];
+  argumento: string[];
   seoTitle?: string;
   description: string;
   /** Slug de categoría (enum de content.config.ts). El label lo resuelve el layout. */
@@ -67,7 +73,7 @@ export interface Props {
 
 const {
   title,
-  seoTitle,
+  servicios, argumento, seoTitle,
   description,
   category,
   slug,
@@ -118,7 +124,7 @@ const schemaData = {
     author,
     ...(categoryLabel ? { section: categoryLabel } : {}),
   },
-  ...(faqs.length > 0 ? { faqs } : {}),
+  faqs: completarFaq(faqs),
 };
 
 // WhatsApp SIEMPRE vía waUrl() (regla D4). Mensaje contextual: quien atiende
@@ -137,16 +143,10 @@ const waLink = waUrl(waMessage);
   breadcrumbs={breadcrumbs}
 >
   <article class="post">
-    <header class="post__header">
-      <div class="container">
-        <div class="post__header-inner">
-          {category && categoryLabel && (
-            <a class="post__cat" href={`/blog/categoria/${category}/`}>
-              <span class="post__cat-bar" aria-hidden="true"></span>{categoryLabel}
-            </a>
-          )}
-          <h1 class="post__title">{title}</h1>
-          <p class="post__lede">{description}</p>
+    <Hero badge={categoryLabel ?? "Blog de mosquiteros"} title={title.split(" ").slice(0,-1).join(" ")} accent={title.split(" ").at(-1)} subtitle={description} descRight={argumento}
+      ctas={servicios.map(s => ({text:s.label, href:s.href}))} />
+    <SectionMenu />
+    <header class="container">
           <p class="post__meta">
             <span>Por {author}</span>
             <span class="post__dot" aria-hidden="true">·</span>
@@ -164,8 +164,6 @@ const waLink = waUrl(waMessage);
               </>
             )}
           </p>
-        </div>
-      </div>
     </header>
 
     {image && (
@@ -173,7 +171,7 @@ const waLink = waUrl(waMessage);
         <figure class="post__hero">
           {/* fetchpriority=high: es la imagen LCP del artículo. width/height
               declarados → el navegador reserva el hueco y no hay CLS. */}
-          <img src={imagenDeArticulo(image)} alt={imageAlt ?? title} width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" />
+          <Img uso="prosa" src={imagenDeArticulo(image)} alt={imageAlt ?? title} priority />
         </figure>
       </div>
     )}
@@ -181,7 +179,7 @@ const waLink = waUrl(waMessage);
     <div class="container">
       <div class="post__body">
         {/* prose: el cuerpo del .mdx entra por el slot. Estilo en typography.css. */}
-        <div class="prose">
+        <div class="prosa">
           <slot />
           {showReferencePrices && (
             <section aria-labelledby="precios-referencia-2026">
@@ -221,17 +219,17 @@ const waLink = waUrl(waMessage);
       Aquí SÍ pinta su propio H2 (a diferencia de la home): dentro de un artículo
       es un encabezado del flujo de lectura, no un encabezado de sección del
       sitio — por eso no lleva SectionHeading ni su contrato de 2 columnas. */}
-  {faqs.length > 0 && <FAQAccordion items={faqs} title="Preguntas frecuentes" headingId="faq-articulo" />}
+  <FAQWithContact items={faqs} title="Preguntas sobre este artículo" />
 
   {related.length > 0 && (
     <RelatedLinks
-      title="Sigue leyendo"
+      title="Artículos relacionados sobre mosquiteros"
       desc="Otros artículos que resuelven la misma duda desde otro ángulo."
       links={related.map((r) => ({ label: r.label, href: r.href, desc: r.description }))}
     />
   )}
 
-  <CTABanner
+  <CTABanner slot="cierre"
     heading="¿Listo para cotizar tus mosquiteros?"
     desc="Mándanos las medidas de tus ventanas por WhatsApp y te pasamos el precio por pieza, con el tipo de mosquitero y la malla que te convienen."
     btns={[{ label: "Cotizar por WhatsApp", href: waLink, icon: "wa", primary: true, external: true }]}
@@ -242,7 +240,7 @@ const waLink = waUrl(waMessage);
 
 <style>
   /* CSS vanilla + tokens (C1/C2). El estilo del CUERPO del artículo NO está
-     aquí: vive en src/styles/typography.css (.prose), importado arriba. Este
+     aquí: vive en src/styles/typography.css (.prosa), importado arriba. Este
      <style> solo viste el chrome del artículo (cabecera, hero, retícula, tags). */
 
   /* .container: mismo contrato que index.astro (90% del viewport, centrado).
@@ -333,7 +331,7 @@ const waLink = waUrl(waMessage);
     gap: var(--sp-8);
     padding-bottom: var(--sp-8);
   }
-  .prose { max-width: var(--container-prose); }
+
 
   /* ── Tags al pie ── */
   .post__tags {
@@ -361,7 +359,7 @@ const waLink = waUrl(waMessage);
 
   @media (min-width: 1024px) {
     .post__header { padding-top: var(--sp-10); }
-    .post__body { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--sp-10); }
+    .post__body { grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem); gap: var(--sp-10); }
     /* El sticky lo pone la PÁGINA (aquí), no BlogSidebar: un componente que se
        posiciona a sí mismo no se puede reutilizar en otra retícula. El offset
        descuenta la altura COMPACTA del header (su estado pegado).

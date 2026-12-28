@@ -1,0 +1,67 @@
+---
+import Img from "@components/Img.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+const PROCESO = [
+  {
+    titulo: "Medición del vano", href: "/servicios/medicion/",
+    imagen: "/images/proceso/paso-1.webp", alt: "Cliente enviando las medidas de su ventana por WhatsApp",
+    textos: [
+      "Mándanos por WhatsApp el tipo de ventana o puerta y, si las tienes, las medidas.",
+      "Te decimos cómo medir o agendamos una visita para tomar las medidas exactas.",
+    ],
+  },
+  {
+    titulo: "Tipo de mosquitero y malla", href: "/blog/tipos-de-malla-mosquitero/",
+    imagen: "/images/proceso/paso-4.webp", alt: "Muestras de distintos tipos de malla para mosquitero",
+    textos: [
+      "Según cómo abre tu ventana y el uso que le das, te decimos qué tipo le queda: corredizo, enrollable, abatible o plisado.",
+      "Elegimos la malla con el mismo criterio: si hay mascotas, si pega el sol, si necesitas ver hacia afuera o frenar insectos más chicos.",
+    ],
+  },
+  {
+    titulo: "Cotización y fabricación", href: "/servicios/fabricacion/",
+    imagen: "/images/proceso/paso-5.webp", alt: "Cotización por pieza con el tipo de mosquitero y la malla acordados",
+    textos: [
+      "Recibes el precio por pieza, ya con el tipo y la malla que quedamos.",
+      "Armamos cada mosquitero a la medida de tu vano.",
+    ],
+  },
+  {
+    titulo: "Instalación y cuidado", href: "/servicios/instalacion/",
+    imagen: "/images/proceso/paso-8.webp", alt: "Prueba de que la corredera del mosquitero cierre y corra bien",
+    textos: [
+      "Lo colocamos en tu ventana o puerta, ajustado al vano: sobre su riel, con el cajón arriba o fijo al marco, según el tipo.",
+      "Verificamos que cierre y corra bien antes de irnos, y te decimos cómo limpiarlo —agua con jabón neutro y un cepillo suave— para que dure.",
+    ],
+  },
+];
+---
+<section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Proceso"
+        title="Cómo pedir tu mosquitero, paso a paso"
+        body={[
+          "Pedir un mosquitero a medida es más simple de lo que parece: empieza con un mensaje y unas medidas. No necesitas saber qué tipo es el tuyo ni cómo se llama la malla — para eso estamos.",
+          "Estos son los cuatro pasos, del primer mensaje a la pieza instalada, para que sepas qué sigue en cada momento y qué necesitamos de ti en cada uno.",
+        ]}
+      />
+      <ol class="pasos">
+        {PROCESO.map((paso,i) => (
+          <li class="paso"><h3>{i + 1}. <a href={paso.href}>{paso.titulo}</a></h3>
+            <Img uso="prosa" src={paso.imagen} alt={paso.alt} class="paso__img" />
+            <div>{paso.textos.map(texto => <p>{texto}</p>)}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+<style>
+.pasos { list-style:none; display:grid; gap:var(--sp-5); padding:0; }
+.paso { min-width:0; display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:var(--sp-3); padding-top:var(--sp-3); border-top: 2px solid var(--c-ink); }
+.paso h3, .paso p { margin:0; }
+.paso p + p { margin-top:var(--sp-2); }
+.paso__img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+@container contenido (min-width:36rem) { .pasos { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@container contenido (min-width:64rem) { .pasos { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+</style>

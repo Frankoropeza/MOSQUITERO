@@ -22,8 +22,8 @@
 // arma PageLayout con el prop `breadcrumbs`.
 // ============================================================================
 import { anchorText } from '@config/anchors';
+import Hero from "@components/Hero.astro";
 import PageLayout from "@layouts/PageLayout.astro";
-import SectionHeading from "@components/SectionHeading.astro";
 import QuoteForm from "@components/QuoteForm.astro";
 import SectionMenu from "@components/SectionMenu.astro";
 import { CONTACT, COVERAGE_STATES, WA_MESSAGES, waUrl, telUrl } from "@config/site";
@@ -83,22 +83,12 @@ const menuSecciones = [
   pageType="page"
   breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Contacto" }]}
 >
-  <section class="section">
-    <div class="container">
-      {/* as="h1": esta página NO tiene <Hero>, así que este encabezado ES el
-          título del documento. Sin esto la página queda con CERO H1 y su outline
-          arranca en nivel 2 — ni el lector de pantalla ni el rastreador saben de
-          qué trata. Mismo caso que los listados del blog. Ver `as` en
-          SectionHeading.astro. */}
-      <SectionHeading
-        as="h1"
-        eyebrow="Contacto"
-        title="Cotiza tus mosquiteros"
-        body={[
+  <Hero badge="Contacto" ctas={[{text:"Cotización por WhatsApp", href:"#qform"}]} title="Cotiza tus" accent="mosquiteros" subtitle={description} descRight={[
           "Para cotizar necesitamos dos cosas: qué tipo de ventana o puerta es, y las medidas del vano. Si no las tienes o no sabes cómo tomarlas, mándanos una foto y te decimos exactamente qué medir.",
           "Respondemos por WhatsApp, teléfono o correo. Cotizamos por pieza, con el tipo de mosquitero y la malla que corresponden a tu caso — no con un precio de catálogo que luego cambia.",
-        ]}
-      />
+        ]} />
+  <section class="section">
+    <div class="container">
 
       <ul class="canales">
         {canales.map((c) => (
@@ -178,18 +168,15 @@ const menuSecciones = [
           </p>
         </div>
       </div>
-
-      <div class="form-bloque">
-        <QuoteForm
-          eyebrow="Formulario"
-          title="O déjanos tus datos y te escribimos"
-          desc="Si prefieres no abrir WhatsApp, llena esto y te contactamos nosotros."
-        />
-      </div>
     </div>
   </section>
 
   <SectionMenu items={menuSecciones} cta={menuCta} />
+<QuoteForm slot="formulario"
+          eyebrow="Formulario"
+          title="Cotiza por WhatsApp con tus medidas"
+          desc="Agrega tus medidas y tu zona. Al enviar se abre WhatsApp con los datos listos para que los compartas."
+        />
 </PageLayout>
 
 <style>
@@ -211,7 +198,7 @@ const menuSecciones = [
   .canal__icon {
     flex-shrink: 0; display: grid; place-items: center;
     width: 44px; height: 44px; border-radius: var(--radius-md);
-    background: rgba(var(--c-primary-rgb), .08); color: var(--c-primary);
+    background: color-mix(in oklab, var(--c-primary) 8%, transparent); color: var(--c-primary);
   }
   .canal__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .canal__label {
@@ -270,7 +257,7 @@ const menuSecciones = [
 
   /* ── Desktop ── */
   @media (min-width: 768px) {
-    .section { padding: var(--sp-10) 0; }
+
     .canales { grid-template-columns: repeat(3, 1fr); }
     .datos { grid-template-columns: 1fr 1fr; gap: var(--sp-8); }
   }
