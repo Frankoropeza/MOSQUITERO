@@ -10,7 +10,7 @@ blurb: Si la rueda de tu mosquitero se rompió, identifica la carretilla que le 
 paraQuien: Para quien necesita reponer una rueda dañada en una hoja de malla que corre sobre riel.
 fotos:
   - src: /images/piezas/rodamientos-para-mosquitero-corredizo.avif
-    alt: Cuatro carretillas con rueda blanca de nailon y soporte metálico sobre una mesa
+    alt: Cuatro carretillas con rueda blanca de nailon y soporte metálico junto al riel de una ventana corrediza
   - src: /images/piezas/rodamiento-mosquitero-corredizo-riel.avif
     alt: Rueda del mosquitero apoyada en el riel de aluminio
 imagenIlustrativa: true
