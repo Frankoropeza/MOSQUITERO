@@ -264,11 +264,21 @@ const hasGallery = Boolean(gallery);
      apilarlas alargaría el bloque sin aportar nada. */
   .cdetail__thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
 
+  /* Mosaico: una foto grande y dos chicas a su lado, en la misma altura. */
+  .cdetail--compacto .cdetail__gallery { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sp-2); aspect-ratio: 2 / 1; }
+  .cdetail--compacto .cdetail__thumbs { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); min-height: 0; }
+  .cdetail--compacto .cdetail__figure { aspect-ratio: auto; min-height: 0; }
+  .cdetail--compacto .cdetail__info :global(.sech) { margin-bottom: var(--sp-4); }
+  @media (min-width: 768px) {
+    .cdetail--compacto { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .cdetail--compacto:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .cdetail--compacto:nth-child(even) .cdetail__gallery { order: -1; }
+  }
   @media (max-width: 767px) {
-    .cdetail--compacto { gap: var(--sp-5); }
-    .cdetail--compacto .cdetail__gallery { order: -1; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sp-2); aspect-ratio: 2 / 1; }
-    .cdetail--compacto .cdetail__thumbs { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); min-height: 0; }
-    .cdetail--compacto .cdetail__figure { aspect-ratio: auto; min-height: 0; }
-    .cdetail--compacto .cdetail__info :global(.sech) { margin-bottom: var(--sp-4); }
+    .cdetail--compacto { gap: var(--sp-4); }
+    .cdetail--compacto .cdetail__gallery { order: -1; }
+    .cdetail--compacto .cdetail__p { font-size: .9375rem; line-height: 1.5; }
+    .cdetail--compacto .cdetail__points { gap: var(--sp-1); margin-bottom: var(--sp-4); }
+    .cdetail--compacto .cdetail__precio { margin-bottom: var(--sp-3); }
   }
 </style>

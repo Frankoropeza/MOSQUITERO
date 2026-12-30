@@ -156,7 +156,7 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
 
       <section class="otros-l4" aria-labelledby="rel-h">
         <h2 class="otros-l4__h2" id="rel-h">{esUso ? "Mosquiteros que resuelven este espacio" : "Piezas y mosquiteros relacionados"}</h2>
-        <div class="relacion">
+        <div class="reticula reticula--cuatro relacion">
           {tipos.slice(0, 2).map((t) => {
             const p = PRECIOS_REFERENCIA[t.category as PrecioSlug];
             return <ProductCard title={t.label} href={t.href} image={t.image} imageAlt={t.imageAlt} description={t.blurb} price={p ? precioDesde(p.ventana ?? p.puerta) ?? undefined : undefined} />;
@@ -196,9 +196,7 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
   .detalle { margin: var(--sp-6) 0 0; }
   .detalle :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   .puntos { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--sp-2); max-width: 68ch; color: var(--c-ink-2); line-height: var(--leading-relaxed); }
-  .relacion { display: grid; gap: var(--sp-4); margin-top: var(--sp-5); }
-  @media (min-width: 640px) { .relacion { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) { .relacion { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .relacion { margin-top: var(--sp-5); }
   @media (min-width: 900px) { .cab__in { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-fluid-32-64); } }
   @media (max-width: 560px) { .cab__ctas .btn { width: 100%; justify-content: center; } }
 </style>

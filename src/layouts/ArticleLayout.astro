@@ -45,7 +45,6 @@ import { tagLabel } from "@config/tags";
 export interface Props {
   title: string;
   servicios: {href:string; label:string}[];
-  argumento: string[];
   seoTitle?: string;
   description: string;
   /** Slug de categoría (enum de content.config.ts). El label lo resuelve el layout. */
@@ -69,7 +68,7 @@ export interface Props {
 
 const {
   title,
-  servicios, argumento, seoTitle,
+  servicios, seoTitle,
   description,
   category,
   slug,
@@ -129,8 +128,11 @@ const waLink = waUrl(waMessage);
   breadcrumbs={breadcrumbs}
 >
   <article class="post">
-    <Hero badge={categoryLabel ?? "Blog de mosquiteros"} title={title.split(" ").slice(0,-1).join(" ")} accent={title.split(" ").at(-1)} subtitle={description} descRight={argumento}
-      ctas={servicios.map(s => ({text:s.label, href:s.href}))} />
+    <Hero compacto badge={categoryLabel ?? "Blog de mosquiteros"} title={title.split(" ").slice(0,-1).join(" ")} accent={title.split(" ").at(-1)} subtitle={description}
+      ctas={servicios.map((s, i) => ({ text: s.label, href: s.href, variant: i ? "outline" : undefined }))}>
+      {/* La foto acompaña al título; antes iban aquí dos párrafos que se repetían abajo. */}
+      {image && <Img slot="media" uso="ficha" src={imagenDeArticulo(image)} alt={imageAlt ?? title} priority />}
+    </Hero>
     <SectionMenu />
     <header class="container">
           <p class="post__meta">
@@ -143,16 +145,6 @@ const waLink = waUrl(waMessage);
             )}
           </p>
     </header>
-
-    {image && (
-      <div class="container">
-        <figure class="post__hero">
-          {/* fetchpriority=high: es la imagen LCP del artículo. width/height
-              declarados → el navegador reserva el hueco y no hay CLS. */}
-          <Img uso="prosa" src={imagenDeArticulo(image)} alt={imageAlt ?? title} priority />
-        </figure>
-      </div>
-    )}
 
     <div class="container">
       <div class="post__body">
@@ -276,7 +268,7 @@ const waLink = waUrl(waMessage);
     flex-wrap: wrap;
     align-items: center;
     gap: var(--sp-2);
-    margin: var(--sp-5) 0 0;
+    margin: var(--sp-5) 0;
     padding-top: var(--sp-4);
     border-top: 1px solid var(--c-border);   /* hairline editorial, como cada sección */
     font-size: var(--text-sm);
@@ -285,17 +277,6 @@ const waLink = waUrl(waMessage);
   .post__dot { color: var(--c-border); }
 
   /* ── Hero ── */
-  .post__hero { margin: 0 0 var(--sp-6); }
-  .post__hero img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1200 / 630;
-    object-fit: cover;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--c-border);
-    background: var(--c-surface);
-  }
 
   /* ── Retícula del cuerpo ──
      Móvil: 1 columna (el sidebar cae bajo el texto).

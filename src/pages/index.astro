@@ -13,7 +13,7 @@ import { anchorText } from '@config/anchors';
 import { PRECIOS_REFERENCIA, formatearPrecio } from "@config/precios";
 import { generales as faqs } from "@lib/faq";
 import IndicePortada from "@components/IndicePortada.astro";
-import PreciosPortada from "@components/PreciosPortada.astro";
+import PreciosCatalogo from "@components/PreciosCatalogo.astro";
 import EspaciosSeccion from "@components/EspaciosSeccion.astro";
 import CatalogoDetalle from "@components/CatalogoDetalle.astro";
 import ServiciosSeccion from "@components/ServiciosSeccion.astro";
@@ -49,8 +49,8 @@ const indice = [
   { label: "Tipos de mosquitero", href: "#tipos" },
   { label: "Precios", href: "#precios" },
   { label: "Mecanismos", href: "#a-fondo" },
-  { label: "Espacios", href: "#espacios" },
   { label: "Servicios", href: "#servicios" },
+  { label: "Espacios", href: "#espacios" },
   { label: "Garantía", href: "#condiciones" },
   { label: "Proceso", href: "#proceso" },
   { label: "Cobertura", href: "#cobertura" },
@@ -86,11 +86,11 @@ const guias = [
   <IndicePortada items={indice} />
 
   <CatalogoFichas />
-  <PreciosPortada />
+  <PreciosCatalogo />
   <CatalogoDetalle />
-  <EspaciosSeccion />
 
   <ServiciosSeccion />
+  <EspaciosSeccion />
 
   <PorQueElegirnos />
 

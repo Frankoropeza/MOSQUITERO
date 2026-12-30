@@ -64,6 +64,12 @@ export const ANCHORS: Record<string, { kw: string; variantes: readonly string[] 
   '/blog/malla-mosquitera-metalica-o-fibra-de-vidrio/': { kw: 'Malla mosquitera metálica', variantes: ['Malla mosquitero metálica', 'Tela mosquitera metálica'] }, // 700 (variantes: 400; 500)
   '/blog/malla-mosquitera-galvanizada-o-acero-inoxidable/': { kw: 'Malla mosquitera galvanizada', variantes: ['Malla mosquitera de acero inoxidable'] }, // 600 (variantes: 200)
   '/blog/tela-mosquitera-de-plastico/': { kw: 'Tela mosquitera de plástico', variantes: ['Tela para mosquitero', 'Malla mosquitera plástica'] }, // 200 (variantes: 300; 150)
+  '/blog/malla-mosquitera-negra-o-gris/': { kw: 'Malla mosquitera negra o gris', variantes: [] },
+  '/blog/mosquitero-y-persiana-en-la-misma-ventana/': { kw: 'Mosquitero con persiana', variantes: [] },
+  '/blog/mosquitero-para-ventana-descuadrada/': { kw: 'Mosquitero para ventana descuadrada', variantes: [] },
+  '/blog/mosquitero-para-bano/': { kw: 'Mosquitero para baño', variantes: [] },
+  '/blog/mosquitero-o-malla-de-seguridad/': { kw: 'Mosquitero o malla de seguridad', variantes: [] },
+  '/blog/mosquitero-para-ventana-con-manija/': { kw: 'Mosquitero para ventana con manija', variantes: [] },
   '/blog/malla-para-gatos-y-perros/': { kw: 'Malla para gatos', variantes: ['Malla mosquitera para mascotas'] }, // 250
   '/blog/mosquitero-que-no-se-vea/': { kw: 'Mosquitero que casi no se ve', variantes: [] }, // 40
   '/blog/la-malla-mosquitera-quita-aire-y-luz/': { kw: 'Malla mosquitera, aire y luz', variantes: [] },

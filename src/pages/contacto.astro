@@ -106,7 +106,7 @@ const menuSecciones = [
               </span>
               <span class="canal__body">
                 <span class="canal__label">{c.label}</span>
-                <span class="canal__valor">{c.valor}</span>
+                <span class="canal__valor">{c.valor.split("@").map((t, i) => i ? <><wbr />@{t}</> : t)}</span>
                 <span class="canal__sub">{c.sub}</span>
               </span>
             </a>
@@ -206,9 +206,8 @@ const menuSecciones = [
     letter-spacing: .04em; text-transform: uppercase; color: var(--c-muted);
   }
   .canal__valor {
-    font-family: var(--font-heading); font-size: var(--text-lg);
+    font-family: var(--font-heading); font-size: clamp(.9375rem, 1.6cqi + .55rem, var(--text-lg));
     font-weight: var(--weight-semibold); color: var(--c-ink);
-    overflow-wrap: anywhere;
   }
   .canal__sub { font-size: var(--text-sm); color: var(--c-ink-2); line-height: var(--leading-normal); }
 

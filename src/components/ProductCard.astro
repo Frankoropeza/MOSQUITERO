@@ -32,7 +32,7 @@ const { title, href, image, imageAlt, badge, description, price, variants = [], 
         <Img uso="tarjeta"
           src={image}
           alt={ilustrativa ? '' : imageAlt ?? title}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+          sizes="(max-width: 640px) 240px, (max-width: 1024px) 50vw, 320px"
           class="pcard__img"
         />
         <span class="pcard__overlay" aria-hidden="true"></span>
@@ -73,5 +73,19 @@ const { title, href, image, imageAlt, badge, description, price, variants = [], 
   .pcard__desc { font-size: var(--text-sm, .875rem); color: var(--text-muted, var(--c-muted, #6b7280)); line-height: var(--leading-normal, 1.5); margin: 0 0 auto; }
   .pcard__cta { display: inline-flex; align-items: center; gap: var(--sp-2, .5rem); margin-top: var(--sp-4, 1rem); font-size: var(--text-sm, .875rem); font-weight: var(--weight-semibold, 600); color: var(--c-ink); }
   .pcard:hover .pcard__cta { color: var(--c-primary-dark); }
+  /* DIS-36: en celular la tarjeta se lee en fila, con la foto al lado. */
+  @media (max-width: 639px) {
+    .pcard__link { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); }
+    .pcard__media { aspect-ratio: auto; height: 100%; }
+    .pcard__media :global(img) { position: absolute; inset: 0; }
+    .pcard__body { padding: var(--sp-4); }
+    .pcard__title { font-size: 1rem; margin-bottom: var(--sp-1); }
+    .pcard__desc { line-height: 1.4; }
+    .pcard__precio { margin-top: var(--sp-2); }
+    .pcard__variants { margin: var(--sp-2) 0 0; gap: 0 .75rem; font-size: var(--text-xs); }
+    .pcard__variants li { border: 0; padding: 0; }
+    .pcard__cta { margin-top: var(--sp-2); }
+    .pcard__nota { left: 0; font-size: .6875rem; text-align: center; }
+  }
   .pcard__link:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
 </style>

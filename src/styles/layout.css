@@ -134,8 +134,9 @@
 
 @media (max-width: 480px) {
   .bandas-alternas {
-    margin-top: var(--sp-8);
+    margin-top: var(--sp-6);
   }
+  .bandas-alternas > * { padding-block: var(--sp-5); }
 }
 
 /* Botones rectos: sólo su color/fondo conservan transición. */

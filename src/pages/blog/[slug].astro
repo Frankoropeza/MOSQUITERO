@@ -64,10 +64,6 @@ const servicios = (post.data.relatedServices ?? []).map(ref => {
   const href = `/servicios/${ref.id}/`;
   return {label:anchorText(href), href};
 });
-const argumento = (post.body ?? "").split(/\n\s*\n/).map(p => p.trim())
-  .filter(p => p && !/^[#<>!|*-]/.test(p)).slice(0,2)
-  .map(p => p.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`]/g, "").replace(/\s+/g," "));
-
 ---
 
 <ArticleLayout
@@ -85,7 +81,6 @@ const argumento = (post.body ?? "").split(/\n\s*\n/).map(p => p.trim())
   minutos={minutosLectura(post.body)}
   related={relacionados.slice(0,4)}
   servicios={servicios}
-  argumento={argumento}
 >
   <Prosa contenido={Content} />
 </ArticleLayout>

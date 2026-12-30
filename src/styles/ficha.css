@@ -470,3 +470,6 @@
     align-items: start;
   }
 }
+
+/* En celular la barra queda al final: el índice de la página ya no sirve ahí. */
+@media (max-width: 1023px) { .sidebar .widget:has(.toc) { display: none; } }
