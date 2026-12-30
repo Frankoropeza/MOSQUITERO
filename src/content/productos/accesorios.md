@@ -9,7 +9,9 @@ blurb: Malla por metro, perfiles, herrajes y rodamientos. Para quien repara por 
 subcategories:
   - label: Malla por metro
     href: /mosquiteros/malla-mosquitera/
-  - label: Herrajes y perfiles
+  - label: Perfil de aluminio
+    href: /mosquiteros/accesorios/perfil-de-aluminio/
+  - label: Herrajes para puerta
     href: /mosquiteros/accesorios/herrajes/
 gallery:
   main:

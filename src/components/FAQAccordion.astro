@@ -78,9 +78,9 @@ const faqSchema = emitSchema ? {
         ))}
       </div>
       {hasAside && (
-        <aside class="faq__aside">
+        <div class="faq__aside">
           <div class="faq__sticky"><slot name="aside" /></div>
-        </aside>
+        </div>
       )}
     </div>
   </div>

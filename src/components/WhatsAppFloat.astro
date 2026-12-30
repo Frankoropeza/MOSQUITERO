@@ -60,8 +60,11 @@ const href = message ? waUrl(WA_MESSAGES[message]) : waUrl(mensajeDePagina(Astro
   /* Aparece al pasar la primera pantalla: ahí el contacto ya está en el encabezado. */
   @supports (animation-timeline: scroll()) {
     .wa-float { --wa-linea: scroll(root); animation: wa-aparece linear both; animation-timeline: var(--wa-linea); animation-range: 55vh 60vh; }
-    @keyframes wa-aparece { from { visibility: hidden; opacity: 0; } to { visibility: visible; opacity: 1; } }
+    .wa-float:focus-visible { animation: none; }
+    @keyframes wa-aparece { from { clip-path: inset(50%); opacity: 0; } to { opacity: 1; } }
   }
+  /* Sin JavaScript nadie lo aparta: va en el flujo, al final de la página. */
+  @media (scripting: none) { .wa-float { position: static; width: fit-content; margin-inline: auto; animation: none; } .wa-float__label { display: inline; } }
 </style>
 
 <script>

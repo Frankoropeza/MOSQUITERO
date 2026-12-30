@@ -31,7 +31,7 @@ const { title, href, image, imageAlt, badge, description, price, variants = [], 
       <div class="pcard__media">
         <Img uso="tarjeta"
           src={image}
-          alt={ilustrativa ? '' : imageAlt ?? title}
+          alt={imageAlt ?? title}
           sizes="(max-width: 640px) 240px, (max-width: 1024px) 50vw, 320px"
           class="pcard__img"
         />
@@ -75,8 +75,8 @@ const { title, href, image, imageAlt, badge, description, price, variants = [], 
   .pcard:hover .pcard__cta { color: var(--c-primary-dark); }
   /* DIS-36: en celular la tarjeta se lee en fila, con la foto al lado. */
   @media (max-width: 639px) {
-    .pcard__link { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); }
-    .pcard__media { aspect-ratio: auto; height: 100%; }
+    .pcard__link { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); }
+    .pcard__media { aspect-ratio: 1; align-self: start; margin: var(--sp-3) 0 0 var(--sp-3); }
     .pcard__media :global(img) { position: absolute; inset: 0; }
     .pcard__body { padding: var(--sp-4); }
     .pcard__title { font-size: 1rem; margin-bottom: var(--sp-1); }

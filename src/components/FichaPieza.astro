@@ -39,7 +39,7 @@ const servicios = SERVICES.filter((s) => pieza.servicios.some((r) => r.id === s.
 const indice = [
   ...pieza.secciones.map((s, i) => ({ id: `s${i + 1}`, label: s.titulo })),
   { id: "elegir", label: "Cuándo te conviene" },
-  { id: "datos", label: "Datos de la pieza" },
+  { id: "datos", label: esUso ? "Datos del mosquitero" : "Datos de la pieza" },
   { id: "cotizar", label: "Qué mandar para cotizar" },
 ];
 const [principal, ...detalles] = pieza.fotos;
@@ -49,7 +49,7 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
 <PageLayout
   title={pieza.seoTitle}
   description={pieza.seoDescription}
-  image={pieza.imagenIlustrativa ? undefined : principal.src}
+  image={principal.src}
   pageType={esUso ? "service" : "page"}
   breadcrumbs={[
     { label: "Inicio", href: "/" },
@@ -65,7 +65,7 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
   <section class="cab">
     <div class="container cab__in">
       <figure class="cab__fotos">
-        <Img uso="ficha" src={principal.src} alt={pieza.imagenIlustrativa ? "" : principal.alt} priority class="cab__foto" />
+        <Img uso="ficha" src={principal.src} alt={principal.alt} priority class="cab__foto" />
         {pieza.imagenIlustrativa && <figcaption>Imagen ilustrativa</figcaption>}
       </figure>
       <div class="cab__txt">
@@ -97,7 +97,7 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
               </section>
               {i === 0 && detalles[0] && (
                 <figure class="detalle">
-                  <Img uso="prosa" src={detalles[0].src} alt={pieza.imagenIlustrativa ? "" : detalles[0].alt} />
+                  <Img uso="prosa" src={detalles[0].src} alt={detalles[0].alt} />
                   {pieza.imagenIlustrativa && <figcaption>Imagen ilustrativa</figcaption>}
                 </figure>
               )}
@@ -113,7 +113,7 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
           </section>
 
           <section class="bloque" id="datos">
-            <h2 class="bloque__h2">Datos de {pieza.label.charAt(0).toLowerCase() + pieza.label.slice(1)}</h2>
+            <h2 class="bloque__h2">{esUso ? "Datos del mosquitero para" : "Datos de"} {pieza.label.charAt(0).toLowerCase() + pieza.label.slice(1)}</h2>
             <table class="datos"><tbody>
               {pieza.datos.map((d) => <tr><th scope="row">{d.label}</th><td set:html={enLinea(d.value)} /></tr>)}
             </tbody></table>
@@ -159,7 +159,8 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
         <div class="reticula reticula--cuatro relacion">
           {tipos.slice(0, 2).map((t) => {
             const p = PRECIOS_REFERENCIA[t.category as PrecioSlug];
-            return <ProductCard title={t.label} href={t.href} image={t.image} imageAlt={t.imageAlt} description={t.blurb} price={p ? precioDesde(p.ventana ?? p.puerta) ?? undefined : undefined} />;
+            const porPuerta = pieza.slug === "para-balcones-y-terrazas" && p?.puerta;
+            return <ProductCard title={t.label} href={t.href} image={t.image} imageAlt={t.imageAlt} description={t.blurb} price={porPuerta ? `${precioDesde(p.puerta)} por puerta` : p ? precioDesde(p.ventana ?? p.puerta) ?? undefined : undefined} />;
           })}
           {relacionadas.map((p) => <ProductCard title={p.label} href={hrefPieza(p)} image={p.fotos[0].src} imageAlt={p.fotos[0].alt} ilustrativa={p.imagenIlustrativa} description={p.blurb} price={p.grupo === "usos" ? undefined : PRECIO_COTIZACION} />)}
         </div>

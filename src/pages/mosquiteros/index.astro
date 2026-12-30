@@ -342,11 +342,11 @@ const faqs: { question: string; answer: string }[] = [
                 <th scope="row" class="tabla__tipo">
                   <a href={`/mosquiteros/${d.slug}/`}>{d.tipo}</a>
                 </th>
-                <td>{d.abre}</td>
-                <td>{d.vaCon}</td>
-                <td class="tabla__pero">{d.piensaloSi}</td>
-                <td class="tabla__precio">{precioTabla(PRECIOS_REFERENCIA[d.slug].ventana)}</td>
-                <td class="tabla__precio">{precioTabla(PRECIOS_REFERENCIA[d.slug].puerta)}</td>
+                <td data-t="Cómo abre">{d.abre}</td>
+                <td data-t="Va con">{d.vaCon}</td>
+                <td class="tabla__pero" data-t="Piénsalo si">{d.piensaloSi}</td>
+                <td class="tabla__precio" data-t="Ventana desde">{precioTabla(PRECIOS_REFERENCIA[d.slug].ventana)}</td>
+                <td class="tabla__precio" data-t="Puerta desde">{precioTabla(PRECIOS_REFERENCIA[d.slug].puerta)}</td>
               </tr>
             ))}
           </tbody>
@@ -561,11 +561,14 @@ const faqs: { question: string; answer: string }[] = [
       grid-template-columns: repeat(3, 1fr);
     }
   }
+  /* En celular cada tipo es una ficha: nada queda fuera de la pantalla. */
   @media (max-width: 767px) {
-    .tabla tbody .tabla__tipo {
-      position: sticky;
-      left: 0;
-      background: var(--c-bg);
-    }
+    .tabla { min-width: 0; }
+    .tabla, .tabla__caption, .tabla tbody { display: block; }
+    .tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .tabla tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-4); padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--c-ink); }
+    .tabla tbody th, .tabla tbody td { grid-column: 1 / -1; padding: 0; border: 0; }
+    .tabla tbody td.tabla__precio { grid-column: auto; text-align: left; }
+    .tabla td::before { content: attr(data-t); display: block; font: 500 var(--text-xs) var(--font-ui); color: var(--c-muted); }
   }
 </style>
