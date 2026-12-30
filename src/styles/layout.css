@@ -292,3 +292,5 @@ a:hover {
 @container contenido (min-width: 34rem) {
   .reticula--par { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+/* Ocho tarjetas a todo el ancho: dos filas de cuatro, sin huérfanas. */
+@container contenido (min-width: 64rem) { .reticula--cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

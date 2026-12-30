@@ -1,0 +1,96 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Hero from "@components/Hero.astro";
+import SectionMenu from "@components/SectionMenu.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import ProductCard from "@components/ProductCard.astro";
+import FAQAccordion from "@components/FAQAccordion.astro";
+import QuoteForm from "@components/QuoteForm.astro";
+import { anchorText } from "@config/anchors";
+import { PRECIOS_REFERENCIA, formatearPrecio } from "@config/precios";
+import { PRECIO_COTIZACION, hrefPieza, piezas } from "@lib/piezas";
+
+const mallas = await piezas("mallas");
+const refacciones = await piezas("refacciones");
+const columnas = ["Resistencia al uso", "Vista y paso de aire", "Dónde rinde mejor"];
+const dato = (p: (typeof mallas)[number], label: string) => p.datos.find((d) => d.label === label)?.value.replace(/\*\*/g, "") ?? "n/d";
+
+const title = "Malla mosquitera por metro o instalada en tu marco | CDMX";
+const description = "Malla mosquitera de fibra de vidrio, aluminio, reforzada, acero inoxidable y de sombra. Pídela por metro o instalada en tu marco en CDMX y Edomex.";
+const faqs = [
+  { question: "¿Cómo se llama la tela para mosquitero?", answer: `Se pide como <strong>malla mosquitera</strong> o tela mosquitera; es lo mismo. Lo que cambia es el material: fibra de vidrio recubierta, aluminio, acero inoxidable, tejido reforzado o malla de sombra. Al pedirla di el material y la medida del marco, porque «tela para mosquitero» a secas puede acabar en un rollo de plástico delgado.` },
+  { question: "¿Cuánta malla mosquitera compro para una ventana?", answer: `Mide el marco por fuera, ancho y alto, y suma un margen por lado para poder tensarla y recortarla. Con el corte justo no hay de dónde jalar. Si tienes varias hojas, mándanos <strong>todas las medidas juntas</strong>: a veces salen del mismo ancho de rollo con menos desperdicio.` },
+  { question: "¿Qué malla mosquitera dura más?", answer: `Depende de qué la gasta. Si es el sol y la humedad, el <a href="/mosquiteros/malla-mosquitera/acero-inoxidable/">acero inoxidable para mosquitero</a> aguanta mejor. Si son uñas y empujones, conviene la <a href="/mosquiteros/malla-mosquitera/reforzada-para-mascotas/">malla reforzada para mascotas</a>. En una ventana común, sin mascotas ni golpes, la fibra de vidrio cumple y se cambia con facilidad.` },
+  { question: "¿Pueden poner la malla en el marco que ya tengo?", answer: `Sí, si el bastidor está recto y las esquinas no se han abierto. El cambio de malla tiene un precio de referencia <strong>desde ${formatearPrecio(PRECIOS_REFERENCIA.cambioDeMalla.ventana)} por hoja</strong> de ventana, con IVA. Una malla especial, como la reforzada o la inoxidable, se cotiza aparte. El detalle está en <a href="/servicios/reparacion/">reparación de mosquiteros</a>.` },
+  { question: "¿La malla de sombra detiene mosquitos?", answer: `Su trabajo principal es bajar el sol. Al tener el tejido más cerrado también estorba el paso de insectos, pero solo si el marco sella en todo el contorno. A cambio deja pasar menos luz. Compara ambas en la ficha de <a href="/mosquiteros/malla-mosquitera/de-sombra/">malla de sombra para ventana</a>.` },
+];
+const menu = ["/mosquiteros/", "/mosquiteros/accesorios/", "/servicios/reparacion/", "/blog/tipos-de-malla-mosquitero/"].map((href) => ({ label: anchorText(href), href }));
+---
+<PageLayout {title} {description} pageType="directory"
+  breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Mosquiteros", href: "/mosquiteros/" }, { label: "Malla mosquitera" }]}
+  schemaData={{ list: { name: "Malla mosquitera por metro", description, path: "/mosquiteros/malla-mosquitera/", items: mallas.map((p) => ({ name: p.label, path: hrefPieza(p), description: p.blurb })) }, faqs }}>
+  <Hero badge="Tela mosquitera" title="Malla mosquitera por metro o" accent="instalada en tu marco"
+    subtitle="Cinco materiales para cambiar una tela rota, armar un bastidor o pedir un mosquitero nuevo con la malla que de verdad te sirve."
+    precio={PRECIO_COTIZACION}
+    muestras={{ titulo: "¿Qué le pasa a tu ventana?", items: [
+      { label: "Uso normal en casa", meta: "fibra de vidrio", href: "/mosquiteros/malla-mosquitera/fibra-de-vidrio/" },
+      { label: "Perro o gato que rasca", meta: "reforzada", href: "/mosquiteros/malla-mosquitera/reforzada-para-mascotas/" },
+      { label: "Sol directo en la tarde", meta: "de sombra", href: "/mosquiteros/malla-mosquitera/de-sombra/" },
+      { label: "Humedad o exterior exigente", meta: "acero inoxidable", href: "/mosquiteros/malla-mosquitera/acero-inoxidable/" },
+    ] }} />
+  <SectionMenu items={menu} cta={{ label: "Cotización de malla", href: "/contacto/", icon: "arrow", sub: "Material y medidas" }} />
+
+  <section class="section" id="materiales"><div class="container">
+    <SectionHeading eyebrow="Materiales" title="Tipos de malla mosquitera que puedes pedir" body={[
+      "Todas detienen insectos cuando están bien tensadas. Se distinguen por lo que soportan, por cuánta luz dejan pasar y por el marco que necesitan.",
+      "Entra a la ficha del material que se parece a tu caso para saber qué medir y cuándo es mejor otra opción.",
+    ]} />
+    <div class="reticula mallas">
+      {mallas.map((p) => <ProductCard title={p.label} href={hrefPieza(p)} image={p.fotos[0].src} imageAlt={p.fotos[0].alt} ilustrativa={p.imagenIlustrativa} description={p.blurb} price={PRECIO_COTIZACION} />)}
+    </div>
+  </div></section>
+
+  <section class="section section--surface" id="comparar"><div class="container">
+    <SectionHeading layout="simple" align="left" eyebrow="Comparación" title="Qué malla mosquitera aguanta tu caso" desc="Los mismos datos en las cinco, para leerlas de corrido." />
+    <div class="tabla" tabindex="0" role="region" aria-label="Comparación de mallas mosquiteras"><table>
+      <thead><tr><th scope="col">Malla</th>{columnas.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody>{mallas.map((p) => <tr><th scope="row"><a href={hrefPieza(p)}>{p.label}</a></th>{columnas.map((c) => <td data-t={c}>{dato(p, c)}</td>)}</tr>)}</tbody>
+    </table></div>
+    <p class="nota">Si dudas entre dos, la guía de <a href="/blog/tipos-de-malla-mosquitero/">{anchorText("/blog/tipos-de-malla-mosquitero/", { minuscula: true })}</a> las explica con ejemplos de ventana, puerta y patio.</p>
+  </div></section>
+
+  <section class="section section--mint" id="montaje"><div class="container">
+    <SectionHeading eyebrow="Montaje" title="Lo que lleva la malla para quedar tensa" body={[
+      "La tela sola no se sostiene. Va metida en la ranura del marco con un cordón, y ese marco depende de que sus esquinas sigan a escuadra.",
+      "Si vas a cambiarla tú, revisa estas piezas antes de cortar. Si algo está vencido, sale mejor pedirlo todo en la misma cotización.",
+    ]} />
+    <ul class="piezas" role="list">{refacciones.slice(0, 3).map((p) => <li><h3><a href={hrefPieza(p)}>{anchorText(hrefPieza(p))}</a></h3><p>{p.blurb}</p></li>)}</ul>
+  </div></section>
+
+  <section class="section section--faq" id="faq"><div class="container">
+    <SectionHeading id="faq-heading" layout="simple" align="left" eyebrow="Dudas" title="Preguntas sobre malla mosquitera" />
+    <div class="faq-bloque"><FAQAccordion items={faqs} title="" flush><QuoteForm slot="aside" /></FAQAccordion></div>
+  </div></section>
+</PageLayout>
+<style>
+  @container contenido (min-width: 72rem) { .mallas { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .tabla { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: var(--sp-3) var(--sp-4) var(--sp-3) 0; border-bottom: 1px solid var(--c-line); text-align: left; vertical-align: top; }
+  thead th { border-bottom: 1px solid var(--c-ink); font-size: var(--text-sm); }
+  tbody th { min-width: 11rem; }
+  td { color: var(--c-ink-2); }
+  .nota { margin: var(--sp-5) 0 0; max-width: 68ch; }
+  .piezas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-5); }
+  .piezas li { border-top: 1px solid var(--c-ink); padding-top: var(--sp-3); }
+  .piezas h3 { margin: 0 0 var(--sp-2); font-size: var(--text-lg); }
+  .piezas p { margin: 0; color: var(--c-ink-2); }
+  @media (min-width: 768px) { .piezas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody, tr, tbody th, td { display: block; }
+    tr { padding-block: var(--sp-4); border-bottom: 1px solid var(--c-ink); }
+    tbody th, td { border: 0; padding: var(--sp-1) 0; }
+    td::before { content: attr(data-t); display: block; font-size: var(--text-sm); color: var(--c-muted); }
+  }
+</style>

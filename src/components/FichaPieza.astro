@@ -1,0 +1,204 @@
+---
+// Ficha de malla, refacción o uso (colección `piezas`). Orden FIC-01 de ejemplos.mx:
+// foto, nombre, para quién, precio y siguiente paso en la primera pantalla; el
+// argumento y los datos después; las preguntas y el formulario al final.
+import { getCollection } from "astro:content";
+import PageLayout from "@layouts/PageLayout.astro";
+import Img from "@components/Img.astro";
+import ProductCard from "@components/ProductCard.astro";
+import FAQAccordion from "@components/FAQAccordion.astro";
+import QuoteForm from "@components/QuoteForm.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import SectionMenu from "@components/SectionMenu.astro";
+import { SERVICES, servicioHref, waUrl, telUrl, CONTACT, mensajeDePagina } from "@config/site";
+import { anchorText } from "@config/anchors";
+import { PRECIOS_REFERENCIA, precioDesde, type PrecioSlug } from "@config/precios";
+import { GRUPOS, PRECIO_COTIZACION, hrefPieza, piezas, type Pieza } from "@lib/piezas";
+import { enLinea } from "@lib/texto";
+import "../styles/ficha.css";
+
+interface Props { pieza: Pieza }
+const { pieza } = Astro.props;
+const grupo = GRUPOS[pieza.grupo];
+const esUso = pieza.grupo === "usos";
+const precio = esUso ? pieza.datos.find((d) => d.label === "Precio")?.value ?? PRECIO_COTIZACION : PRECIO_COTIZACION;
+const faqs = pieza.faqs.map((f) => ({ question: f.question, answer: enLinea(f.answer) }));
+
+const catalogo = await getCollection("productos");
+const tipos = pieza.productos.map((r) => catalogo.find((c) => c.id === r.id)!.data);
+const hermanas = (await piezas(pieza.grupo)).filter((p) => p.slug !== pieza.slug);
+const pedidas = await getCollection("piezas");
+const elegidas = pieza.piezas.map((r) => pedidas.find((c) => c.id === r.id)!.data);
+// Primero las piezas que trabajan con esta; se completa con las del mismo grupo.
+const relacionadas = [...elegidas, ...hermanas.filter((h) => !elegidas.some((e) => e.slug === h.slug))]
+  .slice(0, Math.max(0, 4 - Math.min(tipos.length, 2)));
+const articulos = await getCollection("articulos", ({ data }) => !data.draft);
+const guias = pieza.guias.map((r) => articulos.find((a) => a.id === r.id)!);
+const servicios = SERVICES.filter((s) => pieza.servicios.some((r) => r.id === s.id));
+
+const indice = [
+  ...pieza.secciones.map((s, i) => ({ id: `s${i + 1}`, label: s.titulo })),
+  { id: "elegir", label: "Cuándo te conviene" },
+  { id: "datos", label: "Datos de la pieza" },
+  { id: "cotizar", label: "Qué mandar para cotizar" },
+];
+const [principal, ...detalles] = pieza.fotos;
+const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/accesorios/", "/servicios/"].map((href) => ({ label: anchorText(href), href }));
+---
+
+<PageLayout
+  title={pieza.seoTitle}
+  description={pieza.seoDescription}
+  image={pieza.imagenIlustrativa ? undefined : principal.src}
+  pageType={esUso ? "service" : "page"}
+  breadcrumbs={[
+    { label: "Inicio", href: "/" },
+    ...(esUso ? [] : [{ label: "Mosquiteros", href: "/mosquiteros/" }]),
+    grupo.padre,
+    { label: pieza.label },
+  ]}
+  schemaData={{
+    ...(esUso ? { service: { name: pieza.h1, description: pieza.seoDescription, path: hrefPieza(pieza), image: principal.src } } : {}),
+    faqs,
+  }}
+>
+  <section class="cab">
+    <div class="container cab__in">
+      <figure class="cab__fotos">
+        <Img uso="ficha" src={principal.src} alt={pieza.imagenIlustrativa ? "" : principal.alt} priority class="cab__foto" />
+        {pieza.imagenIlustrativa && <figcaption>Imagen ilustrativa</figcaption>}
+      </figure>
+      <div class="cab__txt">
+        <p class="cab__grupo">{grupo.insignia}</p>
+        <h1>{pieza.h1}</h1>
+        <p class="cab__quien">{pieza.paraQuien}</p>
+        <p class="cab__blurb">{pieza.blurb}</p>
+        <p class="cab__precio">{precio}</p>
+        <div class="cab__ctas">
+          <a class="btn btn--primary" href="/contacto/">Cotizar {pieza.label.charAt(0).toLowerCase() + pieza.label.slice(1)}</a>
+          <a class="btn btn--ghost" href="#cotizar">Qué mandar para cotizar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="ficha">
+        <article class="ficha__main">
+          <div class="entrada">{pieza.intro.map((p) => <p class="bloque__p" set:html={enLinea(p)} />)}</div>
+
+          {pieza.secciones.map((s, i) => (
+            <Fragment>
+              <section class="bloque" id={`s${i + 1}`}>
+                <h2 class="bloque__h2">{s.titulo}</h2>
+                {s.parrafos.map((p) => <p class="bloque__p" set:html={enLinea(p)} />)}
+                {s.lista && <ul class="puntos">{s.lista.map((l) => <li set:html={enLinea(l)} />)}</ul>}
+              </section>
+              {i === 0 && detalles[0] && (
+                <figure class="detalle">
+                  <Img uso="prosa" src={detalles[0].src} alt={pieza.imagenIlustrativa ? "" : detalles[0].alt} />
+                  {pieza.imagenIlustrativa && <figcaption>Imagen ilustrativa</figcaption>}
+                </figure>
+              )}
+            </Fragment>
+          ))}
+
+          <section class="bloque" id="elegir">
+            <h2 class="bloque__h2">Cuándo te conviene</h2>
+            <div class="duo">
+              <div class="duo__col duo__col--si"><h3 class="duo__h3">Va bien si…</h3><ul class="duo__list">{pieza.eligeSi.map((t) => <li set:html={enLinea(t)} />)}</ul></div>
+              <div class="duo__col duo__col--no"><h3 class="duo__h3">Piénsalo si…</h3><ul class="duo__list">{pieza.piensaloSi.map((t) => <li set:html={enLinea(t)} />)}</ul></div>
+            </div>
+          </section>
+
+          <section class="bloque" id="datos">
+            <h2 class="bloque__h2">Datos de {pieza.label.charAt(0).toLowerCase() + pieza.label.slice(1)}</h2>
+            <table class="datos"><tbody>
+              {pieza.datos.map((d) => <tr><th scope="row">{d.label}</th><td set:html={enLinea(d.value)} /></tr>)}
+            </tbody></table>
+          </section>
+
+          <section class="bloque" id="cotizar">
+            <h2 class="bloque__h2">Qué mandar para cotizar</h2>
+            <ol class="puntos">{pieza.paraCotizar.map((t) => <li set:html={enLinea(t)} />)}</ol>
+          </section>
+        </article>
+
+        {/* El último lugar de la barra queda libre para el banner lateral (slot `lateral`). */}
+        <aside class="sidebar" aria-label="Índice y contacto">
+          <div class="sidebar__inner">
+            <nav class="widget" aria-labelledby="toc-h">
+              <h2 class="widget__h2" id="toc-h">En esta página</h2>
+              <ul class="toc">{indice.map((i) => <li><a class="toc__link" href={`#${i.id}`}>{i.label}</a></li>)}</ul>
+            </nav>
+            <div class="widget widget--cta">
+              <h2 class="widget__h2">Cotización de {pieza.label.charAt(0).toLowerCase() + pieza.label.slice(1)}</h2>
+              <p class="widget__p">Mándanos foto y medidas. Te contestamos con el precio y lo que haga falta confirmar.</p>
+              <a class="widget__btn widget__btn--wa" href={waUrl(mensajeDePagina(Astro.url.pathname))} target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
+              <a class="widget__btn widget__btn--ghost" href={telUrl()}>{CONTACT.phone}</a>
+              <p class="widget__nota">{CONTACT.hours.display}</p>
+            </div>
+            <nav class="widget" aria-labelledby="guias-h">
+              <h2 class="widget__h2 widget__h2--label" id="guias-h">Guías relacionadas</h2>
+              <ul class="enlaces">{guias.map((g) => <li><a class="enlace" href={`/blog/${g.id}/`}>{anchorText(`/blog/${g.id}/`)}</a></li>)}</ul>
+            </nav>
+            {servicios.length > 0 && (
+              <nav class="widget" aria-labelledby="svc-h">
+                <h2 class="widget__h2 widget__h2--label" id="svc-h">Si prefieres que lo hagamos</h2>
+                <ul class="enlaces">{servicios.map((s) => <li><a class="enlace" href={servicioHref(s.id)}>{anchorText(servicioHref(s.id))}</a></li>)}</ul>
+              </nav>
+            )}
+            <slot name="lateral" />
+          </div>
+        </aside>
+      </div>
+
+      <section class="otros-l4" aria-labelledby="rel-h">
+        <h2 class="otros-l4__h2" id="rel-h">{esUso ? "Mosquiteros que resuelven este espacio" : "Piezas y mosquiteros relacionados"}</h2>
+        <div class="relacion">
+          {tipos.slice(0, 2).map((t) => {
+            const p = PRECIOS_REFERENCIA[t.category as PrecioSlug];
+            return <ProductCard title={t.label} href={t.href} image={t.image} imageAlt={t.imageAlt} description={t.blurb} price={p ? precioDesde(p.ventana ?? p.puerta) ?? undefined : undefined} />;
+          })}
+          {relacionadas.map((p) => <ProductCard title={p.label} href={hrefPieza(p)} image={p.fotos[0].src} imageAlt={p.fotos[0].alt} ilustrativa={p.imagenIlustrativa} description={p.blurb} price={p.grupo === "usos" ? undefined : PRECIO_COTIZACION} />)}
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="section section--faq" id="faq">
+    <div class="container">
+      <SectionHeading id="faq-heading" eyebrow="Dudas" layout="simple" align="left" title={`Preguntas sobre ${pieza.label.charAt(0).toLowerCase() + pieza.label.slice(1)}`} />
+      <div class="faq-bloque">
+        <FAQAccordion items={faqs} title="" flush><QuoteForm slot="aside" /></FAQAccordion>
+      </div>
+    </div>
+  </section>
+
+  <SectionMenu items={menu} cta={{ label: "Cotización de mosquiteros", href: "/contacto/", icon: "arrow" }} />
+</PageLayout>
+
+<style>
+  .cab { background: var(--c-bg); border-bottom: 1px solid var(--c-ink); padding-block: var(--space-fluid-24-36) var(--space-fluid-40-52); }
+  .cab__in { display: grid; gap: var(--sp-5); align-items: center; }
+  .cab__fotos { margin: 0; position: relative; }
+  .cab__fotos :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  figcaption { margin-top: var(--sp-1); font-size: var(--text-sm); color: var(--c-muted); }
+  .cab__grupo { margin: 0 0 var(--sp-2); font-family: var(--font-ui); font-size: var(--text-sm); color: var(--c-muted); }
+  .cab h1 { margin: 0 0 var(--sp-4); font-size: var(--text-fluid-32-52); font-weight: var(--heading-weight); line-height: var(--heading-leading); letter-spacing: var(--heading-tracking); text-wrap: balance; }
+  .cab__quien { margin: 0 0 var(--sp-2); font-weight: var(--weight-semibold); }
+  .cab__blurb { margin: 0; color: var(--c-ink-2); max-width: 58ch; }
+  .cab__precio { margin: var(--sp-4) 0; padding-block: var(--sp-3); border-block: 1px solid var(--c-line); font-family: var(--font-heading); font-size: var(--text-xl); font-weight: var(--weight-semibold); }
+  .cab__ctas { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+  .entrada { margin-bottom: var(--sp-8); }
+  .entrada .bloque__p:first-child { font-size: var(--text-lg); color: var(--c-ink); }
+  .detalle { margin: var(--sp-6) 0 0; }
+  .detalle :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .puntos { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--sp-2); max-width: 68ch; color: var(--c-ink-2); line-height: var(--leading-relaxed); }
+  .relacion { display: grid; gap: var(--sp-4); margin-top: var(--sp-5); }
+  @media (min-width: 640px) { .relacion { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .relacion { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .cab__in { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-fluid-32-64); } }
+  @media (max-width: 560px) { .cab__ctas .btn { width: 100%; justify-content: center; } }
+</style>

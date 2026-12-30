@@ -41,7 +41,6 @@ export async function GET(context: APIContext) {
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
-      pubDate: post.data.pubDate,
       // CON slash final: política trailingSlash 'always' (medida en producción). El enlace del feed
       // debe ser IDÉNTICO al canonical del artículo, o los agregadores duplican.
       link: `/blog/${post.id}/`,

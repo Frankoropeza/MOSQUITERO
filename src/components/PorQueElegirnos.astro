@@ -9,11 +9,11 @@ const RAZONES = [
   {titulo:"Cambio de malla",texto:"Si el marco está sano, puedes conservar la pieza.",href:"/servicios/reparacion/"},
 ];
 ---
-<section class="section">
+<section class="section" id="condiciones">
   <div class="container">
     <SectionHeading eyebrow="Condiciones" title="Por qué pedir tu mosquitero a medida" body={[
-      "Desde la medición puedes revisar qué incluye el precio por pieza y qué cubre la garantía una vez instalado el mosquitero.",
-      "Si ya tienes uno y la tela se rasgó, también podemos revisar si el marco sirve para un cambio de malla.",
+      "Cada ventana es distinta. Por eso no vendemos medidas de línea: tomamos el ancho y el alto de tu vano y armamos el mosquitero para que cierre completo, sin huecos por donde se cuele un mosquito. Tu casa queda libre de insectos sin perder la ventilación natural.",
+      "Si ya tienes mosquiteros y solo se rompió la malla, también los reparamos: cambio de tela, marcos y herrajes. Escríbenos con una foto y las medidas, y te decimos qué conviene más en tu caso.",
     ]} />
     <ul class="reticula razones" role="list">
       {RAZONES.map(r => <li><h3><a href={r.href}>{r.titulo}</a></h3><p>{r.texto}</p></li>)}
@@ -21,6 +21,7 @@ const RAZONES = [
   </div>
 </section>
 <style>
+  @container contenido (min-width: 72rem) { .razones { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   .razones li { padding:var(--sp-4); border-top:2px solid var(--c-ink); background:var(--c-surface); }
   .razones h3 { margin:0; font-size:var(--text-lg); }
   .razones p { margin:var(--sp-2) 0 0; }

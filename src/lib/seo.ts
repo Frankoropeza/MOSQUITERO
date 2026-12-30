@@ -84,6 +84,9 @@ function absImage(src?: string): string | undefined {
 
 /** Las tarjetas sociales y los consumidores de schema requieren imágenes raster. */
 function rasterImage(src?: string): string | undefined {
+  // Las redes no leen AVIF: cada foto que se comparte tiene su JPG de 1200 × 630 en /images/og/.
+  const avif = src?.match(/^\/images\/(?:piezas|guias)\/([\w-]+)\.avif$/);
+  if (avif) return absImage(`/images/og/${avif[1]}.jpg`);
   return src?.toLowerCase().endsWith('.svg') ? absImage(SITE.seo?.image) : absImage(src);
 }
 
@@ -603,8 +606,6 @@ export type ArticleData = {
   description: string;
   path: string;
   image?: string;
-  datePublished: string;
-  dateModified?: string;
   author?: string;
   section?: string;
   keywords?: string;
@@ -620,8 +621,6 @@ export function articleSchema(a: ArticleData) {
     description: a.description,
     url,
     ...(a.image ? { image: rasterImage(a.image) } : {}),
-    datePublished: a.datePublished,
-    dateModified: a.dateModified ?? a.datePublished,
     inLanguage: SITE.locale ?? 'es-MX',
     author: !a.author || [SITE.name, SITE.organization?.name].filter(Boolean).some((name) => a.author!.toLowerCase() === name!.toLowerCase())
       ? { '@id': ORG_ID }

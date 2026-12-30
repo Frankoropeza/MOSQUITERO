@@ -235,6 +235,44 @@ const casos = defineCollection({
     .strict(),
 });
 
+// ── Colección: piezas ─────────────────────────────────────────────────────────
+// Mallas, refacciones y usos: páginas de detalle que cuelgan del catálogo.
+// Sin precio confirmado: la ficha dice «Precio por cotización» y no emite Offer.
+export const GRUPOS_PIEZA = ['mallas', 'refacciones', 'usos'] as const;
+const piezas = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/piezas' }),
+  schema: z
+    .object({
+      order: z.number(),
+      grupo: z.enum(GRUPOS_PIEZA),
+      slug: z.string().regex(/^[a-z0-9-]+$/),
+      label: z.string().max(48),
+      h1: z.string().max(70),
+      seoTitle: z.string().min(30).max(60),
+      seoDescription: z.string().min(140).max(160),
+      blurb: z.string().min(70).max(170),
+      paraQuien: z.string().max(150),
+      fotos: z.array(imageSchema).min(1).max(3),
+      imagenIlustrativa: z.boolean().default(false),
+      intro: z.array(z.string()).length(2),
+      datos: z.array(dataItemSchema).min(4).max(8),
+      secciones: z.array(z.object({
+        titulo: z.string(),
+        parrafos: z.array(z.string()).min(1),
+        lista: z.array(z.string()).optional(),
+      }).strict()).min(2),
+      eligeSi: z.array(z.string()).min(3),
+      piensaloSi: z.array(z.string()).min(2),
+      paraCotizar: z.array(z.string()).min(3),
+      faqs: z.array(faqItemSchema).min(5).max(7),
+      productos: z.array(reference('productos')).default([]),
+      piezas: z.array(reference('piezas')).default([]),
+      servicios: z.array(reference('servicios')).default([]),
+      guias: z.array(reference('articulos')).min(2),
+    })
+    .strict(),
+});
+
 // ── Export ────────────────────────────────────────────────────────────────────
 // Borra las colecciones que el proyecto no use (un sitio puede no tener `zonas`
 // o `casos`). Mantén `articulos` si hay blog (siempre .mdx — D3).
@@ -244,4 +282,5 @@ export const collections = {
   articulos,
   zonas,
   casos,
+  piezas,
 };

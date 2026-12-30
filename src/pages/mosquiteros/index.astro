@@ -45,6 +45,7 @@ import CategoryCard from "@components/CategoryCard.astro";
 import CategoryDetail from "@components/CategoryDetail.astro";
 import MarcadoresGrid from "@components/MarcadoresGrid.astro";
 import FAQAccordion from "@components/FAQAccordion.astro";
+import EspaciosSeccion from "@components/EspaciosSeccion.astro";
 import QuoteForm from "@components/QuoteForm.astro";
 import { anchorText } from '@config/anchors';
 import { getCollection } from "astro:content";
@@ -277,7 +278,7 @@ const faqs: { question: string; answer: string }[] = [
         title="Los seis tipos de mosquitero"
         body={[
           "Hay seis tipos de mosquitero a medida: enrollable, corredizo, abatible, plisado, magnético y fijo. Cada uno resuelve un caso distinto: el enrollable esconde la malla, el corredizo aprovecha el riel que ya tienes, el abatible aguanta el paso diario, el plisado cubre vanos amplios, el magnético se abre al pasar y el fijo protege ventanas que casi no se abren.",
-          "Además vendemos malla, perfiles y herrajes por separado para quien repara por su cuenta. Entra a cualquier tipo para ver cómo funciona y en qué ventana encaja.",
+          "Además vendemos la tela suelta, los perfiles y los herrajes para quien repara por su cuenta. Entra a cualquier tipo para ver cómo funciona y en qué ventana encaja.",
         ]}
       />
       <div class="reticula showcase">
@@ -297,9 +298,11 @@ const faqs: { question: string; answer: string }[] = [
           />
         ))}
       </div>
-      <p class="showcase-links"><a href="/mosquiteros/para-puertas/">{anchorText('/mosquiteros/para-puertas/')}</a> · <a href="/mosquiteros/para-ventanas-de-aluminio/">{anchorText('/mosquiteros/para-ventanas-de-aluminio/')}</a> · <a href="/mosquiteros/magneticos/">{anchorText('/mosquiteros/magneticos/', { variante: 0 })}</a></p>
+      <p class="showcase-links"><a href="/mosquiteros/malla-mosquitera/">{anchorText('/mosquiteros/malla-mosquitera/')}</a> · <a href="/mosquiteros/para-puertas/">{anchorText('/mosquiteros/para-puertas/')}</a> · <a href="/mosquiteros/para-ventanas-de-aluminio/">{anchorText('/mosquiteros/para-ventanas-de-aluminio/')}</a> · <a href="/mosquiteros/magneticos/">{anchorText('/mosquiteros/magneticos/', { variante: 0 })}</a></p>
     </div>
   </section>
+
+  <EspaciosSeccion />
 
   {/* ═══ 3) CÓMO ELEGIR — el bloque que justifica esta L2 ═══════════════════
       Sin esto, la página sería la home con más tarjetas: mismo contenido

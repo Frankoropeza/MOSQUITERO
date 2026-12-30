@@ -3,10 +3,12 @@ import { getCollection } from 'astro:content';
 import ProductCard from './ProductCard.astro';
 import { PRECIOS_REFERENCIA, precioDesde, type PrecioSlug } from '@config/precios';
 const familias = (await getCollection('productos')).sort((a,b) => a.data.order - b.data.order);
+import { PRECIO_COTIZACION, piezas } from "@lib/piezas";
+const mallas = await piezas("mallas");
 import SectionHeading from "@components/SectionHeading.astro";
 import {anchorText} from "@config/anchors";
 ---
-<section class="section">
+<section class="section" id="tipos">
     <div class="container">
       <SectionHeading
         eyebrow="Catálogo"
@@ -16,13 +18,15 @@ import {anchorText} from "@config/anchors";
           "Abajo está cada tipo con el caso que resuelve. Si tu ventana no encaja claro en ninguno, mándanos una foto por WhatsApp: con verla sabemos cuál corresponde y te evitamos comprar la pieza equivocada.",
         ]}
       />
-      <div class="reticula">
+      <div class="reticula reticula--cuatro">
   {familias.map(({data}) => {
     const precio = PRECIOS_REFERENCIA[data.category as PrecioSlug];
     return <ProductCard title={data.label} href={data.href} image={data.image} imageAlt={data.imageAlt}
       badge={data.badge} description={data.blurb} variants={data.subcategories.map(item => item.label)}
-      price={precio ? (precioDesde(precio.ventana ?? precio.puerta) ?? undefined) : undefined} />;
+      price={precio ? (precioDesde(precio.ventana ?? precio.puerta) ?? undefined) : PRECIO_COTIZACION} />;
   })}
+  <ProductCard title="Malla mosquitera por metro" href="/mosquiteros/malla-mosquitera/" image={mallas[0].fotos[0].src} imageAlt={mallas[0].fotos[0].alt} ilustrativa
+    description="La tela suelta para cambiarla tú o para que la montemos en tu marco: cinco materiales según mascotas, sol y humedad." variants={["Fibra de vidrio", "Reforzada"]} price={PRECIO_COTIZACION} />
 </div>
 
       <p class="showcase-links"><a href="/mosquiteros/para-puertas/">{anchorText('/mosquiteros/para-puertas/')}</a> · <a href="/mosquiteros/para-ventanas-de-aluminio/">{anchorText('/mosquiteros/para-ventanas-de-aluminio/')}</a> · <a href="/mosquiteros/magneticos/">{anchorText('/mosquiteros/magneticos/', { variante: 0 })}</a></p>

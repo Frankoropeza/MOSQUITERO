@@ -1,0 +1,36 @@
+---
+// Mosquiteros por espacio: cuatro caminos con foto grande y texto encima de una línea.
+import Img from "@components/Img.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import { hrefPieza, piezas } from "@lib/piezas";
+interface Props { id?: string }
+const { id = "espacios" } = Astro.props;
+const usos = await piezas("usos");
+---
+<section class="section" id={id}>
+  <div class="container">
+    <SectionHeading eyebrow="Espacios" title="Mosquiteros según el lugar" body={[
+      "Una terraza, un domo o la cocina de un restaurante piden cosas distintas: paso libre, una pieza que se pueda bajar para lavarla o una puerta que cierre sola.",
+      "Empieza por el lugar y llega al tipo que le corresponde, con su precio de referencia y lo que conviene medir.",
+    ]} />
+    <ul class="espacios" role="list">
+      {usos.map((u) => (
+        <li><a href={hrefPieza(u)}>
+          <Img uso="miniatura" src={u.fotos[0].src} alt={u.fotos[0].alt} />
+          <h3>{u.label}</h3>
+          <p>{u.paraQuien}</p>
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .espacios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); }
+  .espacios a { display: block; color: var(--c-ink); text-decoration: none; }
+  .espacios :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .espacios h3 { margin: var(--sp-3) 0 var(--sp-1); font-size: var(--text-lg); text-wrap: balance; }
+  .espacios a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+  .espacios a:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 3px; }
+  .espacios p { margin: 0; font-size: var(--text-sm); color: var(--c-ink-2); }
+  @media (min-width: 900px) { .espacios { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

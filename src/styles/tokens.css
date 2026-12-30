@@ -126,7 +126,7 @@
   --border: 1px solid var(--c-border);
 
   /* ---------- LAYOUT ---------- */
-  --container-max: 90%;          /* Ancho del sitio = 90% del viewport, centrado con margin-inline:auto → gutters ~5% izq/der. %-based (antes 1200px fijo). */
+  --container-max: min(90%, 1400px); /* Ancho del sitio = 90% del viewport con tope de 1400 px (DIS-02), centrado con margin-inline:auto → gutters ~5% izq/der. %-based (antes 1200px fijo). */
   --container-prose: 720px;      /* Ancho de lectura (prose en artículos). Se mantiene en px por legibilidad (line-length); NO es el ancho del sitio. */
   --container-px: var(--space-fluid-16-32);  /* Padding interior dentro del 90%. */
   /* Padding vertical estándar de sección (RelatedLinks/FAQAccordion). */

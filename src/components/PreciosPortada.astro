@@ -1,0 +1,23 @@
+---
+// Precios a la vista, justo después de las fichas (DIS-34). Mismos datos que la tabla de cada página.
+import SectionHeading from "@components/SectionHeading.astro";
+import TablaPreciosReferencia from "@components/TablaPreciosReferencia.astro";
+import { anchorText } from "@config/anchors";
+---
+<section class="section section--surface" id="precios">
+  <div class="container">
+    <div class="precios-duo">
+      <div>
+        <SectionHeading layout="simple" align="left" eyebrow="Precios" title="Precio de mosquiteros instalados" desc="El punto de partida de cada tipo, con fabricación, instalación e IVA. Sirve para comparar antes de medir." />
+        <p>La cifra final cambia con la medida, la malla y el acceso. Lo explicamos con ejemplos en <a href="/blog/de-que-depende-el-precio-de-un-mosquitero/">{anchorText("/blog/de-que-depende-el-precio-de-un-mosquitero/", { minuscula: true })}</a>.</p>
+      </div>
+      <div><TablaPreciosReferencia /></div>
+    </div>
+  </div>
+</section>
+<style>
+  .precios-duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .precios-duo :global(.sech) { margin-bottom: var(--sp-3); }
+  .precios-duo p { max-width: 52ch; color: var(--c-ink-2); line-height: var(--leading-relaxed); }
+  @media (min-width: 900px) { .precios-duo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-fluid-32-64); } }
+</style>

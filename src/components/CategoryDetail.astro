@@ -51,6 +51,10 @@ export interface Props {
   cta?: { label: string; href: string; external?: boolean };
   /** Galería de apoyo. Si se omite → bloque a 1 columna (ver nota de arriba). */
   gallery?: { main: GalleryImage; thumbs?: readonly GalleryImage[] };
+  /** DIS-37: en celular las tres fotos van arriba, en un mosaico. */
+  compacto?: boolean;
+  /** Precio de referencia de la familia. */
+  precio?: string;
   /** Etiqueta del título. h2 por defecto; h3 si cuelga de otro H2. */
   as?: 'h2' | 'h3';
 }
@@ -64,6 +68,8 @@ const {
   cta,
   gallery,
   as = 'h2',
+  compacto = false,
+  precio,
 } = Astro.props;
 
 // Tag dinámico: mantiene la jerarquía semántica sin duplicar markup.
@@ -72,9 +78,9 @@ const thumbs = gallery?.thumbs ?? [];
 const hasGallery = Boolean(gallery);
 ---
 
-<div class:list={['cdetail', 'band-bleed', { 'cdetail--solo': !hasGallery }]} id={id}>
+<div class:list={['cdetail', 'band-bleed', { 'cdetail--solo': !hasGallery, 'cdetail--compacto': compacto }]} id={id}>
   <div class="cdetail__info">
-    <SectionHeading layout="simple" eyebrow={eyebrow} title={title} as={Tag} />
+    <SectionHeading layout="simple" align="left" eyebrow={eyebrow} title={title} as={Tag} />
 
     {/* Params anotados explícitamente: es la convención del repo (ver
         SectionHeading.astro) y evita el implicit-any que dispara astro check. */}
@@ -92,6 +98,8 @@ const hasGallery = Boolean(gallery);
         ))}
       </ul>
     )}
+
+    {precio && <p class="cdetail__precio">{precio}</p>}
 
     {cta && (
       <a
@@ -206,6 +214,7 @@ const hasGallery = Boolean(gallery);
     line-height: var(--leading-snug);
     color: var(--c-ink);
   }
+  .cdetail__precio { margin: 0 0 var(--sp-4); font-family: var(--font-heading); font-size: var(--text-lg); font-weight: var(--weight-semibold); }
   .cdetail__check { display: none; }
   .cdetail__point::before {
     content: '';
@@ -254,4 +263,12 @@ const hasGallery = Boolean(gallery);
      pareja SIEMPRE. Dos miniaturas lado a lado se siguen leyendo bien, y
      apilarlas alargaría el bloque sin aportar nada. */
   .cdetail__thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+
+  @media (max-width: 767px) {
+    .cdetail--compacto { gap: var(--sp-5); }
+    .cdetail--compacto .cdetail__gallery { order: -1; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sp-2); aspect-ratio: 2 / 1; }
+    .cdetail--compacto .cdetail__thumbs { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); min-height: 0; }
+    .cdetail--compacto .cdetail__figure { aspect-ratio: auto; min-height: 0; }
+    .cdetail--compacto .cdetail__info :global(.sech) { margin-bottom: var(--sp-4); }
+  }
 </style>

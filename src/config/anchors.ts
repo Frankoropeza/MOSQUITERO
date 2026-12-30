@@ -15,6 +15,23 @@ export const ANCHORS: Record<string, { kw: string; variantes: readonly string[] 
   '/mosquiteros/plisados/': { kw: 'Mosquitero plisado', variantes: ['Mosquiteros plisados'] }, // 50
   '/mosquiteros/abatibles/': { kw: 'Mosquitero abatible', variantes: ['Mosquiteros abatibles'] }, // 50 (variante: 30)
   '/mosquiteros/accesorios/': { kw: 'Accesorios para mosquiteros', variantes: ['Refacciones para mosquitero'] },
+  // Mallas, refacciones y usos (F2-L1, 2026-12-30). «Malla mosquitera» 3,300 y «tela mosquitera» 2,300 no tenían página.
+  '/mosquiteros/malla-mosquitera/': { kw: 'Malla mosquitera', variantes: ['Tela mosquitera', 'Malla mosquitera por metro'] },
+  '/mosquiteros/malla-mosquitera/fibra-de-vidrio/': { kw: 'Malla mosquitera de fibra de vidrio', variantes: [] },
+  '/mosquiteros/malla-mosquitera/aluminio/': { kw: 'Malla mosquitera de aluminio', variantes: [] },
+  '/mosquiteros/malla-mosquitera/reforzada-para-mascotas/': { kw: 'Malla reforzada para mascotas', variantes: [] },
+  '/mosquiteros/malla-mosquitera/acero-inoxidable/': { kw: 'Malla de acero inoxidable para mosquitero', variantes: [] },
+  '/mosquiteros/malla-mosquitera/de-sombra/': { kw: 'Malla de sombra para ventana', variantes: [] },
+  '/mosquiteros/accesorios/perfil-de-aluminio/': { kw: 'Solera y perfil para mosquitero', variantes: ['Solera para mosquitero'] },
+  '/mosquiteros/accesorios/esquineros/': { kw: 'Esquineros para mosquitero', variantes: [] },
+  '/mosquiteros/accesorios/junquillo/': { kw: 'Junquillo para mosquitero', variantes: [] },
+  '/mosquiteros/accesorios/felpa/': { kw: 'Felpa para mosquitero corredizo', variantes: [] },
+  '/mosquiteros/accesorios/rodamientos/': { kw: 'Carretillas para mosquitero corredizo', variantes: ['Rodamientos para mosquitero'] },
+  '/mosquiteros/accesorios/herrajes/': { kw: 'Herrajes para mosquitero', variantes: [] },
+  '/mosquiteros/para-balcones-y-terrazas/': { kw: 'Mosquitero para balcón y terraza', variantes: ['Mosquitero para terraza'] },
+  '/mosquiteros/para-domos-y-cubos-de-luz/': { kw: 'Mosquitero para domo y cubo de luz', variantes: ['Mosquitero para domo'] },
+  '/mosquiteros/para-restaurantes-y-negocios/': { kw: 'Mosquiteros para restaurantes y negocios', variantes: ['Mosquiteros para restaurantes'] },
+  '/mosquiteros/para-condominios/': { kw: 'Mosquiteros para condominios', variantes: [] },
   '/servicios/': { kw: 'Mosquiteros a domicilio', variantes: ['Servicios de mosquiteros'] }, // 20
   '/servicios/fabricacion/': { kw: 'Fabricación de mosquiteros', variantes: ['Fabricación de mosquiteros a medida'] },
   '/servicios/instalacion/': { kw: 'Instalación de mosquiteros', variantes: ['Instalar mosquiteros'] }, // 40

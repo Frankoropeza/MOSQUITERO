@@ -24,7 +24,7 @@ const href = message ? waUrl(WA_MESSAGES[message]) : waUrl(mensajeDePagina(Astro
   .wa-float {
     position: fixed;
     bottom: var(--sp-6, 1.5rem);
-    right: var(--sp-6, 1.5rem);
+    right: 1rem;
     /* Escala de tokens, no 9999. Con z-index:9999 este botón se pintaba ENCIMA
        del drawer móvil y de su velo: al abrir el menú quedaba un botón verde
        flotando sobre el panel. --z-float (400) lo deja por debajo del overlay
@@ -33,7 +33,7 @@ const href = message ? waUrl(WA_MESSAGES[message]) : waUrl(mensajeDePagina(Astro
     display: flex;
     align-items: center;
     gap: var(--sp-2, .5rem);
-    padding: var(--sp-3, .75rem) var(--sp-4, 1rem);
+    padding: var(--sp-3, .75rem);
     background: #25D366;
     color: var(--c-primary);
     border-radius: 0;
@@ -46,26 +46,44 @@ const href = message ? waUrl(WA_MESSAGES[message]) : waUrl(mensajeDePagina(Astro
     /* respeta el notch / barra inferior iOS */
     margin-bottom: env(safe-area-inset-bottom, 0px);
   }
+  .wa-float__label { display: none; white-space: nowrap; }
+  /* La etiqueta aparece al señalar o enfocar: así no tapa texto mientras se lee. */
+  .wa-float:focus-visible .wa-float__label { display: inline; }
+  @media (hover: hover) { .wa-float:hover .wa-float__label { display: inline; } }
   .wa-float:hover { background: #1ebe5d; }
-  .wa-float:focus-visible { outline: 3px solid rgba(37,211,102,.5); outline-offset: 2px; }
-  @media (max-width: 640px) {
-    .wa-float__label { display: none; }
-    .wa-float { padding: var(--sp-3, .75rem); }
+  .wa-float:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 2px; }
+  /* Con 1560 px o más cabe en el margen y no pisa el contenido. */
+  @media (min-width: 1560px) { .wa-float { right: calc(((100vw - 1400px) / 2 - 58px) / 2); } }
+  /* CNV-09: se retira frente a formularios y pie y, sin margen lateral, al bajar.
+     El teclado todavía lo alcanza, y entonces se muestra. */
+  .wa-float--aparte:not(:focus-visible) { clip-path: inset(50%); }
+  /* Aparece al pasar la primera pantalla: ahí el contacto ya está en el encabezado. */
+  @supports (animation-timeline: scroll()) {
+    .wa-float { --wa-linea: scroll(root); animation: wa-aparece linear both; animation-timeline: var(--wa-linea); animation-range: 55vh 60vh; }
+    @keyframes wa-aparece { from { visibility: hidden; opacity: 0; } to { visibility: visible; opacity: 1; } }
   }
 </style>
 
 <script>
-  const button = document.querySelector<HTMLElement>('.wa-float');
-  const sections = document.querySelectorAll('.secmenu, .footer__cta, .footer__bottom, .qform__card');
-  function updateFloat() {
-    if (!button) return;
-    const box = button.getBoundingClientRect();
-    button.style.visibility = Array.from(sections).some(section => {
-      const rect = section.getBoundingClientRect();
-      return rect.top < box.bottom && rect.bottom > box.top && rect.right > box.left && rect.left < box.right;
-    }) ? 'hidden' : 'visible';
+  // CNV-09: el flotante no tapa lo que se está leyendo o llenando.
+  const boton = document.querySelector<HTMLElement>('.wa-float');
+  if (boton) {
+    const sinMargen = matchMedia('(max-width: 1559px)');
+    const enVista = new Set<Element>();
+    let bajando = false;
+    let ultimo = scrollY;
+    const pintar = () => boton.classList.toggle('wa-float--aparte', enVista.size > 0 || (sinMargen.matches && bajando));
+    const observador = new IntersectionObserver((entradas) => {
+      for (const e of entradas) e.isIntersecting ? enVista.add(e.target) : enVista.delete(e.target);
+      pintar();
+    });
+    document.querySelectorAll('main form, .secmenu, [data-wa-aparte], footer').forEach((e) => observador.observe(e));
+    addEventListener('scroll', () => {
+      if (Math.abs(scrollY - ultimo) < 8) return;
+      bajando = scrollY > ultimo;
+      ultimo = scrollY;
+      pintar();
+    }, { passive: true });
+    sinMargen.addEventListener('change', pintar);
   }
-  addEventListener('scroll', updateFloat, {passive:true});
-  addEventListener('resize', updateFloat);
-  updateFloat();
 </script>

@@ -1,0 +1,45 @@
+---
+// ============================================================================
+// IndicePortada.astro — Índice de la portada (regla DIS-34, /manual/reglas/diseno#DIS-34).
+// ----------------------------------------------------------------------------
+// Va justo debajo de la franja (DIS-10). La franja lleva a otras páginas; el índice,
+// a las secciones de ESTA. Con una portada completa y larga, el visitante llega al
+// tema que busca sin recorrerla toda.
+//
+// items → { label, href }: `href` es el id de una sección que SÍ se pinta y `label`
+// su palabra clave (CON-02). indicePortada() (src/lib/catalogo.ts) los arma solo con
+// las secciones que tienen datos. Con cinco o menos no se pinta: no hace falta.
+// Celular: dos columnas. Escritorio: una fila fija bajo el encabezado.
+// ============================================================================
+interface Props { items: readonly { label: string; href: string }[] }
+const { items } = Astro.props
+const MINIMO = 6
+---
+
+{items.length >= MINIMO && (
+  <nav class="indice" aria-label="Índice de la portada">
+    <div class="container indice__in">
+      <p class="indice__t">En esta página</p>
+      <ul class="indice__lista" role="list">{items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+    </div>
+  </nav>
+)}
+
+<style>
+  .indice { background: var(--c-bg); border-bottom: 1px solid var(--c-line); }
+  .indice__in { padding-block: var(--sp-5); }
+  .indice__t { margin: 0 0 var(--sp-2); font-size: var(--text-sm); color: var(--c-muted); }
+  .indice__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-5); }
+  .indice a { display: flex; align-items: center; height: 100%; min-height: 44px; border-top: 1px solid var(--c-line); font-size: var(--text-sm); font-weight: var(--weight-semibold); line-height: 1.25; color: var(--c-ink); text-decoration: none; }
+  .indice a:hover { color: var(--c-primary); }
+  .indice a:focus-visible { outline: 2px solid var(--c-primary); outline-offset: -2px; }
+  /* La sección de destino no queda debajo del encabezado ni del índice fijo. */
+  :global(.indice ~ section[id]) { scroll-margin-top: calc(var(--header-height) + 48px); }
+  @media (min-width: 1100px) {
+    .indice { position: sticky; top: var(--header-height); z-index: 5; }
+    .indice__in { padding-block: 0; }
+    .indice__t { display: none; }
+    .indice__lista { display: flex; justify-content: space-between; gap: var(--sp-4); }
+    .indice a { border: 0; min-height: 48px; }
+  }
+</style>

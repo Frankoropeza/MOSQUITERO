@@ -1,0 +1,8 @@
+---
+import type { GetStaticPaths } from "astro";
+import FichaPieza from "@components/FichaPieza.astro";
+import { piezas } from "@lib/piezas";
+export const getStaticPaths = (async () =>
+  (await piezas("mallas")).map((pieza) => ({ params: { malla: pieza.slug }, props: { pieza } }))) satisfies GetStaticPaths;
+---
+<FichaPieza pieza={Astro.props.pieza} />

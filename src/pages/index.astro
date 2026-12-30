@@ -12,6 +12,9 @@ import { NAV } from "@config/site";
 import { anchorText } from '@config/anchors';
 import { PRECIOS_REFERENCIA, formatearPrecio } from "@config/precios";
 import { generales as faqs } from "@lib/faq";
+import IndicePortada from "@components/IndicePortada.astro";
+import PreciosPortada from "@components/PreciosPortada.astro";
+import EspaciosSeccion from "@components/EspaciosSeccion.astro";
 import CatalogoDetalle from "@components/CatalogoDetalle.astro";
 import ServiciosSeccion from "@components/ServiciosSeccion.astro";
 import PorQueElegirnos from "@components/PorQueElegirnos.astro";
@@ -36,6 +39,25 @@ const menuSecciones = NAV.filter((n) => n.label !== "Contacto").map((n) => ({
 }));
 const menuCta = { label: "Cotización de mosquiteros", href: "/contacto/", sub: "Medidas y contacto", icon: "arrow" as const };
 
+const caminos = [
+  { label: "Mosquitero para ventana", meta: `desde ${formatearPrecio(PRECIOS_REFERENCIA.fijos.ventana)}`, href: "/mosquiteros/para-ventanas-de-aluminio/" },
+  { label: "Mosquitero para puerta", meta: `desde ${formatearPrecio(PRECIOS_REFERENCIA.magneticos.puerta)}`, href: "/mosquiteros/para-puertas/" },
+  { label: "Cambio de malla", meta: `desde ${formatearPrecio(PRECIOS_REFERENCIA.cambioDeMalla.ventana)} por hoja`, href: "/servicios/reparacion/" },
+  { label: "Malla y refacciones", meta: "por cotización", href: "/mosquiteros/accesorios/" },
+];
+const indice = [
+  { label: "Tipos de mosquitero", href: "#tipos" },
+  { label: "Precios", href: "#precios" },
+  { label: "Mecanismos", href: "#a-fondo" },
+  { label: "Espacios", href: "#espacios" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Garantía", href: "#condiciones" },
+  { label: "Proceso", href: "#proceso" },
+  { label: "Cobertura", href: "#cobertura" },
+  { label: "Guías", href: "#guias" },
+  { label: "Preguntas", href: "#preguntas" },
+];
+
 const publicados = await getCollection("articulos", ({ data }) => !data.draft);
 const guias = [
   "como-medir-ventana-mosquitero",
@@ -54,17 +76,19 @@ const guias = [
     badge="Mosquiteros a medida"
     title="Mosquiteros para ventanas y puertas"
     accent="a medida"
-    subtitle="Fabricamos tu mosquitero para ventana o puerta a la medida exacta del vano, con marco de aluminio en los tipos que lo llevan. Mándanos tus medidas por WhatsApp y te cotizamos por pieza."
-    descRight={[
-      "Cada ventana es distinta. Por eso no vendemos medidas de línea: tomamos el ancho y el alto de tu vano y armamos el mosquitero para que cierre completo, sin huecos por donde se cuele un mosquito. Tu casa queda libre de insectos sin perder la ventilación natural. Trabajamos enrollables, corredizos, abatibles, plisados y fijos, además del mosquitero magnético para puerta — te decimos cuál corresponde a tu tipo de ventana y para qué uso.",
-      "Si ya tienes mosquiteros y solo se rompió la malla, también los reparamos: cambio de tela, marcos y herrajes. Escríbenos con una foto y las medidas, y te decimos qué conviene más en tu caso.",
-    ]}
+    subtitle="Fabricamos tu mosquitero para ventana o puerta a la medida exacta del vano, con marco de aluminio en los tipos que lo llevan. Mándanos tus medidas y te cotizamos por pieza."
+    precio={`Desde ${formatearPrecio(PRECIOS_REFERENCIA.fijos.ventana)} por ventana, instalado y con IVA`}
+    muestras={{ titulo: "¿Qué necesitas resolver?", items: caminos }}
   />
 
   <SectionMenu items={menuSecciones} cta={menuCta} />
 
+  <IndicePortada items={indice} />
+
   <CatalogoFichas />
+  <PreciosPortada />
   <CatalogoDetalle />
+  <EspaciosSeccion />
 
   <ServiciosSeccion />
 
@@ -74,7 +98,7 @@ const guias = [
 
   <CoberturaSeccion />
   <ContenidoSeo />
-  <section class="section">
+  <section class="section" id="guias">
     <div class="container">
       <SectionHeading eyebrow="Artículos" title="Guías de medición, mallas y precios" body={[
         "Si vas a medir por tu cuenta, empieza por el hueco libre del marco. La guía de medición explica dónde poner la cinta y qué medida anotar.",
@@ -82,13 +106,13 @@ const guias = [
       ]} />
       <ul class="reticula" role="list">
         {guias.map(({ id, data }) => <li><BlogCard title={data.title} description={data.description}
-          href={`/blog/${id}/`} image={data.heroImage} pubDate={data.pubDate} /></li>)}
+          href={`/blog/${id}/`} image={data.heroImage} /></li>)}
       </ul>
       <a class="guias-enlace btn btn--ghost" href="/blog/">{anchorText("/blog/")}</a>
     </div>
   </section>
 
-  <section class="section section--faq">
+  <section class="section section--faq" id="preguntas">
     <div class="container">
       <SectionHeading
         id="faq-heading"

@@ -427,8 +427,13 @@ export const NAV: readonly NavItem[] = [
     intro: 'Elige por tipo de mosquitero. Todos se fabrican a la medida de tu ventana o puerta.',
     items: [
       ...PRODUCT_CATEGORIES.map((c) => ({ label: anchorText(c.href), href: c.href, desc: c.desc })),
+      { label: anchorText('/mosquiteros/malla-mosquitera/'), href: '/mosquiteros/malla-mosquitera/', desc: 'Fibra de vidrio, aluminio, reforzada, inoxidable y de sombra.' },
       { label: anchorText('/mosquiteros/para-puertas/'), href: '/mosquiteros/para-puertas/', desc: 'Opciones para accesos, patios y puertas corredizas.' },
       { label: anchorText('/mosquiteros/para-ventanas-de-aluminio/'), href: '/mosquiteros/para-ventanas-de-aluminio/', desc: 'Para ventanas corredizas, abatibles y fijas de aluminio.' },
+      { label: anchorText('/mosquiteros/para-balcones-y-terrazas/'), href: '/mosquiteros/para-balcones-y-terrazas/', desc: 'Vanos amplios hacia el exterior.' },
+      { label: anchorText('/mosquiteros/para-domos-y-cubos-de-luz/'), href: '/mosquiteros/para-domos-y-cubos-de-luz/', desc: 'Aberturas altas y de ventilación.' },
+      { label: anchorText('/mosquiteros/para-restaurantes-y-negocios/'), href: '/mosquiteros/para-restaurantes-y-negocios/', desc: 'Cocinas, comedores y accesos de servicio.' },
+      { label: anchorText('/mosquiteros/para-condominios/'), href: '/mosquiteros/para-condominios/', desc: 'Varias ventanas iguales en un edificio.' },
     ],
   },
   {

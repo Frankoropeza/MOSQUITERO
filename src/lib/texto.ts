@@ -18,3 +18,10 @@ export function segmentos(texto: string): Segmento[] {
   return out;
 }
 
+
+const escapar = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Negritas y enlaces internos de una ficha, listos para pintar. */
+export const enLinea = (texto: string) =>
+  segmentos(texto).map((s) => s.tipo === 'enlace' ? `<a href="${s.href}">${escapar(s.valor)}</a>`
+    : s.tipo === 'negrita' ? `<strong>${escapar(s.valor)}</strong>` : escapar(s.valor)).join('');

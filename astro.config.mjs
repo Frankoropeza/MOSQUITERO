@@ -34,11 +34,13 @@ function fechaDeRuta(url) {
   const [area, slug] = ruta.split('/');
   const colecciones = new Map([['blog','articulos'],['servicios','servicios'],['mosquiteros','productos'],['cobertura','zonas']]);
   const base = 'src/pages/' + ruta;
+  // Mallas, refacciones y usos salen de la colección `piezas`.
+  const pieza = area === 'mosquiteros' ? fechas.get('src/content/piezas/' + ruta.split('/').at(-1) + '.md') : undefined;
   const coleccion = 'src/content/' + colecciones.get(area) + '/' + slug;
   let fuenteBlog = 'src/pages/blog/[...page].astro';
   if (slug === 'tag') fuenteBlog = 'src/pages/blog/tag/[tag]/[...page].astro';
   if (slug === 'categoria') fuenteBlog = 'src/pages/blog/categoria/[categoria]/[...page].astro';
-  return fechas.get(ruta ? base + '.astro' : 'src/pages/index.astro') ?? fechas.get(`${base}/index.astro`) ??
+  return pieza ?? fechas.get(ruta ? base + '.astro' : 'src/pages/index.astro') ?? fechas.get(`${base}/index.astro`) ??
     fechas.get(coleccion + '.md') ?? fechas.get(coleccion + '.mdx') ?? (area === 'blog' ? fechas.get(fuenteBlog) : undefined);
 }
 /** @type {import('@astrojs/sitemap').SitemapOptions} */

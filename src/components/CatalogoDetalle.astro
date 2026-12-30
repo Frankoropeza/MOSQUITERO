@@ -2,13 +2,18 @@
 import {getCollection} from "astro:content";
 import {anchorText} from "@config/anchors";
 import SectionHeading from "@components/SectionHeading.astro";
+import {PRECIOS_REFERENCIA, precioDesde, type PrecioSlug} from "@config/precios";
 import CategoryDetail from "@components/CategoryDetail.astro";
+const precioDe = (slug: string) => {
+  const p = PRECIOS_REFERENCIA[slug as PrecioSlug];
+  return p ? `Mosquitero instalado ${precioDesde(p.ventana ?? p.puerta)}` : undefined;
+};
 const showcaseHome = (await getCollection("productos"))
   .sort((a, b) => a.data.order - b.data.order)
 
   .map((entry) => entry.data);
 ---
-<section class="section"><div class="container"><SectionHeading eyebrow="Mecanismos" title="Las familias de mosquiteros a fondo" body={[
+<section class="section" id="a-fondo"><div class="container"><SectionHeading eyebrow="Mecanismos" title="Las familias de mosquiteros a fondo" body={[
       "Cada mecanismo necesita un espacio distinto para abrir, correr o guardar la tela. Las fotografías muestran cómo queda la pieza en el marco.",
       "En la ficha de cada familia puedes revisar el tipo de apertura y las condiciones de instalación antes de elegir.",
     ]} /><div class="afondo bandas-alternas">
@@ -16,7 +21,8 @@ const showcaseHome = (await getCollection("productos"))
           <CategoryDetail
             id={`afondo-${cat.category}`}
             as="h3"
-            eyebrow="El tipo a fondo"
+            compacto
+            precio={precioDe(cat.category)}
             title={cat.label}
             body={cat.body}
             points={cat.points}

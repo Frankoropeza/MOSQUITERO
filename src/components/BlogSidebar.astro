@@ -34,7 +34,6 @@ const catalogo = PRODUCT_CATEGORIES.flatMap((categoria) => {
 const rango = (href: string) => { const i = (PRIORIDAD_ENLACES as readonly string[]).indexOf(href); return i === -1 ? 99 : i; };
 catalogo.sort((a, b) => rango(a.href) - rango(b.href));
 const waLink = waUrl(waMessage);
-const fmtCorta = (fecha: Date) => fecha.toLocaleDateString("es-MX", { day: "numeric", month: "short", timeZone: "UTC" });
 ---
 
 <aside class="bsb" aria-label="Barra lateral del blog">
@@ -59,7 +58,7 @@ const fmtCorta = (fecha: Date) => fecha.toLocaleDateString("es-MX", { day: "nume
   {recientes.length > 0 && <section class="bsb__w" aria-labelledby="bsb-recientes">
     <h2 class="bsb__title" id="bsb-recientes">Artículos recientes</h2>
     <ul class="bsb__list bsb__list--posts" role="list">
-      {recientes.map((post) => <li><a class="bsb__post" href={`/blog/${post.id}/`}><Img uso="lateral" class="bsb__thumb" src={imagenDeArticulo(post.data.heroImage)} alt="" /><span class="bsb__post-body"><span class="bsb__post-title">{post.data.title}</span><span class="bsb__post-meta"><time datetime={post.data.pubDate.toISOString()}>{fmtCorta(post.data.pubDate)}</time><span aria-hidden="true">·</span><span>{minutosLectura(post.body)} min</span></span></span></a></li>)}
+      {recientes.map((post) => <li><a class="bsb__post" href={`/blog/${post.id}/`}><Img uso="lateral" class="bsb__thumb" src={imagenDeArticulo(post.data.heroImage)} alt="" /><span class="bsb__post-body"><span class="bsb__post-title">{post.data.title}</span><span class="bsb__post-meta"><span>{minutosLectura(post.body)} min</span></span></span></a></li>)}
     </ul>
   </section>}
 

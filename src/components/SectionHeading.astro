@@ -310,6 +310,10 @@ if (layout === 'simple' && body.length > 0) {
       align-items: start;
     }
     .sech--duo .sech__body { padding-left: 0; border-left: 0; }
+    /* DIS-36: en celular el título, y los dos párrafos en menos alto. */
+    .sech--duo { row-gap: var(--sp-3); padding-top: var(--sp-4); }
+    .sech { --sech-body-size: 1rem; --sech-body-lh: 1.55; --sech-lead-scale: 1; margin-bottom: var(--sp-6); }
+    .sech__body { gap: var(--sp-3); }
   }
 
   /* Sin animaciones: el bloque no se mueve. Nada que desactivar en

@@ -66,15 +66,6 @@ interface Props {
 const { page } = Astro.props;
 
 const publicados = await getCollection("articulos", ({ data }) => data.draft !== true);
-const fechaMasReciente = publicados.reduce((masReciente, post) => {
-  const fecha = post.data.updatedDate ?? post.data.pubDate;
-  return fecha > masReciente ? fecha : masReciente;
-}, publicados[0]?.data.updatedDate ?? publicados[0]?.data.pubDate);
-const fechaRevision = fechaMasReciente?.toLocaleDateString("es-MX", {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
 const totalTemas = BLOG_CATEGORIES.filter((categoria) => (
   publicados.some((post) => post.data.category === categoria.slug)
 )).length;
@@ -149,12 +140,6 @@ const breadcrumbs = esPrimera
           <dt class="blog-datos__term">Temas</dt>
           <dd>{totalTemas} temas</dd>
         </div>
-        {fechaRevision && (
-          <div>
-            <dt class="blog-datos__term">Fecha de revisión</dt>
-            <dd>Revisado en {fechaRevision}</dd>
-          </div>
-        )}
         <div>
           <dt class="blog-datos__term">Autoría</dt>
           <dd>Por el equipo de Mosquitero.mx</dd>
@@ -173,7 +158,6 @@ const breadcrumbs = esPrimera
             imageAlt={destacado.data.title}
             category={destacado.data.category}
             categoryLabel={blogCategoryLabel(destacado.data.category)}
-            pubDate={destacado.data.pubDate}
             variant="lead"
             headingLevel={2}
             minutos={minutosLectura(destacado.body)}
@@ -201,7 +185,6 @@ const breadcrumbs = esPrimera
                 imageAlt={post.data.title}
                 category={post.data.category}
                 categoryLabel={blogCategoryLabel(post.data.category)}
-                pubDate={post.data.pubDate}
                 variant="row"
                 minutos={minutosLectura(post.body)}
                 index={esPrimera ? i + 1 : i}

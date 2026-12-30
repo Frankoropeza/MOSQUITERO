@@ -1,0 +1,6 @@
+---
+import FichaPieza from "@components/FichaPieza.astro";
+import { piezas } from "@lib/piezas";
+const pieza = (await piezas("usos")).find((p) => p.slug === "para-domos-y-cubos-de-luz")!;
+---
+<FichaPieza pieza={pieza} />

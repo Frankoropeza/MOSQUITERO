@@ -8,9 +8,9 @@ imageAlt: Rollos de malla y perfiles de aluminio para mosquiteros
 blurb: Malla por metro, perfiles, herrajes y rodamientos. Para quien repara por su cuenta. Y si prefieres, te lo cambiamos nosotros.
 subcategories:
   - label: Malla por metro
-    href: /mosquiteros/accesorios/
+    href: /mosquiteros/malla-mosquitera/
   - label: Herrajes y perfiles
-    href: /mosquiteros/accesorios/
+    href: /mosquiteros/accesorios/herrajes/
 gallery:
   main:
     src: /images/productos/accesorios-1.webp

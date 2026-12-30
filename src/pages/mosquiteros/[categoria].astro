@@ -75,6 +75,8 @@ import {
   zonaHref,
 } from "@config/site";
 import IconoFicha from "@components/IconoFicha.astro";
+import ProductCard from "@components/ProductCard.astro";
+import { PRECIO_COTIZACION, hrefPieza, piezas } from "@lib/piezas";
 import "../../styles/ficha.css";
 import { anchorText, PRIORIDAD_ENLACES } from '@config/anchors';
 
@@ -157,6 +159,7 @@ const indice = [
   { id: "pedir", label: "Cómo se pide" },
   { id: "faq", label: "Preguntas frecuentes" },
 ];
+const refacciones = esAccesorios ? [...(await piezas("refacciones")), ...(await piezas("mallas"))] : [];
 const menuSecciones = [
   { label: anchorText("/mosquiteros/"), href: "/mosquiteros/", sub: "Catálogo completo" },
   { label: anchorText("/servicios/"), href: "/servicios/", sub: "Fabricación, instalación y reparación" },
@@ -201,11 +204,26 @@ const menuCta = { label: "Cotizar por WhatsApp", href: waUrl(waMsg), sub: "Mánd
     title={heroTitle}
     accent={heroAccent}
     subtitle={heroSubtitle}
+    precio={precio ? `Desde ${precioTexto}, instalado y con IVA` : PRECIO_COTIZACION}
     descRight={[afondo.body[0], afondo.body[1] ?? afondo.body[0]]}
   />
 
   {/* ═══ FRANJA — los botones bajo el hero, como en el index ═══ */}
   <SectionMenu items={menuSecciones} cta={menuCta} ariaLabel="Secciones del sitio" />
+
+  {refacciones.length > 0 && (
+    <section class="section" id="piezas">
+      <div class="container">
+        <SectionHeading eyebrow="Catálogo" title="Refacciones y mallas para mosquitero" body={[
+          "Busca la pieza por lo que falló: la tela se rasgó, el cordón se salió, la hoja ya no corre o la esquina se abrió. Cada ficha explica qué debe coincidir con tu mosquitero antes de pedirla.",
+          "Todas se cotizan. Una foto de cerca y la medida de la pieza que quitaste bastan para confirmar si es la correcta.",
+        ]} />
+        <div class="reticula reticula--cuatro">
+          {refacciones.map((p) => <ProductCard title={p.label} href={hrefPieza(p)} image={p.fotos[0].src} imageAlt={p.fotos[0].alt} ilustrativa={p.imagenIlustrativa} description={p.blurb} price={PRECIO_COTIZACION} />)}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="container">

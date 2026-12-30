@@ -3,7 +3,7 @@ import SectionHeading from "@components/SectionHeading.astro";
 import { CONTENIDO_PORTADA as contenido } from "@config/site";
 import { segmentos } from "@lib/texto";
 ---
-<section class="section" aria-labelledby="ventanas-apertura">
+<section class="section" id="apertura" aria-labelledby="ventanas-apertura">
   <div class="container">
     <SectionHeading id="ventanas-apertura" eyebrow="Apertura" title={contenido.title} body={contenido.body} />
     <div class="apertura">

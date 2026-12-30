@@ -12,9 +12,7 @@
 // CONTRATO (interopera EXACTO con src/lib/seo.ts y src/config/site.ts del Master
 // System — respeta firmas):
 //   - buildMeta({ title, description, canonical, image, type, noindex,
-//                 publishedTime?, modifiedTime? })  → MetaOutput PLANO
 //        { title, description, canonical, image, type, robots, locale,
-//          siteName, twitterCard, twitterSite?, publishedTime?, modifiedTime? }
 //   - buildSchema(pageType, schemaData)  → Record<string,unknown>[] de JSON-LD.
 //        Grafo base (Organization+WebSite+LocalBusiness) por @id + el nodo del
 //        tipo + BreadcrumbList UNA sola vez (B3) si schemaData.breadcrumbs.
@@ -105,8 +103,6 @@ const meta = buildMeta({
   image,
   type: ogType,
   noindex: resolvedNoindex,
-  publishedTime: (schemaData as any)?.article?.datePublished,
-  modifiedTime: (schemaData as any)?.article?.dateModified,
 });
 
 // JSON-LD por tipo de página (firma posicional: pageType, schemaData).
@@ -140,8 +136,6 @@ const jsonLd = buildSchema(pageType, {
     <meta property="og:image" content={meta.image} />
     <meta property="og:site_name" content={meta.siteName} />
     <meta property="og:locale" content={meta.locale} />
-    {meta.publishedTime && <meta property="article:published_time" content={meta.publishedTime} />}
-    {meta.modifiedTime && <meta property="article:modified_time" content={meta.modifiedTime} />}
 
     {/* ── Twitter ── */}
     <meta name="twitter:card" content={meta.twitterCard} />

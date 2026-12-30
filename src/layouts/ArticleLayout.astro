@@ -10,7 +10,7 @@ import Img from "@components/Img.astro";
 // (anti-patrón D3 confirmado en MESASPICNIC/RENTADEILUMINACION).
 //
 // Extiende PageLayout. Schema: pageType="article" → buildSchema emite Article
-// (con datePublished/dateModified/author/publisher) + BreadcrumbList (una vez).
+// (con author/publisher; sin fechas públicas, CON-06) + BreadcrumbList (una vez).
 // El cuerpo del artículo se inyecta por <slot/> (lo renderiza <Content /> en la
 // ruta dinámica /blog/[slug]).
 //
@@ -52,10 +52,6 @@ export interface Props {
   category?: string;
   /** Slug del propio artículo: lo usa el sidebar para no recomendarse a sí mismo. */
   slug?: string;
-  /** Fecha de publicación (ISO o Date). Alimenta el Article JSON-LD. */
-  pubDate: string | Date;
-  /** Fecha de última edición; default = pubDate. */
-  updatedDate?: string | Date;
   author?: string;
   image?: string;
   imageAlt?: string;
@@ -77,8 +73,6 @@ const {
   description,
   category,
   slug,
-  pubDate,
-  updatedDate,
   author = SITE.brand,
   image,
   imageAlt,
@@ -89,11 +83,6 @@ const {
   showReferencePrices = false,
   minutos,
 } = Astro.props;
-
-const published = new Date(pubDate);
-const updated = updatedDate ? new Date(updatedDate) : published;
-const fmt = (d: Date) =>
-  d.toLocaleDateString("es-MX", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 // Tiempo de lectura: se calcula en la ruta desde post.body y llega como prop.
 // El layout no puede inferirlo del slot sin convertir una cifra real en estimación.
@@ -109,9 +98,8 @@ const breadcrumbs = [
 ];
 
 // schemaData → Article (+ FAQPage si el artículo trae FAQs). Claves EXACTAS del
-// contrato lib/seo.ts: article { title, description, path, image?, datePublished,
-// dateModified?, author?, section? }. La fecha también va a og:article:* vía
-// BaseLayout/buildMeta. El FAQPage lo emite buildSchema, NO el FAQAccordion
+// contrato lib/seo.ts: article { title, description, path, image?,
+// author?, section? }. El FAQPage lo emite buildSchema, NO el FAQAccordion
 // (su emitSchema queda en false — anti-duplicación B3).
 const schemaData = {
   article: {
@@ -119,8 +107,6 @@ const schemaData = {
     description,
     path: canonical ?? Astro.url.pathname,
     image,
-    datePublished: published.toISOString(),
-    dateModified: updated.toISOString(),
     author,
     ...(categoryLabel ? { section: categoryLabel } : {}),
   },
@@ -149,18 +135,10 @@ const waLink = waUrl(waMessage);
     <header class="container">
           <p class="post__meta">
             <span>Por {author}</span>
-            <span class="post__dot" aria-hidden="true">·</span>
-            <time datetime={published.toISOString()}>{fmt(published)}</time>
             {minutos && (
               <>
                 <span class="post__dot" aria-hidden="true">·</span>
                 <span>{minutos} min de lectura</span>
-              </>
-            )}
-            {updated.getTime() !== published.getTime() && (
-              <>
-                <span class="post__dot" aria-hidden="true">·</span>
-                <span>Actualizado <time datetime={updated.toISOString()}>{fmt(updated)}</time></span>
               </>
             )}
           </p>

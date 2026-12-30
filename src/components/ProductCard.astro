@@ -13,6 +13,8 @@ interface Props {
   price?: string
   variants?: string[]
   description?: string
+  /** IMG-04/06: foto creada que representa un producto concreto. */
+  ilustrativa?: boolean
   /** Texto del CTA. */
   ctaLabel?: string
   /** Posición del card en el grid (para loading eager en los primeros). */
@@ -20,7 +22,7 @@ interface Props {
   /** Recurso LCP (primer card del primer grid). */
   priority?: boolean
 }
-const { title, href, image, imageAlt, badge, description, price, variants = [], ctaLabel = anchorText(href) } = Astro.props
+const { title, href, image, imageAlt, badge, description, price, variants = [], ilustrativa = false, ctaLabel = anchorText(href) } = Astro.props
 ---
 
 <article class="pcard" aria-label={title}>
@@ -29,18 +31,19 @@ const { title, href, image, imageAlt, badge, description, price, variants = [], 
       <div class="pcard__media">
         <Img uso="tarjeta"
           src={image}
-          alt={imageAlt ?? title}
+          alt={ilustrativa ? '' : imageAlt ?? title}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
           class="pcard__img"
         />
         <span class="pcard__overlay" aria-hidden="true"></span>
         {badge && <span class="pcard__badge">{badge}</span>}
+        {ilustrativa && <span class="pcard__nota">Imagen ilustrativa</span>}
       </div>
     )}
     <div class="pcard__body">
       <h3 class="pcard__title">{title}</h3>
       {description && <p class="pcard__desc">{description}</p>}
-      {price && <strong>{price}</strong>}
+      {price && <strong class="pcard__precio">{price}</strong>}
       {variants.length > 0 && <ul class="pcard__variants">{variants.map(label => <li>{label}</li>)}</ul>}
       <span class="pcard__cta">
         {ctaLabel}
@@ -62,6 +65,8 @@ const { title, href, image, imageAlt, badge, description, price, variants = [], 
   .pcard__overlay { position: absolute; inset: 0; background: transparent; }
   .pcard__badge { position: absolute; top: var(--sp-3, .75rem); left: var(--sp-3, .75rem); font-size: var(--text-xs, .6875rem); font-weight: var(--weight-bold, 700); letter-spacing: .04em; text-transform: uppercase; color: var(--c-bg); background: var(--c-primary); padding: .25rem .55rem; border-radius: 0; }
   .pcard__body { display: flex; flex-direction: column; flex-grow: 1; padding: var(--sp-5, 1.25rem); }
+  .pcard__nota { position: absolute; right: 0; bottom: 0; padding: .2rem .5rem; background: var(--c-bg); color: var(--c-ink-2); font-size: var(--text-xs); }
+  .pcard__precio { margin-top: var(--sp-3); font-variant-numeric: tabular-nums; }
   .pcard__variants { display:flex; flex-wrap:wrap; gap:.4rem; list-style:none; padding:0; }
   .pcard__variants li { border:1px solid var(--c-border); padding:.25rem .4rem; }
   .pcard__title { text-wrap: balance; font-size: var(--text-lg, 1.0625rem); font-weight: var(--weight-semibold, 600); line-height: var(--leading-snug, 1.35); color: var(--c-ink, var(--color-gray-900, #111827)); margin: 0 0 var(--sp-2, .5rem); }

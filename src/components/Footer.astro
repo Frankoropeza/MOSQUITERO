@@ -108,6 +108,7 @@ const WA_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentCol
           {PRODUCT_CATEGORIES.map((cat) => (
             <li><a href={cat.href} class="footer__nav-link">{anchorText(cat.href)}{(cat as any).badge && <span class="footer__nav-badge">{(cat as any).badge}</span>}</a></li>
           ))}
+          <li><a href="/mosquiteros/malla-mosquitera/" class="footer__nav-link">{anchorText('/mosquiteros/malla-mosquitera/')}</a></li>
         </ul>
       </nav>
 
