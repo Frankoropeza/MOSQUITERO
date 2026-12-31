@@ -9,6 +9,7 @@ seoDescription: Consulta el mosquitero para cuna a medida en CDMX y Edomex. Revi
 blurb: El modelo de la cuna y las indicaciones de su fabricante determinan si admite una red exterior. Ten el instructivo a mano antes de tomar medidas.
 paraQuien: Para familias que buscan una red compatible con una cuna identificada y quieren revisar su ajuste exterior.
 fotos:
+  - {src: /images/piezas/mosquitero-ventana-cuarto-cuna.avif, alt: Cuna de madera vacía y despejada junto a una ventana con mosquitero blanco de aluminio.}
   - {src: /images/piezas/mosquitero-para-cuna-recamara.avif, alt: Cuna de madera vacía con una red blanca tensa por fuera del barandal.}
   - {src: /images/piezas/mosquitero-cuna-borde-elastico.avif, alt: Borde blanco de la red ajustado a la cara exterior del barandal de madera.}
 imagenIlustrativa: true

@@ -10,7 +10,7 @@ blurb: El espacio entre colchones y la entrada por la escalera determinan si cab
 paraQuien: Para quien necesita cubrir la cama inferior de una litera cuyo fabricante admite un sistema compatible.
 fotos:
   - {src: /images/piezas/mosquitero-para-litera-cama-baja.avif, alt: Red blanca rectangular alrededor de la cama inferior de una litera de madera.}
-  - {src: /images/piezas/mosquitero-litera-ganchos.avif, alt: Lazos de red atados al larguero de madera de una litera. Este amarre debe evitarse.}
+  - {src: /images/piezas/mosquitero-litera-escalera-libre.avif, alt: Costado de una litera de madera con la escalera despejada y la red blanca recogida junto a la cama de abajo.}
 imagenIlustrativa: true
 intro:
   - El mosquitero para litera es una red que se cotiza a medida para quien quiere cubrir la cama de abajo y tiene un mueble compatible. El primer dato es el modelo de la litera. Consulta si su fabricante admite el sistema previsto y cómo se retira para acceder al colchón. **Nunca amarres la red a la litera**. Los lazos y cuerdas pueden causar estrangulación.

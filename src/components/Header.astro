@@ -943,13 +943,15 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
       item.timer = setTimeout(() => { closeItem(item); syncOverlay() }, CLOSE_DELAY)
     }
     function closeAllPanels() { items.forEach(closeItem); syncOverlay() }
+    // Al cerrar con Esc el foco vuelve al disparador sin reabrir el panel.
+    let sinAbrir = false
 
     items.forEach((item) => {
       item.trigger.addEventListener('mouseenter', () => { clearTimer(item); item.timer = setTimeout(() => openItem(item), OPEN_DELAY) })
       item.trigger.addEventListener('mouseleave', () => scheduleClose(item))
       item.panel.addEventListener('mouseenter', () => clearTimer(item))
       item.panel.addEventListener('mouseleave', () => scheduleClose(item))
-      item.link.addEventListener('focus', () => openItem(item))
+      item.link.addEventListener('focus', () => { if (!sinAbrir) openItem(item) })
       item.panel.addEventListener('focusin', () => clearTimer(item))
 
       const onFocusOut = (e: Event) => {
@@ -1042,7 +1044,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
       if (e.key === 'Escape') {
         if (isDrawerOpen()) { closeDrawer(); return }
         const opened = items.find((i) => i.panel.classList.contains('is-open'))
-        if (opened) { closeAllPanels(); opened.link.focus() }
+        if (opened) { closeAllPanels(); sinAbrir = true; opened.link.focus(); sinAbrir = false }
         return
       }
       // Trampa de foco: con el drawer abierto, Tab no debe escapar al fondo.

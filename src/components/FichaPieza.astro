@@ -97,9 +97,9 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
                 {s.parrafos.map((p) => <p class="bloque__p" set:html={enLinea(p)} />)}
                 {s.lista && <ul class="puntos">{s.lista.map((l) => <li set:html={enLinea(l)} />)}</ul>}
               </section>
-              {i === 0 && detalles[0] && (
+              {detalles[i] && (
                 <figure class="detalle">
-                  <Img uso="prosa" src={detalles[0].src} alt={detalles[0].alt} />
+                  <Img uso="prosa" src={detalles[i].src} alt={detalles[i].alt} />
                   {pieza.imagenIlustrativa && <figcaption>Imagen ilustrativa</figcaption>}
                 </figure>
               )}
@@ -166,7 +166,7 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
         <div class="reticula reticula--cuatro relacion">
           {tipos.slice(0, 2).map((t) => {
             const p = PRECIOS_REFERENCIA[t.category as PrecioSlug];
-            const porPuerta = pieza.slug === "para-balcones-y-terrazas" && p?.puerta;
+            const porPuerta = (pieza.slug === "para-balcones-y-terrazas" || pieza.grupo === "puertas") && p?.puerta;
             return <ProductCard title={t.label} href={t.href} image={t.image} imageAlt={t.imageAlt} description={t.blurb} price={porPuerta ? `${precioDesde(p.puerta)} por puerta` : p ? precioDesde(p.ventana ?? p.puerta) ?? undefined : undefined} />;
           })}
           {relacionadas.map((p) => <ProductCard title={p.label} href={hrefPieza(p)} image={p.fotos[0].src} imageAlt={p.fotos[0].alt} ilustrativa={p.imagenIlustrativa} description={p.blurb} price={precioPieza(p).replace(/ con IVA incluido.*$/, '')} />)}

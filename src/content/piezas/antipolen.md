@@ -12,7 +12,7 @@ fotos:
 - src: /images/piezas/malla-antipolen-ventana-jacaranda.avif
   alt: Ventana de recámara con tela negra fina frente a una jacaranda en flor
 - src: /images/piezas/malla-antipolen-textura.avif
-  alt: Mano que sostiene una muestra de tela negra fina frente a la luz
+  alt: Muestra de tela negra fina colgada con una pinza de madera frente a la luz
 imagenIlustrativa: true
 intro:
 - La malla antipolen es un tejido para ventana que se cotiza a medida para quien quiere limitar la entrada de polen mientras ventila su casa. Pide que la cotización identifique la **referencia del tejido**. Así puedes revisar para qué partículas se diseñó, qué cuidado admite y qué información corresponde exactamente al paño que vas a recibir.

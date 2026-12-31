@@ -9,7 +9,7 @@ import SectionHeading from './SectionHeading.astro';
 interface Props { modo: 'catalogo' | 'portada' | 'cobertura' }
 const { modo } = Astro.props;
 const todas = await piezas();
-const tipos = (await getCollection('productos')).map(e => e.data).sort((a,b) => a.order-b.order);
+const tipos = (await getCollection('productos')).map(e => e.data).filter(p => p.category !== 'accesorios').sort((a,b) => a.order-b.order);
 // Palabras con las que la gente busca y que la tarjeta no siempre muestra.
 const TERMINOS = ['gato', 'perro', 'mascota', 'cancel', 'bebé', 'niños', 'renta', 'departamento', 'terraza', 'balcón', 'jardín', 'cocina', 'baño', 'recámara', 'herrería', 'madera', 'PVC', 'aluminio', 'zancudo', 'polen', 'imán', 'velcro', 'taladr'];
 const claves = (p: (typeof todas)[number]) => {
@@ -22,10 +22,11 @@ const familias: Familia[] = ['tipos', ...GRUPOS_PIEZA];
   <section class="section" id="catalogo" data-catalogo><div class="container">
     <SectionHeading eyebrow="Buscador" title="Productos por familia" body={[
       "Aquí están las opciones para puertas, ventanas, terrazas y camas, además de las telas y refacciones que se venden sueltas. Cada familia reúne las piezas que resuelven un mismo problema.",
-      "Escribe lo que tienes en casa, por ejemplo «cancel», «gato» o «sin taladrar», o elige una familia para acortar la lista.",
+      "Las piezas con precio publicado lo muestran en su tarjeta. Las demás se cotizan con una foto y las medidas de tu ventana o puerta.",
     ]} />
     <ul class="indice" role="list">{GRUPOS_PIEZA.map(id => <li><a href={enlaceFamilia(id)}>{GRUPOS[id].nombre}</a></li>)}</ul>
     <div data-controles hidden>
+      <p class="ayuda">Escribe lo que tienes en casa, por ejemplo «cancel», «gato» o «sin taladrar», o elige una familia para acortar la lista.</p>
       <label>Buscar en el catálogo <input type="search" data-busqueda /></label>
       <label>Familia <select data-selector><option value="">Todas las familias</option>
         {familias.map(id => <option value={id}>{GRUPOS[id].nombre}</option>)}
@@ -71,10 +72,11 @@ const familias: Familia[] = ['tipos', ...GRUPOS_PIEZA];
   [data-controles]:not([hidden]) {display:flex;flex-wrap:wrap;align-items:end;gap:1rem}
   label {display:grid;gap:.25rem;max-width:100%;min-width:0}
   input,select,button {min-height:44px;max-width:100%;font:inherit}
-  input,select {padding:.7rem .85rem;font-size:16px;color:var(--c-ink);background:var(--c-white);border:1px solid var(--c-border);border-radius:0}
+  input,select {padding:.7rem .85rem;font-size:16px;color:var(--c-ink);background:var(--c-white);border:1px solid var(--c-muted);border-radius:0}
   input {width:min(100%,24rem)}
   button {padding:.7rem 1.1rem;color:var(--c-ink);background:transparent;border:1px solid var(--c-ink);border-radius:0;cursor:pointer}
   input:focus-visible,select:focus-visible,button:focus-visible {outline:2px solid var(--c-ink);outline-offset:2px}
+  .ayuda {flex-basis:100%;margin:0}
   .indice {display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 var(--sp-5);padding:0}
   .indice a {display:inline-flex;align-items:center;min-height:44px;padding:.4rem .9rem;border:1px solid var(--c-border);color:var(--c-ink);font-size:var(--text-sm);text-decoration:none}
   .indice a:hover {border-color:var(--c-ink);text-decoration:underline}

@@ -85,7 +85,7 @@ como-poner-tela-mosquitera-en-ventana-sin-marco|Tela mosquitera en ventanas sin 
 como-colocar-mosquitero-en-ventana-corrediza|Cómo colocar mosquitero en ventana corrediza
 como-poner-mosquitero-en-ventana-de-aluminio|Cómo poner mosquiteros en ventanas|Cómo poner un mosquitero en ventana de aluminio
 perfiles-de-aluminio-para-mosquitero|Perfil de aluminio para mosquitero|Tipos de perfiles para mosquitero|Perfil para mosquitero
-mosquitero-para-ventana-de-herreria|Mosquitero para ventana de herrería|Cómo pegar mosquitero en metal
+mosquitero-para-ventana-de-herreria|Cómo pegar mosquitero en metal|Mosquitero en ventana de herrería, paso a paso
 como-hacer-un-mosquitero-para-puerta|Cómo hacer un mosquitero para puerta
 mosquitero-de-aluminio-pvc-o-madera|Mosquitero de aluminio, PVC o madera|Materiales para mosquitero
 mosquitero-magnetico-o-abatible-para-puerta|Mosquitero magnético o abatible

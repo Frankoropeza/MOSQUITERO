@@ -10,7 +10,7 @@ blurb: Tejido cerrado para una ventana donde la malla habitual deja pasar insect
 paraQuien: Para quien ha visto insectos pequeños atravesar la tela o quiere cerrar una ventana próxima al jardín.
 fotos:
 - src: /images/piezas/malla-insectos-pequenos-comparacion.avif
-  alt: Dos muestras separadas sobre una mesa clara, una de trama común y otra de cuadros más cerrados
+  alt: Dos bastidores sostenidos frente a una ventana para comparar la trama común con la más cerrada
 - src: /images/piezas/malla-insectos-pequenos-ventana.avif
   alt: Ventana con tela gris de trama cerrada frente a las plantas de un jardín
 imagenIlustrativa: true

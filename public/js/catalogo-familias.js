@@ -36,6 +36,18 @@ for (const catalogo of document.querySelectorAll('[data-catalogo]')) {
     filtrar();
     texto.focus();
   });
+  // Un enlace a una familia escondida por el filtro la muestra antes de saltar.
+  function mostrarAncla(id) {
+    const destino = grupos.find(({ elemento }) => elemento.id === id)?.elemento;
+    if (!destino?.hidden) return;
+    texto.value = '';
+    selector.value = 'soloBusqueda' in destino.dataset ? destino.dataset.grupo : '';
+    filtrar();
+  }
+  document.addEventListener('click', evento => {
+    const enlace = evento.target.closest?.('a[href*="#familia-"]');
+    if (enlace?.pathname === location.pathname) mostrarAncla(enlace.hash.slice(1));
+  }, true);
   catalogo.querySelector('[data-controles]').hidden = false;
   filtrar();
 }

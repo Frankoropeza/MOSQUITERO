@@ -11,13 +11,13 @@ function hijos(id: Familia, slugs: string[]) {
   });
 }
 const columnas = [
-  {titulo:'Por tipo', enlaces:[raiz('tipos'),...hijos('tipos',['enrollables','corredizos','abatibles','plisados','magneticos'])]},
+  {titulo:'Por tipo', enlaces:hijos('tipos',['corredizos','enrollables','abatibles','fijos','plisados','magneticos'])},
   {titulo:'Para puertas', enlaces:[raiz('puertas'),...hijos('puertas',['puerta-mosquitera-de-aluminio','puerta-corrediza','paso-para-mascotas'])]},
-  {titulo:'Para ventanas', enlaces:[raiz('ventanas'),...hijos('ventanas',['ventana-proyectante','ventana-de-herreria','ventana-de-pvc'])]},
+  {titulo:'Para ventanas', enlaces:[raiz('ventanas'),...hijos('ventanas',['ventana-proyectante','ventana-de-herreria','ventana-de-pvc']),{href:'/mosquiteros/para-ventanas-de-aluminio/',label:anchorText('/mosquiteros/para-ventanas-de-aluminio/')}]},
   {titulo:'Terrazas y grandes claros', enlaces:[raiz('claros'),...hijos('claros',['plisado-doble-hoja','motorizado','para-pergola'])]},
   {titulo:'Sin taladrar y pabellones', enlaces:[raiz('sin-taladrar'),...hijos('sin-taladrar',['con-velcro']),raiz('pabellones'),...hijos('pabellones',['para-cama'])]},
   {titulo:'Mallas y refacciones', enlaces:[raiz('mallas'),...hijos('mallas',['fibra-de-vidrio']),raiz('refacciones'),...hijos('refacciones',['rodamientos'])]},
-  {titulo:'Por espacio', enlaces:[raiz('usos'),...hijos('usos',['para-balcones-y-terrazas','para-condominios','para-hoteles'])]},
+  {titulo:'Por espacio', enlaces:[raiz('usos'),...hijos('usos',['para-balcones-y-terrazas','para-condominios','para-restaurantes-y-negocios','para-domos-y-cubos-de-luz','para-hoteles'])]},
 ];
 ---
 <div class:list={['familias-menu',{movil}]}>
