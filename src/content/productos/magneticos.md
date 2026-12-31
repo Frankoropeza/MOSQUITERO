@@ -30,7 +30,7 @@ points:
   - "Se cierra solo: pasas empujando y los imanes vuelven a sellar"
   - Ideal si entras y sales con las manos ocupadas
   - Se monta sobre el marco existente, sin obra
-  - "No conviene en ventanas: está pensado para pasar a través"
+  - "La cortina no conviene en ventanas: está pensada para pasar a través"
 comoFunciona:
   - "El mosquitero magnético es una cortina mosquitera de malla partida al centro, con una banda de imanes cosida a lo largo de la unión. Empujas con el cuerpo, las dos hojas se separan para dejarte pasar y, detrás de ti, los imanes se buscan y vuelven a cerrar la abertura: el aire fresco sigue entrando y las moscas y los mosquitos se quedan afuera."
   - "No lleva bastidor rígido: se fija al marco existente con cinta o tachuelas, sin obra, sin taladro y sin perforar nada estructural. Es el tipo que menos intervención pide y el más sencillo de montar y de quitar."
@@ -85,5 +85,5 @@ faqs:
   - question: ¿Puedo instalarlo yo mismo?
     answer: "Es el único tipo del que te diríamos que sí sin reservas: se fija al marco, sin obra ni herramienta especial. Donde la gente falla es en la preparación de la superficie. Si la fijas sobre polvo o pintura descascarada, se despega en semanas. Si prefieres no arriesgarte, lo instalamos nosotros."
   - question: ¿Hay mosquitero magnético para ventana?
-    answer: "Existen cortinas con imán para ventana, pero no son la mejor opción: el magnético está pensado para atravesarlo, y en una ventana la malla se mueve con el aire y deja huecos. Para ventana conviene un <a href=\"/mosquiteros/fijos/\">mosquitero fijo de aluminio</a> o un <a href=\"/mosquiteros/enrollables/\">mosquitero enrollable</a>, que sellan el vano completo. En una puerta de paso, en cambio, el magnético es de los más prácticos y fáciles de instalar."
+    answer: "Existen cortinas con imán para ventana, pero no son la mejor opción: el magnético está pensado para atravesarlo, y en una ventana la malla se mueve con el aire y deja huecos. Para ventana conviene un <a href=\"/mosquiteros/fijos/\">mosquitero fijo de aluminio</a> o un <a href=\"/mosquiteros/enrollables/\">mosquitero enrollable</a>, que sellan el vano completo. En una puerta de paso, en cambio, el magnético es de los más prácticos y fáciles de instalar. Si lo que buscas es un panel que se quite sin herramienta, existe el <a href=\"/mosquiteros/sin-taladrar/marco-magnetico/\">mosquitero magnético para ventana</a>, que lleva marco rígido y no cuelga como cortina."
 ---

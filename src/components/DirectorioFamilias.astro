@@ -10,6 +10,12 @@ interface Props { modo: 'catalogo' | 'portada' | 'cobertura' }
 const { modo } = Astro.props;
 const todas = await piezas();
 const tipos = (await getCollection('productos')).map(e => e.data).sort((a,b) => a.order-b.order);
+// Palabras con las que la gente busca y que la tarjeta no siempre muestra.
+const TERMINOS = ['gato', 'perro', 'mascota', 'cancel', 'bebé', 'niños', 'renta', 'departamento', 'terraza', 'balcón', 'jardín', 'cocina', 'baño', 'recámara', 'herrería', 'madera', 'PVC', 'aluminio', 'zancudo', 'polen', 'imán', 'velcro', 'taladr'];
+const claves = (p: (typeof todas)[number]) => {
+  const texto = [p.paraQuien, ...(p.eligeSi ?? []), ...p.faqs.map(f => f.question)].join(' ').toLowerCase();
+  return TERMINOS.filter(t => texto.includes(t.toLowerCase())).join(' ') || undefined;
+};
 const familias: Familia[] = ['tipos', ...GRUPOS_PIEZA];
 ---
 {modo === 'catalogo' ? (
@@ -33,7 +39,7 @@ const familias: Familia[] = ['tipos', ...GRUPOS_PIEZA];
       <div class:list={['reticula', {'reticula--cuatro': ![3,5,6].includes(todas.filter(p => p.grupo === id).length)}]}>
         {id === 'tipos' ? tipos.map(p => <div data-resultado>
           <ProductCard title={anchorText(p.href)} href={p.href} description={p.blurb} image={p.image} imageAlt={p.imageAlt}/>
-        </div>) : todas.filter(p => p.grupo === id).map(p => <div data-resultado><TarjetaPieza pieza={p}/></div>)}
+        </div>) : todas.filter(p => p.grupo === id).map(p => <div data-resultado data-claves={claves(p)}><TarjetaPieza pieza={p}/></div>)}
       </div>
     </section>)}
     <script is:inline defer src="/js/catalogo-familias.js"></script>

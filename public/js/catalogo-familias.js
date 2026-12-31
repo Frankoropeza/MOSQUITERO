@@ -6,7 +6,7 @@ for (const catalogo of document.querySelectorAll('[data-catalogo]')) {
   const grupos = Array.from(catalogo.querySelectorAll('[data-grupo]'), elemento => ({
     elemento,
     tarjetas: Array.from(elemento.querySelectorAll('[data-resultado]'), nodo => ({
-      nodo, palabras: normalizar(nodo.textContent + ' ' + elemento.querySelector('h3').textContent),
+      nodo, palabras: normalizar(nodo.textContent + ' ' + (nodo.dataset.claves ?? '') + ' ' + elemento.querySelector('h3').textContent),
     })),
   }));
   function filtrar() {
