@@ -22,7 +22,7 @@ export const GRUPOS = {
 } satisfies Record<Familia, ReturnType<typeof familia>>;
 
 export function enlaceFamilia(id: Familia) {
-  return GRUPOS[id].base + (id === 'usos' || id === 'tipos' ? `#familia-${id}` : '');
+  return GRUPOS[id].base + (id === 'usos' ? '#familia-usos' : '');
 }
 
 export const indicesNuevos = ['ventanas', 'claros', 'sin-taladrar', 'pabellones'] as const;

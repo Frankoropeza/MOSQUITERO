@@ -1,5 +1,5 @@
 ---
-// Mosquiteros por espacio: cuatro caminos con foto grande y texto encima de una línea.
+// Mosquiteros por espacio: un camino por inmueble con foto grande y texto encima de una línea.
 import Img from "@components/Img.astro";
 import SectionHeading from "@components/SectionHeading.astro";
 import { hrefPieza, piezas } from "@lib/piezas";
@@ -32,5 +32,5 @@ const usos = await piezas("usos");
   .espacios a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
   .espacios a:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 3px; }
   .espacios p { margin: 0; font-size: var(--text-sm); color: var(--c-ink-2); }
-  @media (min-width: 900px) { .espacios { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .espacios { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 </style>

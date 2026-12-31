@@ -8,6 +8,7 @@ import Img from './Img.astro';
 import TarjetaPieza from './TarjetaPieza.astro';
 import FAQAccordion from './FAQAccordion.astro';
 import QuoteForm from './QuoteForm.astro';
+import { waUrl, mensajeDePagina } from '@config/site';
 interface Props { grupo: typeof indicesNuevos[number] }
 const { grupo } = Astro.props;
 const familia = GRUPOS[grupo];
@@ -28,12 +29,14 @@ const descripcion = {
   schemaData={{faqs:texto.faqs,list:{name:familia.nombre,description:familia.descripcion,path:familia.base,
     items:fichas.map(p => ({name:p.label,path:hrefPieza(p),description:p.blurb,image:p.fotos[0].src}))}}}>
   <section class="section"><div class="container cabecera">
-    <div><h1>{familia.nombre}</h1><p>{texto.intro}</p></div>
+    <div><p class="grupo">Catálogo de mosquiteros</p><h1>{familia.nombre}</h1><p>{texto.intro}</p>
+      <div class="ctas"><a class="btn btn--primary" href={waUrl(mensajeDePagina(Astro.url.pathname))} target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
+        <a class="btn btn--ghost" href="#opciones">{fichas.length} opciones para comparar</a></div></div>
     <figure><Img src={familia.foto} alt={fichas.find(p => p.fotos[0].src === familia.foto)?.fotos[0].alt ?? familia.nombre} uso="ficha" priority /><figcaption>Imagen ilustrativa</figcaption></figure>
   </div></section>
-  <section class="section"><div class="container">
+  <section class="section" id="opciones"><div class="container">
     <h2>Opciones de esta familia</h2>
-    <div class="reticula reticula--cuatro">{fichas.map(p => <TarjetaPieza pieza={p} />)}</div>
+    <div class:list={['reticula', {'reticula--cuatro': ![3,5,6].includes(fichas.length)}]}>{fichas.map(p => <TarjetaPieza pieza={p} />)}</div>
   </div></section>
   <section class="section"><div class="container">
     <h2>Cuál te conviene</h2>
@@ -50,11 +53,17 @@ const descripcion = {
 </PageLayout>
 <style>
   .cabecera {display:grid;align-items:center;gap:var(--sp-5)}
+  .cabecera {border-bottom:1px solid var(--c-ink);padding-bottom:var(--space-fluid-40-52)}
+  .grupo {margin:0 0 var(--sp-2);font-size:var(--text-sm);color:var(--c-muted)}
+  h1 {margin:0;font-size:var(--text-fluid-32-52);line-height:var(--heading-leading);text-wrap:balance}
+  h2 {margin:0 0 var(--sp-4)}
+  * + h2 {margin-top:var(--space-fluid-40-52)}
+  .ctas {display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-5)}
   figure {margin:0} figure :global(img) {width:100%;height:auto}
   figcaption {font-size:var(--text-sm)}
   p {max-width:70ch;margin-block:var(--sp-4)}
   table {width:100%;border-collapse:collapse;table-layout:fixed}
   td,th {text-align:left;vertical-align:top;padding:.65rem;overflow-wrap:anywhere;border-bottom:1px solid var(--c-border)}
-  a {display:inline-flex;align-items:center;min-height:44px}
+  ul a,th a {display:inline-flex;align-items:center;min-height:44px}
   @media(min-width:768px){.cabecera {grid-template-columns:1fr 1fr}}
 </style>

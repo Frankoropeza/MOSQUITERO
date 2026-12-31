@@ -24,7 +24,7 @@ const r = (p) => fileURLToPath(new URL(p, import.meta.url));
 // ─────────────────────────────────────────────────────────────────────────────
 // Fecha del último commit que modificó la fuente de cada ruta.
 const fechas = new Map();
-for (const bloque of execFileSync('git', ['log','--format=%x00%cI','--name-only','--','src/pages','src/content'], {encoding:'utf8'}).split('\0')) {
+for (const bloque of execFileSync('git', ['log','--format=%x00%cI','--name-only','--','src/pages','src/content','src/data'], {encoding:'utf8'}).split('\0')) {
   const [fecha, ...archivos] = bloque.trim().split(/\n+/);
   for (const archivo of archivos) if (!fechas.has(archivo)) fechas.set(archivo, fecha);
 }
@@ -40,8 +40,10 @@ function fechaDeRuta(url) {
   let fuenteBlog = 'src/pages/blog/[...page].astro';
   if (slug === 'tag') fuenteBlog = 'src/pages/blog/tag/[tag]/[...page].astro';
   if (slug === 'categoria') fuenteBlog = 'src/pages/blog/categoria/[categoria]/[...page].astro';
+  // Familias sin página propia: su texto vive en paginas-familia.ts.
+  const familia = area === 'mosquiteros' ? fechas.get('src/data/paginas-familia.ts') : undefined;
   return pieza ?? fechas.get(ruta ? base + '.astro' : 'src/pages/index.astro') ?? fechas.get(`${base}/index.astro`) ??
-    fechas.get(coleccion + '.md') ?? fechas.get(coleccion + '.mdx') ?? (area === 'blog' ? fechas.get(fuenteBlog) : undefined);
+    fechas.get(coleccion + '.md') ?? fechas.get(coleccion + '.mdx') ?? (area === 'blog' ? fechas.get(fuenteBlog) : familia);
 }
 /** @type {import('@astrojs/sitemap').SitemapOptions} */
 const sitemapOptions = {

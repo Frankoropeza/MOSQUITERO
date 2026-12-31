@@ -13,9 +13,9 @@ const showcaseHome = (await getCollection("productos"))
 
   .map((entry) => entry.data);
 ---
-<section class="section" id="a-fondo"><div class="container"><SectionHeading eyebrow="Mecanismos" title="Las familias de mosquiteros a fondo" body={[
+<section class="section" id="a-fondo"><div class="container"><SectionHeading eyebrow="Mecanismos" title="Cómo funciona cada mosquitero" body={[
       "Cada mecanismo necesita un espacio distinto para abrir, correr o guardar la tela. Las fotografías muestran cómo queda la pieza en el marco.",
-      "En la ficha de cada familia puedes revisar el tipo de apertura y las condiciones de instalación antes de elegir.",
+      "En la ficha de cada tipo puedes revisar el tipo de apertura y las condiciones de instalación antes de elegir.",
     ]} /><div class="afondo bandas-alternas">
         {showcaseHome.map((cat) => (
           <CategoryDetail

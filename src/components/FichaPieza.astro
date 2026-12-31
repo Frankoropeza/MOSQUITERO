@@ -169,7 +169,7 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
             const porPuerta = pieza.slug === "para-balcones-y-terrazas" && p?.puerta;
             return <ProductCard title={t.label} href={t.href} image={t.image} imageAlt={t.imageAlt} description={t.blurb} price={porPuerta ? `${precioDesde(p.puerta)} por puerta` : p ? precioDesde(p.ventana ?? p.puerta) ?? undefined : undefined} />;
           })}
-          {relacionadas.map((p) => <ProductCard title={p.label} href={hrefPieza(p)} image={p.fotos[0].src} imageAlt={p.fotos[0].alt} ilustrativa={p.imagenIlustrativa} description={p.blurb} price={precioPieza(p)} />)}
+          {relacionadas.map((p) => <ProductCard title={p.label} href={hrefPieza(p)} image={p.fotos[0].src} imageAlt={p.fotos[0].alt} ilustrativa={p.imagenIlustrativa} description={p.blurb} price={precioPieza(p).replace(/ con IVA incluido.*$/, '')} />)}
         </div>
       </section>
     </div>
@@ -189,6 +189,9 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
 
 <style>
   .familia ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.25rem 1rem}
+  .familia ul {list-style:none;margin:0;padding:0}
+  .familia h2 {margin-top:var(--sp-6)}
+  .familia p {display:inline-block;margin:var(--sp-3) var(--sp-5) 0 0}
   .familia a {display:inline-flex;align-items:center;min-height:44px}
   .cab { background: var(--c-bg); border-bottom: 1px solid var(--c-ink); padding-block: var(--space-fluid-24-36) var(--space-fluid-40-52); }
   .cab__in { display: grid; gap: var(--sp-5); align-items: center; }

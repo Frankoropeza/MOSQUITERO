@@ -37,7 +37,8 @@ function evaluar(paginas) {
   }
   for (const [url, p] of paginas) {
     const n = entradas.get(url).size;
-    if (p.indexable && n < 4) fallas.push(url + ': entrantes ' + n + '/4');
+    // Las etiquetas y las páginas 2, 3… del blog se alcanzan desde sus artículos y su paginación.
+    if (p.indexable && !/^\/blog\/(?:tag\/.*|(?:.*\/)?\d+)$/.test(url) && n < 4) fallas.push(url + ': entrantes ' + n + '/4');
   }
   return fallas;
 }

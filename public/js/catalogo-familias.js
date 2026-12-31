@@ -11,9 +11,12 @@ for (const catalogo of document.querySelectorAll('[data-catalogo]')) {
   }));
   function filtrar() {
     const palabras = normalizar(texto.value).split(/\s+/);
+    const filtrado = texto.value.trim() !== '' || selector.value !== '';
     let total = 0;
     for (const { elemento, tarjetas } of grupos) {
-      const familia = !selector.value || elemento.dataset.grupo === selector.value;
+      // Los seis tipos ya se ven arriba: aquí solo aparecen al buscar.
+      const visible = filtrado || !('soloBusqueda' in elemento.dataset);
+      const familia = visible && (!selector.value || elemento.dataset.grupo === selector.value);
       let visibles = 0;
       for (const tarjeta of tarjetas) {
         tarjeta.nodo.hidden = !(familia && palabras.every(p => tarjeta.palabras.includes(p)));
@@ -22,7 +25,7 @@ for (const catalogo of document.querySelectorAll('[data-catalogo]')) {
       elemento.hidden = visibles === 0;
       total += visibles;
     }
-    estado.textContent = total ? `${total} ${total === 1 ? 'resultado' : 'resultados'}.`
+    estado.textContent = !filtrado ? `${total} productos en el catálogo.` : total ? `${total} ${total === 1 ? 'resultado' : 'resultados'}.`
       : 'Sin resultados. Prueba otra palabra o quita los filtros.';
   }
   texto.addEventListener('input', filtrar);
