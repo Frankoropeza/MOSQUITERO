@@ -30,6 +30,7 @@ export interface FAQItem {
 }
 interface Props {
   items: FAQItem[]
+  faqEditorial?: boolean
   title?: string
   headingId?: string
   /** true → emite <script type="application/ld+json"> FAQPage. Default false (lo hace seo.ts). */
@@ -50,11 +51,12 @@ const { items = [], title = 'Preguntas frecuentes', headingId = 'faq-' + idDeTex
 // El layout de 2 columnas depende del CONTENIDO, no de una bandera: si la página
 // mandó `aside`, hay dos columnas. Una prop `columns` podría contradecir al slot.
 const hasAside = Astro.slots.has('aside')
+const preguntas = Astro.props.faqEditorial ? items : completarFaq(items)
 
 const faqSchema = emitSchema ? {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: completarFaq(items).map((item) => ({
+  mainEntity: preguntas.map((item) => ({
     '@type': 'Question',
     name: item.question,
     acceptedAnswer: { '@type': 'Answer', text: item.answer.replace(/<[^>]+>/g, '') },
@@ -67,7 +69,7 @@ const faqSchema = emitSchema ? {
     {title && <h2 id={headingId} class="faq__title">{title}</h2>}
     <div class="faq__cols">
       <div class="faq__list">
-        {completarFaq(items).map((item, idx) => (
+        {preguntas.map((item, idx) => (
           <details class="faq__item tone-light" open={openFirst && idx === 0}>
             <summary class="faq__q">
               <span>{item.question}</span>

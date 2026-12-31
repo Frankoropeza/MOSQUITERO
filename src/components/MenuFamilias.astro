@@ -1,0 +1,40 @@
+---
+import { GRUPOS, enlaceFamilia, type Familia } from '@config/familias';
+import { anchorText } from '@config/anchors';
+interface Props { movil?: boolean }
+const { movil = false } = Astro.props;
+const raiz = (id: Familia) => ({ href: enlaceFamilia(id), label: GRUPOS[id].nombre });
+function hijos(id: Familia, slugs: string[]) {
+  return slugs.map(slug => {
+    const href = `${GRUPOS[id].base}${slug}/`;
+    return {href,label:anchorText(href)};
+  });
+}
+const columnas = [
+  {titulo:'Por tipo', enlaces:[raiz('tipos'),...hijos('tipos',['enrollables','corredizos','abatibles','plisados','magneticos'])]},
+  {titulo:'Para puertas', enlaces:[raiz('puertas'),...hijos('puertas',['puerta-mosquitera-de-aluminio','puerta-corrediza','paso-para-mascotas'])]},
+  {titulo:'Para ventanas', enlaces:[raiz('ventanas'),...hijos('ventanas',['ventana-proyectante','ventana-de-herreria','ventana-de-pvc'])]},
+  {titulo:'Terrazas y grandes claros', enlaces:[raiz('claros'),...hijos('claros',['plisado-doble-hoja','motorizado','para-pergola'])]},
+  {titulo:'Sin taladrar y pabellones', enlaces:[raiz('sin-taladrar'),...hijos('sin-taladrar',['con-velcro']),raiz('pabellones'),...hijos('pabellones',['para-cama'])]},
+  {titulo:'Mallas y refacciones', enlaces:[raiz('mallas'),...hijos('mallas',['fibra-de-vidrio']),raiz('refacciones'),...hijos('refacciones',['rodamientos'])]},
+  {titulo:'Por espacio', enlaces:[raiz('usos'),...hijos('usos',['para-balcones-y-terrazas','para-condominios','para-hoteles'])]},
+];
+---
+<div class:list={['familias-menu',{movil}]}>
+  {columnas.map(c => movil ? <details><summary>{c.titulo}</summary>
+    <ul>{c.enlaces.map(e => <li><a href={e.href}>{e.label}</a></li>)}</ul>
+  </details> : <section><h2>{c.titulo}</h2>
+    <ul>{c.enlaces.map(e => <li><a href={e.href}>{e.label}</a></li>)}</ul>
+  </section>)}
+</div>
+<style>
+  .familias-menu {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem 1rem}
+  h2,summary {font:600 1rem/1.2 var(--font-heading);margin:0;color:var(--c-ink)}
+  ul {list-style:none;margin:0;padding:0}
+  a {display:flex;align-items:center;min-height:44px;color:var(--c-ink);font:500 .875rem/1.15 var(--font-ui);overflow-wrap:anywhere}
+  a:hover,a:focus-visible {text-decoration:underline}
+  .movil {display:block}
+  summary {padding:.8rem 0;min-height:44px;cursor:pointer}
+  details {border-bottom:1px solid var(--c-border)}
+  details ul {padding-left:1rem}
+</style>

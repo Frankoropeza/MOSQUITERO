@@ -13,7 +13,7 @@ import SectionMenu from "@components/SectionMenu.astro";
 import { SERVICES, servicioHref, waUrl, telUrl, CONTACT, mensajeDePagina } from "@config/site";
 import { anchorText } from "@config/anchors";
 import { PRECIOS_REFERENCIA, precioDesde, type PrecioSlug } from "@config/precios";
-import { GRUPOS, PRECIO_COTIZACION, hrefPieza, piezas, type Pieza } from "@lib/piezas";
+import { GRUPOS, precioPieza, hrefPieza, piezas, type Pieza } from "@lib/piezas";
 import { enLinea } from "@lib/texto";
 import "../styles/ficha.css";
 
@@ -21,17 +21,19 @@ interface Props { pieza: Pieza }
 const { pieza } = Astro.props;
 const grupo = GRUPOS[pieza.grupo];
 const esUso = pieza.grupo === "usos";
-const precio = esUso ? pieza.datos.find((d) => d.label === "Precio")?.value ?? PRECIO_COTIZACION : PRECIO_COTIZACION;
+const precio = precioPieza(pieza);
 const faqs = pieza.faqs.map((f) => ({ question: f.question, answer: enLinea(f.answer) }));
 
 const catalogo = await getCollection("productos");
 const tipos = pieza.productos.map((r) => catalogo.find((c) => c.id === r.id)!.data);
-const hermanas = (await piezas(pieza.grupo)).filter((p) => p.slug !== pieza.slug);
+const familia = await piezas(pieza.grupo);
+const posicion = familia.findIndex(p => p.slug === pieza.slug);
+const hermanas = familia.filter(p => p.slug !== pieza.slug);
 const pedidas = await getCollection("piezas");
 const elegidas = pieza.piezas.map((r) => pedidas.find((c) => c.id === r.id)!.data);
-// Primero las piezas que trabajan con esta; se completa con las del mismo grupo.
-const relacionadas = [...elegidas, ...hermanas.filter((h) => !elegidas.some((e) => e.slug === h.slug))]
-  .slice(0, Math.max(0, 4 - Math.min(tipos.length, 2)));
+const candidatas = [...elegidas, ...pedidas.map(e => e.data)];
+const relacionadas = candidatas.filter((p,i) => p.grupo !== pieza.grupo &&
+  candidatas.findIndex(c => c.slug === p.slug) === i).slice(0, 4 - Math.min(tipos.length, 2));
 const articulos = await getCollection("articulos", ({ data }) => !data.draft);
 const guias = pieza.guias.map((r) => articulos.find((a) => a.id === r.id)!);
 const servicios = SERVICES.filter((s) => pieza.servicios.some((r) => r.id === s.id));
@@ -62,7 +64,7 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
     faqs,
   }}
 >
-  <section class="cab">
+  <section class="cab" data-ficha-pieza>
     <div class="container cab__in">
       <figure class="cab__fotos">
         <Img uso="ficha" src={principal.src} alt={principal.alt} priority class="cab__foto" />
@@ -154,6 +156,11 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
         </aside>
       </div>
 
+      <nav class="familia" aria-label="En esta familia">
+        <h2>En esta familia</h2><ul>{hermanas.map(p => <li><a href={hrefPieza(p)}>{anchorText(hrefPieza(p))}</a></li>)}</ul>
+        {[{p:familia[posicion-1],texto:"Anterior",rel:"prev"}, {p:familia[posicion+1],texto:"Siguiente",rel:"next"}].map(({p,texto,rel}) =>
+          p && <p>{texto} · <a href={hrefPieza(p)} rel={rel}>{anchorText(hrefPieza(p))}</a></p>)}
+      </nav>
       <section class="otros-l4" aria-labelledby="rel-h">
         <h2 class="otros-l4__h2" id="rel-h">{esUso ? "Mosquiteros que resuelven este espacio" : "Piezas y mosquiteros relacionados"}</h2>
         <div class="reticula reticula--cuatro relacion">
@@ -162,7 +169,7 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
             const porPuerta = pieza.slug === "para-balcones-y-terrazas" && p?.puerta;
             return <ProductCard title={t.label} href={t.href} image={t.image} imageAlt={t.imageAlt} description={t.blurb} price={porPuerta ? `${precioDesde(p.puerta)} por puerta` : p ? precioDesde(p.ventana ?? p.puerta) ?? undefined : undefined} />;
           })}
-          {relacionadas.map((p) => <ProductCard title={p.label} href={hrefPieza(p)} image={p.fotos[0].src} imageAlt={p.fotos[0].alt} ilustrativa={p.imagenIlustrativa} description={p.blurb} price={p.grupo === "usos" ? undefined : PRECIO_COTIZACION} />)}
+          {relacionadas.map((p) => <ProductCard title={p.label} href={hrefPieza(p)} image={p.fotos[0].src} imageAlt={p.fotos[0].alt} ilustrativa={p.imagenIlustrativa} description={p.blurb} price={precioPieza(p)} />)}
         </div>
       </section>
     </div>
@@ -181,6 +188,8 @@ const menu = ["/mosquiteros/", "/mosquiteros/malla-mosquitera/", "/mosquiteros/a
 </PageLayout>
 
 <style>
+  .familia ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.25rem 1rem}
+  .familia a {display:inline-flex;align-items:center;min-height:44px}
   .cab { background: var(--c-bg); border-bottom: 1px solid var(--c-ink); padding-block: var(--space-fluid-24-36) var(--space-fluid-40-52); }
   .cab__in { display: grid; gap: var(--sp-5); align-items: center; }
   .cab__fotos { margin: 0; position: relative; }

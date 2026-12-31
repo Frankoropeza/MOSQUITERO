@@ -1,0 +1,36 @@
+---
+import { GRUPOS, enlaceFamilia, type GrupoPieza } from '@config/familias';
+import { piezas } from '@lib/piezas';
+import TarjetaPieza from './TarjetaPieza.astro';
+
+type Contexto = 'tipo' | 'servicio' | 'articulo' | 'familia' | 'categoria';
+interface Props { contexto: Contexto; clave: string }
+const { contexto, clave } = Astro.props;
+const todas = await piezas();
+const tema = (slug: string): GrupoPieza[] => {
+  if (/mascota|perro|gato/.test(slug)) return ['mallas','puertas'];
+  if (/cama|cuarto|cuna/.test(slug)) return ['pabellones','ventanas'];
+  if (/terraza|pergola|balcon/.test(slug)) return ['claros','puertas'];
+  if (/alquil|rentado|sin-taladrar|ajustable/.test(slug)) return ['sin-taladrar','ventanas'];
+  if (/repar|mantenimiento|cambiar|perfil|quitar/.test(slug)) return ['refacciones','mallas'];
+  if (/malla|polen|insect|zancudo/.test(slug)) return ['mallas','ventanas'];
+  if (/puerta/.test(slug)) return ['puertas','claros'];
+  if (/instalacion|armar/.test(slug)) return ['ventanas','sin-taladrar'];
+  return ['ventanas','puertas'];
+};
+const afines = tema(clave);
+const citan = todas.filter(p => p.guias.some(g => g.id === clave));
+const porTema = afines.flatMap(grupo => todas.filter(p => p.grupo === grupo && !citan.includes(p)));
+const seleccion = contexto === 'articulo' ? [...citan,...porTema].slice(0,4)
+  : contexto === 'familia' ? todas.filter(p => p.grupo === clave)
+  : contexto === 'tipo' ? todas.filter(p => p.productos.some(r => r.id === clave)).slice(0,8)
+  : todas.filter(p => p.servicios.some(r => r.id === clave)).slice(0,8);
+const titulo = contexto === 'articulo' ? 'Productos de esta guía' : contexto === 'familia' ? 'Mosquiteros para cada puerta'
+  : contexto === 'tipo' ? 'Fichas de este tipo de mosquitero' : 'Mosquiteros y piezas para este servicio';
+---
+{contexto === 'categoria' ? <section class="section"><div class="container">
+  <h2>Familias relacionadas</h2><ul>{afines.map(id => <li><a href={enlaceFamilia(id)}>{GRUPOS[id].nombre}</a></li>)}</ul>
+</div></section> : seleccion.length > 0 && <section class="section"><div class="container">
+  <h2>{titulo}</h2><div class="reticula reticula--cuatro">{seleccion.map(p => <TarjetaPieza pieza={p}/>)}</div>
+</div></section>}
+<style>a {display:inline-flex;align-items:center;min-height:44px}</style>

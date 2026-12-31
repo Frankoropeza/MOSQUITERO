@@ -1,0 +1,38 @@
+for (const catalogo of document.querySelectorAll('[data-catalogo]')) {
+  const texto = catalogo.querySelector('[data-busqueda]');
+  const selector = catalogo.querySelector('[data-selector]');
+  const estado = catalogo.querySelector('[data-estado]');
+  const normalizar = valor => valor.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const grupos = Array.from(catalogo.querySelectorAll('[data-grupo]'), elemento => ({
+    elemento,
+    tarjetas: Array.from(elemento.querySelectorAll('[data-resultado]'), nodo => ({
+      nodo, palabras: normalizar(nodo.textContent + ' ' + elemento.querySelector('h3').textContent),
+    })),
+  }));
+  function filtrar() {
+    const palabras = normalizar(texto.value).split(/\s+/);
+    let total = 0;
+    for (const { elemento, tarjetas } of grupos) {
+      const familia = !selector.value || elemento.dataset.grupo === selector.value;
+      let visibles = 0;
+      for (const tarjeta of tarjetas) {
+        tarjeta.nodo.hidden = !(familia && palabras.every(p => tarjeta.palabras.includes(p)));
+        if (!tarjeta.nodo.hidden) visibles++;
+      }
+      elemento.hidden = visibles === 0;
+      total += visibles;
+    }
+    estado.textContent = total ? `${total} ${total === 1 ? 'resultado' : 'resultados'}.`
+      : 'Sin resultados. Prueba otra palabra o quita los filtros.';
+  }
+  texto.addEventListener('input', filtrar);
+  selector.addEventListener('change', filtrar);
+  catalogo.querySelector('[data-limpiar]').addEventListener('click', () => {
+    texto.value = '';
+    selector.value = '';
+    filtrar();
+    texto.focus();
+  });
+  catalogo.querySelector('[data-controles]').hidden = false;
+  filtrar();
+}

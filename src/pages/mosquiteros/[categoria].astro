@@ -1,4 +1,5 @@
 ---
+import SeleccionFichas from '@components/SeleccionFichas.astro';
 import Img from "@components/Img.astro";
 // ============================================================================
 // mosquiteros/[categoria].astro — FICHA DE TIPO (L4). Ruta: /mosquiteros/<slug>
@@ -589,6 +590,7 @@ const menuCta = { label: "Cotizar por WhatsApp", href: waUrl(waMsg), sub: "Mánd
   </section>
 
   <SectionMenu items={menuSecciones} cta={menuCta} ariaLabel="Secciones del sitio al terminar" />
+  <SeleccionFichas contexto="tipo" clave={cat.slug} />
 </PageLayout>
 
 <script>

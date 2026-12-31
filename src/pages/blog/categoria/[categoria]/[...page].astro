@@ -1,4 +1,5 @@
 ---
+import SeleccionFichas from '@components/SeleccionFichas.astro';
 // ============================================================================
 // blog/categoria/[categoria].astro — ARCHIVO POR CATEGORÍA (L3). /blog/categoria/<slug>
 // ----------------------------------------------------------------------------
@@ -154,6 +155,7 @@ const breadcrumbs = esPrimera ? [{ label: "Blog", href: "/blog/" }, { label: cat
     variant="dark"
     centered={true}
   />
+  <SeleccionFichas contexto="categoria" clave={cat.slug} />
 </PageLayout>
 
 <style>

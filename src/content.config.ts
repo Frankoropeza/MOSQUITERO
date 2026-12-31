@@ -238,7 +238,8 @@ const casos = defineCollection({
 // ── Colección: piezas ─────────────────────────────────────────────────────────
 // Mallas, refacciones y usos: páginas de detalle que cuelgan del catálogo.
 // Sin precio confirmado: la ficha dice «Precio por cotización» y no emite Offer.
-export const GRUPOS_PIEZA = ['mallas', 'refacciones', 'usos'] as const;
+import { GRUPOS_PIEZA } from './config/familias';
+export { GRUPOS_PIEZA };
 const piezas = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/piezas' }),
   schema: z

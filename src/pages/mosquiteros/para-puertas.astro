@@ -1,4 +1,5 @@
 ---
+import SeleccionFichas from '@components/SeleccionFichas.astro';
 import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Hero from "@components/Hero.astro";
@@ -211,6 +212,7 @@ const faqs = [
   </section>
 
   <SectionMenu items={menuGuias} cta={menuGuiasCta} ariaLabel="Guías para puertas" />
+  <SeleccionFichas contexto="familia" clave={"puertas"} />
 </PageLayout>
 
 <style>

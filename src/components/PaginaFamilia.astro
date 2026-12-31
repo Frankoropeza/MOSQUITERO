@@ -1,0 +1,60 @@
+---
+import { GRUPOS, type indicesNuevos } from '@config/familias';
+import { paginasFamilia } from '../data/paginas-familia';
+import { anchorText } from '@config/anchors';
+import { piezas, hrefPieza } from '@lib/piezas';
+import PageLayout from '@layouts/PageLayout.astro';
+import Img from './Img.astro';
+import TarjetaPieza from './TarjetaPieza.astro';
+import FAQAccordion from './FAQAccordion.astro';
+import QuoteForm from './QuoteForm.astro';
+interface Props { grupo: typeof indicesNuevos[number] }
+const { grupo } = Astro.props;
+const familia = GRUPOS[grupo];
+const texto = paginasFamilia[grupo];
+const fichas = await piezas(grupo);
+if (!fichas.length) throw new Error(`Familia sin fichas: ${grupo}`);
+const guias = texto.guias.map(slug => `/blog/${slug}/`);
+const descripcion = {
+  ventanas:'Mosquiteros por tipo de ventana a medida. Compara opciones para PVC, madera y herrería, revisa el giro de la manija y prepara las fotos para cotizar.',
+  claros:'Mosquiteros para grandes claros y terrazas a medida. Compara opciones para pérgolas y esquinas según el espacio de paso y la forma de recoger la malla.',
+  'sin-taladrar':'Mosquiteros sin taladrar a medida. Compara opciones con velcro, imanes y bastidores ajustables según el acabado del marco y el acceso diario a la manija.',
+  pabellones:'Pabellones y mosquiteros para cama, litera y hamaca. Compara las formas de acceso, revisa los apoyos y prepara las medidas para solicitar una cotización.',
+}[grupo];
+---
+<PageLayout title={familia.nombre} description={descripcion} faqEditorial
+  pageType="directory" image={familia.foto}
+  breadcrumbs={[{label:'Inicio',href:'/'},{label:'Mosquiteros',href:'/mosquiteros/'},{label:familia.nombre}]}
+  schemaData={{faqs:texto.faqs,list:{name:familia.nombre,description:familia.descripcion,path:familia.base,
+    items:fichas.map(p => ({name:p.label,path:hrefPieza(p),description:p.blurb,image:p.fotos[0].src}))}}}>
+  <section class="section"><div class="container cabecera">
+    <div><h1>{familia.nombre}</h1><p>{texto.intro}</p></div>
+    <figure><Img src={familia.foto} alt={fichas.find(p => p.fotos[0].src === familia.foto)?.fotos[0].alt ?? familia.nombre} uso="ficha" priority /><figcaption>Imagen ilustrativa</figcaption></figure>
+  </div></section>
+  <section class="section"><div class="container">
+    <h2>Opciones de esta familia</h2>
+    <div class="reticula reticula--cuatro">{fichas.map(p => <TarjetaPieza pieza={p} />)}</div>
+  </div></section>
+  <section class="section"><div class="container">
+    <h2>Cuál te conviene</h2>
+    <table><thead><tr><th scope="col">Ficha</th><th scope="col">Para quién</th></tr></thead>
+      <tbody>{fichas.map(p => <tr><th scope="row"><a href={hrefPieza(p)}>{anchorText(hrefPieza(p))}</a></th><td>{p.paraQuien}</td></tr>)}</tbody>
+    </table>
+    <h2>Qué se revisa antes de cotizar</h2>{texto.revisar.map(t => <p>{t}</p>)}
+    <h2>Guías para elegir</h2><ul>{guias.map(h => <li><a href={h}>{anchorText(h)}</a></li>)}</ul>
+    <p>Si también necesitas cubrir las ventanas de la casa, consulta las opciones de <a href="/">{anchorText('/',{minuscula:true})}</a>.</p>
+  </div></section>
+  <section class="section"><div class="container"><h2>Preguntas frecuentes</h2>
+    <FAQAccordion items={texto.faqs} title="" faqEditorial flush><QuoteForm slot="aside" /></FAQAccordion>
+  </div></section>
+</PageLayout>
+<style>
+  .cabecera {display:grid;align-items:center;gap:var(--sp-5)}
+  figure {margin:0} figure :global(img) {width:100%;height:auto}
+  figcaption {font-size:var(--text-sm)}
+  p {max-width:70ch;margin-block:var(--sp-4)}
+  table {width:100%;border-collapse:collapse;table-layout:fixed}
+  td,th {text-align:left;vertical-align:top;padding:.65rem;overflow-wrap:anywhere;border-bottom:1px solid var(--c-border)}
+  a {display:inline-flex;align-items:center;min-height:44px}
+  @media(min-width:768px){.cabecera {grid-template-columns:1fr 1fr}}
+</style>

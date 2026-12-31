@@ -1,0 +1,11 @@
+---
+import { anchorText } from '@config/anchors';
+import { hrefPieza, precioPieza, type Pieza } from '@lib/piezas';
+import ProductCard from './ProductCard.astro';
+interface Props { pieza: Pieza }
+const { pieza } = Astro.props;
+const href = hrefPieza(pieza);
+---
+<ProductCard title={anchorText(href)} href={href} image={pieza.fotos[0].src}
+  imageAlt={pieza.fotos[0].alt} description={pieza.blurb} price={precioPieza(pieza)}
+  ilustrativa={pieza.imagenIlustrativa} />

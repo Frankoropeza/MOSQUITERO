@@ -1,14 +1,10 @@
-// Banners de la barra lateral. Cada uno lleva a una página propia del sitio;
-// el titular y el apoyo salen de lo que esa página ya dice.
 export interface BannerLateral {
   id: string;
   titular: string;
   apoyo: string;
-  /** Palabra clave de la página de destino. */
   ancla: string;
   href: string;
   alt: string;
-  /** Se comparan con la dirección de la página: primero el producto, después la ocasión. */
   producto?: RegExp;
   ocasion?: RegExp;
 }
@@ -28,19 +24,26 @@ export const BANNERS: BannerLateral[] = [
   { id: 'fijo', titular: 'Se monta y se queda', apoyo: 'Sin mecanismo, para ventanas de poco uso.', ancla: 'Mosquitero fijo', href: '/mosquiteros/fijos/', alt: 'Ventana de baño con mosquitero fijo de aluminio', producto: /(?:^|-)(?:bano|herreria|pvc)/, ocasion: /(?:^|-)(?:tipos-de-mosquitero)/ },
 ];
 
+const porArticulo: Record<string,string> = {
+  '/blog/mosquitero-sin-taladrar': 'instalacion',
+  '/blog/mosquitero-para-terraza-grande': 'terraza',
+  '/blog/mosquitero-antipolen-sirve': 'malla',
+  '/blog/puerta-mosquitera-para-perro': 'mascotas',
+};
+
 const limpia = (ruta: string) => ruta.replace(/#.*$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
 
-/** Primero por producto y después por ocasión; si ninguno coincide, reparte según la dirección. Nunca enlaza a la página actual. */
 export function elegirBanner(ruta: string, excluir: string[] = []): BannerLateral | undefined {
   const actual = limpia(ruta);
   const fuera = new Set([actual, ...excluir.map(limpia)]);
-  const libres = BANNERS.filter((b) => !fuera.has(limpia(b.href)));
+  const libres = BANNERS.filter(b => !fuera.has(limpia(b.href)));
+  const elegido = libres.find(b => b.id === porArticulo[actual]);
+  if (elegido) return elegido;
   const slug = actual.split('/').pop() ?? '';
-  const suma = [...actual].reduce((t, c) => t + c.charCodeAt(0), 0);
-  // Entre varios productos gana el que se nombra antes en la dirección.
+  const suma = [...actual].reduce((t,c) => t + c.charCodeAt(0), 0);
   const nombrado = libres
-    .map((b) => ({ b, en: b.producto ? slug.search(b.producto) : -1 }))
-    .filter((x) => x.en >= 0)
-    .sort((x, y) => x.en - y.en)[0]?.b;
-  return nombrado ?? libres.find((b) => b.ocasion?.test(slug)) ?? libres[suma % libres.length];
+    .map(b => ({ b, en: b.producto ? slug.search(b.producto) : -1 }))
+    .filter(x => x.en >= 0)
+    .sort((x,y) => x.en - y.en)[0]?.b;
+  return nombrado ?? libres.find(b => b.ocasion?.test(slug)) ?? libres[suma % libres.length];
 }

@@ -109,16 +109,19 @@ export const METAS: Record<string, MetaEditorial> = {
   "tag/mascotas": {
     "title": "Mosquiteros para casas con perros y gatos",
     "desc": "Qué malla aguanta las uñas de un gato, qué puerta deja pasar a un perro sin quedarse abierta y qué riesgos tienen las picaduras de zancudo para tus mascotas.",
+    "pag": "mallas y puertas mosquiteras para casas con perros y gatos, con las medidas del paso y los cuidados que piden las uñas.",
     "h1": "Mallas para casas con perros y gatos"
   },
   "tag/materiales": {
     "title": "Materiales de un mosquitero: marco, malla y perfil",
     "desc": "Aluminio, PVC, madera, fibra de vidrio, acero o plástico: compara los materiales del marco y de la malla por duración, peso y mantenimiento antes de elegir.",
+    "pag": "materiales del marco y de la malla comparados por peso, duración y mantenimiento, con los casos en que conviene cambiar de tejido.",
     "h1": "Materiales del marco y de la malla"
   },
   "tag/medicion": {
     "title": "Cómo medir ventanas y puertas para mosquitero",
     "desc": "Dónde poner el flexómetro, por qué se usa la medida menor y qué cambia al medir una ventana corrediza, de aluminio o de herrería antes de encargar la pieza.",
+    "pag": "medidas de ventanas y puertas para mosquitero, dónde apoyar el flexómetro y qué detalles del marco anotar antes de pedir la pieza.",
     "h1": "Medidas del vano antes de fabricar"
   },
   "tag/precio": {
@@ -129,6 +132,7 @@ export const METAS: Record<string, MetaEditorial> = {
   "tag/puertas": {
     "title": "Mosquiteros para puertas: tipos, malla y montaje",
     "desc": "Ideas para poner mosquitero en puertas de patio, balcón o entrada: magnético, abatible o corredizo, qué malla resiste el paso diario y cómo hacerlo en casa.",
+    "pag": "mosquiteros para puertas de patio, terraza y entrada, con la malla que resiste el paso diario y las medidas que debes tomar.",
     "h1": "Opciones para puertas de paso"
   },
   "tag/reparacion": {

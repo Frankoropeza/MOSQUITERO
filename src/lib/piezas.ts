@@ -1,22 +1,25 @@
-// Mallas, refacciones y usos: orden, ruta y etiqueta desde un solo lugar.
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { GRUPOS, type GrupoPieza } from '@config/familias';
 
-export type Pieza = CollectionEntry<"piezas">["data"];
-export type GrupoPieza = Pieza["grupo"];
-
-export const GRUPOS: Record<GrupoPieza, { base: string; padre: { label: string; href: string }; insignia: string }> = {
-  mallas: { base: "/mosquiteros/malla-mosquitera/", padre: { label: "Malla mosquitera", href: "/mosquiteros/malla-mosquitera/" }, insignia: "Malla por metro" },
-  refacciones: { base: "/mosquiteros/accesorios/", padre: { label: "Accesorios y refacciones", href: "/mosquiteros/accesorios/" }, insignia: "Refacción" },
-  usos: { base: "/mosquiteros/", padre: { label: "Mosquiteros", href: "/mosquiteros/" }, insignia: "Mosquiteros por uso" },
-};
-
-export const PRECIO_COTIZACION = "Precio por cotización";
-
-export const hrefPieza = (p: Pick<Pieza, "grupo" | "slug">) => `${GRUPOS[p.grupo].base}${p.slug}/`;
+export { GRUPOS, type GrupoPieza };
+export type Pieza = CollectionEntry<'piezas'>['data'];
+export const PRECIO_COTIZACION = 'Precio por cotización';
+export const hrefPieza = (p: Pick<Pieza, 'grupo' | 'slug'>) => `${GRUPOS[p.grupo].base}${p.slug}/`;
+export const precioPieza = (p: Pieza) => p.datos.find(d => d.label === 'Precio')?.value ?? PRECIO_COTIZACION;
 
 export async function piezas(grupo?: GrupoPieza): Promise<Pieza[]> {
-  return (await getCollection("piezas"))
-    .map((e) => e.data)
-    .filter((p) => !grupo || p.grupo === grupo)
-    .sort((a, b) => a.order - b.order);
+  return (await getCollection('piezas')).map(e => e.data)
+    .filter(p => !grupo || p.grupo === grupo)
+    .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug, 'es'));
+}
+
+const destacadas = ['puerta-corrediza', 'con-velcro', 'para-cama', 'reforzada-para-mascotas',
+  'ventana-de-herreria', 'plisado-doble-hoja', 'rodamientos', 'para-condominios'];
+
+export function masBuscadas(todas: Pieza[]) {
+  return destacadas.map(slug => {
+    const ficha = todas.find(p => p.slug === slug);
+    if (!ficha) throw new Error(`Falta la ficha destacada ${slug}`);
+    return ficha;
+  });
 }

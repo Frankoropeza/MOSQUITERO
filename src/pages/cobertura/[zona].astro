@@ -1,4 +1,5 @@
 ---
+import DirectorioFamilias from '@components/DirectorioFamilias.astro';
 // ============================================================================
 // cobertura/[zona].astro — ZONA (L4). Ruta: /cobertura/<slug>
 // ----------------------------------------------------------------------------
@@ -131,6 +132,7 @@ const esOperativo = zona.type === "operativo";
             title={`Cotiza tu mosquitero en ${zona.label}`}
             desc="Déjanos tus datos y te contactamos con el precio por pieza."
           />
+  <DirectorioFamilias modo="cobertura" />
 </PageLayout>
 
 <style>

@@ -5,6 +5,7 @@ import Hero from "@components/Hero.astro";
 import SectionMenu from "@components/SectionMenu.astro";
 import SectionHeading from "@components/SectionHeading.astro";
 import CatalogoFichas from "@components/CatalogoFichas.astro";
+import DirectorioFamilias from "@components/DirectorioFamilias.astro";
 import FAQAccordion from "@components/FAQAccordion.astro";
 import QuoteForm from "@components/QuoteForm.astro";
 import { getCollection } from "astro:content";
@@ -22,23 +23,17 @@ import ProcessSteps from "@components/ProcessSteps.astro";
 import CoberturaSeccion from "@components/CoberturaSeccion.astro";
 import ContenidoSeo from "@components/ContenidoSeo.astro";
 
-
 const title = "Mosquitero para ventana y puerta a medida | CDMX y Edomex";
 const description = `Mosquiteros para ventanas y puertas a medida, de aluminio y con instalación en CDMX y Edomex. Desde ${formatearPrecio(PRECIOS_REFERENCIA.fijos.ventana)} por pieza. Protege tu casa de insectos.`;
-
 const menuSub: Record<string, string> = {
-  Mosquiteros: "Tipos y catálogo",
-  Servicios: "Fabricación, instalación y reparación",
-  Cobertura: "Zonas que atendemos",
-  Blog: "Guías y mantenimiento",
+  Mosquiteros: "Tipos y catálogo", Servicios: "Fabricación, instalación y reparación",
+  Cobertura: "Zonas que atendemos", Blog: "Guías y mantenimiento",
 };
-const menuSecciones = NAV.filter((n) => n.label !== "Contacto").map((n) => ({
-  label: anchorText(n.href),
-  href: n.href,
-  sub: menuSub[n.label] ?? n.items?.slice(0, 3).map((i) => i.label).join(" · ") ?? "Sección",
+const menuSecciones = NAV.filter(n => n.label !== "Contacto").map(n => ({
+  label: anchorText(n.href), href: n.href,
+  sub: menuSub[n.label] ?? n.items?.slice(0,3).map(i => i.label).join(" · ") ?? "Sección",
 }));
 const menuCta = { label: "Cotización de mosquiteros", href: "/contacto/", sub: "Medidas y contacto", icon: "arrow" as const };
-
 const caminos = [
   { label: "Mosquitero para ventana", meta: `desde ${formatearPrecio(PRECIOS_REFERENCIA.fijos.ventana)}`, href: "/mosquiteros/para-ventanas-de-aluminio/" },
   { label: "Mosquitero para puerta", meta: `desde ${formatearPrecio(PRECIOS_REFERENCIA.magneticos.puerta)}`, href: "/mosquiteros/para-puertas/" },
@@ -47,6 +42,8 @@ const caminos = [
 ];
 const indice = [
   { label: "Tipos de mosquitero", href: "#tipos" },
+  { label: "Familias", href: "#familias" },
+  { label: "Lo más buscado", href: "#mas-buscado" },
   { label: "Precios", href: "#precios" },
   { label: "Mecanismos", href: "#a-fondo" },
   { label: "Servicios", href: "#servicios" },
@@ -57,45 +54,28 @@ const indice = [
   { label: "Guías", href: "#guias" },
   { label: "Preguntas", href: "#preguntas" },
 ];
-
-const publicados = await getCollection("articulos", ({ data }) => !data.draft);
-const guias = [
-  "como-medir-ventana-mosquitero",
-  "tipos-de-malla-mosquitero",
-  "de-que-depende-el-precio-de-un-mosquitero",
-].map(slug => {
+const publicados = await getCollection("articulos", ({data}) => !data.draft);
+const guias = ["como-medir-ventana-mosquitero","tipos-de-malla-mosquitero","de-que-depende-el-precio-de-un-mosquitero"].map(slug => {
   const articulo = publicados.find(entry => entry.id === slug);
   if (!articulo) throw new Error(`Falta la guía publicada: ${slug}`);
   return articulo;
 });
-
 ---
 <PageLayout title={title} description={description} pageType="home" schemaData={{ faqs }}>
-
-  <Hero
-    badge="Mosquiteros a medida"
-    title="Mosquiteros para ventanas y puertas"
-    accent="a medida"
+  <Hero badge="Mosquiteros a medida" title="Mosquiteros para ventanas y puertas" accent="a medida"
     subtitle="Fabricamos tu mosquitero para ventana o puerta a la medida exacta del vano, con marco de aluminio en los tipos que lo llevan. Mándanos tus medidas y te cotizamos por pieza."
     precio={`Desde ${formatearPrecio(PRECIOS_REFERENCIA.fijos.ventana)} por ventana, instalado y con IVA`}
-    muestras={{ titulo: "¿Qué necesitas resolver?", items: caminos }}
-  />
-
+    muestras={{ titulo: "¿Qué necesitas resolver?", items: caminos }} />
   <SectionMenu items={menuSecciones} cta={menuCta} />
-
   <IndicePortada items={indice} />
-
   <CatalogoFichas />
+  <DirectorioFamilias modo="portada" />
   <PreciosCatalogo />
   <CatalogoDetalle />
-
   <ServiciosSeccion />
   <EspaciosSeccion />
-
   <PorQueElegirnos />
-
   <ProcessSteps />
-
   <CoberturaSeccion />
   <ContenidoSeo />
   <section class="section" id="guias">
@@ -105,34 +85,20 @@ const guias = [
         "Con las dimensiones a la mano, compara los tipos de tela y revisa cómo influyen la malla y el acceso en el precio por pieza.",
       ]} />
       <ul class="reticula" role="list">
-        {guias.map(({ id, data }) => <li><BlogCard title={data.title} description={data.description}
+        {guias.map(({id,data}) => <li><BlogCard title={data.title} description={data.description}
           href={`/blog/${id}/`} image={data.heroImage} /></li>)}
       </ul>
       <a class="guias-enlace btn btn--ghost" href="/blog/">{anchorText("/blog/")}</a>
     </div>
   </section>
-
   <section class="section section--faq" id="preguntas">
     <div class="container">
-      <SectionHeading
-        id="faq-heading"
-        eyebrow="Dudas"
-        title="Preguntas frecuentes"
-        body={[
-          "Estas son las preguntas que más nos llegan por WhatsApp antes de cotizar: cómo medir el vano, qué tipo de mosquitero corresponde a cada ventana, de qué depende el precio y cuándo conviene reparar en vez de reponer.",
-          "Si la tuya no está aquí, mándanos tu caso en el formulario de cotización: llena lo que sepas —aunque no tengas las medidas todavía— y te contestamos con el precio por pieza. Preferimos resolver la duda antes de fabricar que después de instalar.",
-        ]}
-      />
-      <div class="faq-bloque">
-        <FAQAccordion items={faqs} title="" flush>
-          <QuoteForm slot="aside" />
-        </FAQAccordion>
-      </div>
+      <SectionHeading id="faq-heading" eyebrow="Dudas" title="Preguntas frecuentes" body={[
+        "Estas son las preguntas que más nos llegan por WhatsApp antes de cotizar: cómo medir el vano, qué tipo de mosquitero corresponde a cada ventana, de qué depende el precio y cuándo conviene reparar en vez de reponer.",
+        "Si la tuya no está aquí, mándanos tu caso en el formulario de cotización: llena lo que sepas —aunque no tengas las medidas todavía— y te contestamos con el precio por pieza. Preferimos resolver la duda antes de fabricar que después de instalar.",
+      ]} />
+      <div class="faq-bloque"><FAQAccordion items={faqs} title="" flush><QuoteForm slot="aside" /></FAQAccordion></div>
     </div>
   </section>
-
 </PageLayout>
-
-<style>
-  .guias-enlace { margin-top:var(--sp-5); }
-</style>
+<style>.guias-enlace {margin-top:var(--sp-5)}</style>

@@ -1,4 +1,5 @@
 ---
+import MenuFamilias from './MenuFamilias.astro';
 // Header.astro — Navegación principal DATA-DRIVEN: mega-menú + dropdowns + drawer móvil.
 // ============================================================================
 // FUENTE ÚNICA del menú = NAV en @config/site. Este componente NO hardcodea
@@ -150,7 +151,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
-        <ul class="mega-grid" role="list">
+        {item.href === '/mosquiteros/' ? <MenuFamilias /> : <ul class="mega-grid" role="list">
           {(item.items ?? []).map((sub) => (
             <li>
               <a href={sub.href} class="nav-card">
@@ -159,7 +160,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
               </a>
             </li>
           ))}
-        </ul>
+        </ul>}
       </div>
     </div>
   ))}
@@ -200,7 +201,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
         </button>
         <div class="mob-item__panel" id={`mob-${navId(item.label)}`}>
           <div class="mob-item__panel-inner">
-            {(item.items ?? []).map((sub) => (
+            {item.href === '/mosquiteros/' ? <MenuFamilias movil /> : (item.items ?? []).map((sub) => (
               <a href={sub.href} class="mob-link">{sub.label}</a>
             ))}
             <a href={item.href} class="mob-link mob-link--all">
@@ -445,6 +446,7 @@ const CLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
     box-shadow: var(--shadow-panel);
     padding-block: var(--sp-5) var(--sp-5);
   }
+  .mega-panel {max-height:calc(100dvh - var(--header-height) - 3rem);overflow-y:auto;overscroll-behavior:contain}
   .mega-panel__inner {
     max-width: var(--container-max);
     margin-inline: auto;

@@ -1,25 +1,4 @@
 ---
-{/* PageLayout — chrome estándar: Header + Breadcrumbs + <slot/> + Footer + WhatsAppFloat. Extiende BaseLayout | Origen: BOMBERO (Base→Page limpio) */}
-
-// ============================================================================
-// PageLayout.astro — CHROME ESTÁNDAR del sitio.
-//
-// Extiende BaseLayout y añade el "marco" que comparten casi todas las páginas:
-// Header, Breadcrumbs (opcional), <main>, Footer y el botón flotante de
-// WhatsApp. Las páginas de tipo (ProductLayout, ServiceLayout, ArticleLayout,
-// directorio) extienden ESTE layout, no BaseLayout directamente.
-//
-// Componentes: se referencian con el alias @components/* (los crea el agente de
-// componentes; aquí solo se invocan por nombre). Mapea @components en tsconfig.json:
-//   "paths": { "@components/*": ["src/components/*"] }
-//
-// CONTRATO: mismas props que BaseLayout + `breadcrumbs?`.
-//   breadcrumbs = [{ label, href? }]. El componente Breadcrumbs los pinta y el
-//   JSON-LD BreadcrumbList lo emite buildSchema UNA sola vez (B3) — NO lo emite
-//   el componente Breadcrumbs, para evitar el doble BreadcrumbList (anti-patrón
-//   confirmado en BOMBERO y RENTADEILUMINACION).
-// ============================================================================
-
 import FAQWithContact from "@components/FAQWithContact.astro";
 import { completarFaq } from "@lib/faq";
 import BaseLayout from "./BaseLayout.astro";
@@ -33,7 +12,6 @@ import type { PageType, SchemaData } from "@lib/seo";
 
 export interface Props {
   title?: string;
-  /** Tripleta de keywords [kw1, kw2, kw3] (regla de metas). Ver KEYWORDS en site.ts. */
   keywords?: readonly string[];
   description?: string;
   canonical?: string;
@@ -41,67 +19,34 @@ export interface Props {
   pageType?: PageType;
   schemaData?: SchemaData;
   noindex?: boolean;
-  /**
-   * Migas de pan (para el componente visual). { label, href }.
-   * Si se omite o queda vacío, no se renderiza la barra ni el BreadcrumbList.
-   */
   breadcrumbs?: { label: string; href?: string }[];
+  faqEditorial?: boolean;
 }
 
-const { breadcrumbs = [], ...baseProps } = Astro.props;
-
-// Las migas alimentan el BreadcrumbList del schema (lo emite buildSchema UNA
-// sola vez, B3 — el componente Breadcrumbs NO debe emitir su propio JSON-LD).
-// El componente visual usa { label, href }; el schema usa { name, path }.
-// Normalización del BreadcrumbList (corrige el schema de 47 páginas, 2026-09-28):
-//  - «Inicio» se antepone UNA vez: si la página ya lo trae como primera miga, se omite.
-//  - La miga actual (sin href) apunta a la URL de la propia página, no a la home.
+const { breadcrumbs = [], faqEditorial = false, ...baseProps } = Astro.props;
 const currentPath = Astro.url.pathname;
 const schemaCrumbs = breadcrumbs.filter(
   (b, i) => !(i === 0 && (b.href === "/" || b.href === "")),
 );
 const agregarFaq = !baseProps.schemaData?.faqs && !["/404/", "/404", "/404.html", "/aviso-de-privacidad/"].includes(currentPath);
+const preguntas = baseProps.schemaData?.faqs;
 const schemaData: SchemaData = {
   ...(baseProps.schemaData ?? {}),
-  ...(agregarFaq || baseProps.schemaData?.faqs ? {faqs: completarFaq(baseProps.schemaData?.faqs)} : {}),
-  ...(breadcrumbs.length > 0
-    ? {
-        breadcrumbs: [
-          { name: "Inicio", path: "/" },
-          ...schemaCrumbs.map((b) => ({ name: b.label, path: b.href || currentPath })),
-        ],
-      }
-    : {}),
+  ...(agregarFaq || preguntas ? {faqs: faqEditorial && preguntas ? preguntas : completarFaq(preguntas)} : {}),
+  ...(breadcrumbs.length > 0 ? {
+    breadcrumbs: [
+      { name: "Inicio", path: "/" },
+      ...schemaCrumbs.map(b => ({ name: b.label, path: b.href || currentPath })),
+    ],
+  } : {}),
 };
 ---
-
 <BaseLayout {...baseProps} schemaData={schemaData}>
-  {/* Reenvío del slot 'head' hacia BaseLayout. Sin esta línea, una página que
-      extiende PageLayout NO puede inyectar nada en el <head> (preload de la
-      imagen LCP, <link rel="alternate"> del RSS, JSON-LD puntual): su
-      <Fragment slot="head"> se perdería aquí en silencio, sin error. */}
   <slot name="head" slot="head" />
-
-  {/* Descubrimiento del feed: lo declaran TODAS las páginas, no solo el blog.
-      Es la convención — un lector de RSS busca este <link> en la URL que le
-      pegues, sea la home o un artículo. Va aquí y no en BaseLayout porque el
-      feed es del sitio con chrome, y así el slot 'head' de arriba queda libre
-      para lo que cada página necesite. */}
-  <link
-    slot="head"
-    rel="alternate"
-    type="application/rss+xml"
-    title={`Blog de ${SITE.name}`}
-    href="/rss.xml"
-  />
-
-  {/* TopBar: barra utilitaria. Modo producción (sin `guia`). */}
+  <link slot="head" rel="alternate" type="application/rss+xml" title={`Blog de ${SITE.name}`} href="/rss.xml" />
   <TopBar />
   <Header />
-
-  {/* Barra de migas (entre header y contenido). Visual; el JSON-LD lo emite buildSchema. */}
   {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
-
   <main id="main-content">
     <slot />
     {agregarFaq && <div data-fwc-modulo>
@@ -110,7 +55,6 @@ const schemaData: SchemaData = {
         : <FAQWithContact />}
     </div>}
   </main>
-
   {Astro.slots.has("cierre") ? <Footer><slot name="cierre" slot="cierre" /></Footer> : <Footer />}
   <WhatsAppFloat />
 </BaseLayout>

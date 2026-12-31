@@ -1,4 +1,5 @@
 ---
+import SeleccionFichas from '@components/SeleccionFichas.astro';
 import Img from "@components/Img.astro";
 {/* ArticleLayout — artículo de blog (colección .mdx): hero, prose, sidebar compartido, FAQ, relacionados. L3 blog | Origen: BOMBERO (BlogMdxLayout) + EVENTECH (Article schema) */}
 
@@ -206,6 +207,7 @@ const waLink = waUrl(waMessage);
     variant="dark"
     centered={true}
   />
+  <SeleccionFichas contexto="articulo" clave={slug ?? ''} />
 </PageLayout>
 
 <style>

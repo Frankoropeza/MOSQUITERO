@@ -1,4 +1,5 @@
 ---
+import DirectorioFamilias from '@components/DirectorioFamilias.astro';
 // ============================================================================
 // cobertura/index.astro — COBERTURA (L2). Ruta: /cobertura
 // ----------------------------------------------------------------------------
@@ -389,6 +390,7 @@ const faqs: { question: string; answer: string }[] = [
 
   {/* ═══ 7) MENÚ DE GUÍAS ═══ */}
   <SectionMenu items={menuGuias} cta={menuGuiasCta} ariaLabel="Guías antes de agendar" />
+  <DirectorioFamilias modo="cobertura" />
 </PageLayout>
 
 <style>

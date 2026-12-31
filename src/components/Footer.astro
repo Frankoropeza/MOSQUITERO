@@ -1,4 +1,7 @@
 ---
+import { GRUPOS_PIEZA, GRUPOS, enlaceFamilia } from '@config/familias';
+import { piezas, hrefPieza } from '@lib/piezas';
+const usos = await piezas('usos');
 import Img from "@components/Img.astro";
 // Footer.astro — Footer profesional de 4 columnas con contacto enriquecido, sucursales, banda de certificaciones y bottom bar. ORIGEN: PROYECTORED/src/components/global/Footer.astro (el más completo: BRANCHES, schedule, badges de cobertura, todo desde config).
 // 100% data-driven desde config/site (SITE, CONTACT, BRANCHES?, PRODUCT_CATEGORIES, SERVICES, SECTORS, COVERAGE_STATES, waUrl, WA_MESSAGES). Pasa `certifications` por props (varían por negocio).
@@ -38,6 +41,10 @@ const WA_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentCol
 <footer class="footer" role="contentinfo">
   <div class="footer__cta"><slot name="cierre"><div class="container"><h2>¿Qué mosquitero cabe en tu ventana?</h2><a class="btn" href={waDefault} target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a></div></slot></div>
 
+  <nav class="container pie-familias" aria-label="Familias y usos">
+    <h2>Familias de mosquiteros</h2><ul>{(['tipos', ...GRUPOS_PIEZA] as const).map(id => <li><a href={enlaceFamilia(id)}>{GRUPOS[id].nombre}</a></li>)}</ul>
+    <h2>Por espacio</h2><ul>{usos.map(p => <li><a href={hrefPieza(p)}>{anchorText(hrefPieza(p))}</a></li>)}</ul>
+  </nav>
   <div class="footer__body">
     <div class="footer__grid">
 
@@ -184,6 +191,8 @@ const WA_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentCol
 </footer>
 
 <style>
+  .pie-familias ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.25rem 1rem;list-style:none;padding:0}
+  .pie-familias a {color:inherit;display:inline-flex;align-items:center;min-height:44px}
   .footer__cta:has(.container) { background: var(--c-accent); color: var(--c-primary); padding-block: var(--space-fluid-24-72); }
   .footer__contact-text { overflow-wrap: anywhere; min-width: 0; }
   .footer { --ft-white: var(--c-on-dark); --ft-text: var(--c-on-dark-muted); --ft-text-hover: var(--c-on-dark); --ft-bg: var(--c-primary); --ft-bg-cert: var(--c-primary); --ft-bg-bottom: var(--c-primary); --ft-border: var(--c-line-on-dark); --ft-accent: var(--c-accent); --ft-accent-dim: transparent;

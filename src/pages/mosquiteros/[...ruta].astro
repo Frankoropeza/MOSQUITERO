@@ -1,0 +1,22 @@
+---
+import FichaPieza from '@components/FichaPieza.astro';
+import PaginaFamilia from '@components/PaginaFamilia.astro';
+import { GRUPOS, indicesNuevos } from '@config/familias';
+import { hrefPieza, piezas } from '@lib/piezas';
+
+export async function getStaticPaths() {
+  const existentes = import.meta.glob('./*.astro');
+  const ruta = (url: string) => url.slice('/mosquiteros/'.length, -1);
+  const detalles = (await piezas()).filter(p =>
+    p.grupo !== 'mallas' && p.grupo !== 'refacciones' &&
+    !(p.grupo === 'usos' && `./${p.slug}.astro` in existentes)
+  ).map(pieza => ({ params: { ruta: ruta(hrefPieza(pieza)) }, props: { pieza } }));
+  return [
+    ...indicesNuevos.map(grupo => ({ params: { ruta: ruta(GRUPOS[grupo].base) }, props: { grupo } })),
+    ...detalles,
+  ];
+}
+const props = Astro.props;
+---
+{'pieza' in props && props.pieza ? <FichaPieza pieza={props.pieza} /> :
+  'grupo' in props && props.grupo && <PaginaFamilia grupo={props.grupo} />}

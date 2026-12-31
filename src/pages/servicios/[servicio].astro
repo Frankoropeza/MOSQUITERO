@@ -1,4 +1,5 @@
 ---
+import SeleccionFichas from '@components/SeleccionFichas.astro';
 import Img from "@components/Img.astro";
 // ============================================================================
 // servicios/[servicio].astro — FICHA DE SERVICIO (L4). Ruta: /servicios/<id>
@@ -414,6 +415,7 @@ const menuCta = { label: "Cotizar por WhatsApp", href: waUrl(waMsg), sub: "Cuén
   </section>
 
   <SectionMenu items={menuSecciones} cta={menuCta} ariaLabel="Secciones del sitio al terminar" />
+  <SeleccionFichas contexto="servicio" clave={svc.id} />
 </PageLayout>
 
 <script>

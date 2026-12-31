@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import { GRUPOS, GRUPOS_PIEZA, enlaceFamilia, type Familia } from '@config/familias';
+import { anchorText } from '@config/anchors';
+import { masBuscadas, piezas } from '@lib/piezas';
+import TarjetaPieza from './TarjetaPieza.astro';
+import ProductCard from './ProductCard.astro';
+interface Props { modo: 'catalogo' | 'portada' | 'cobertura' }
+const { modo } = Astro.props;
+const todas = await piezas();
+const tipos = (await getCollection('productos')).map(e => e.data).sort((a,b) => a.order-b.order);
+const familias: Familia[] = ['tipos', ...GRUPOS_PIEZA];
+---
+{modo === 'catalogo' ? (
+  <section class="section" data-catalogo><div class="container">
+    <h2>Catálogo por familia</h2>
+    <div data-controles hidden>
+      <label>Buscar en el catálogo <input type="search" data-busqueda /></label>
+      <label>Familia <select data-selector><option value="">Todas las familias</option>
+        {familias.map(id => <option value={id}>{GRUPOS[id].nombre}</option>)}
+      </select></label>
+      <button type="button" data-limpiar>Quitar filtros</button>
+      <p role="status" data-estado></p>
+    </div>
+    {familias.map(id => <section data-grupo={id} id={`familia-${id}`}>
+      <h3>{GRUPOS[id].nombre}</h3><p>{GRUPOS[id].descripcion}</p>
+      {id !== 'tipos' && id !== 'usos' && <a href={enlaceFamilia(id)}>{anchorText(enlaceFamilia(id))}</a>}
+      <div class="reticula reticula--cuatro">
+        {id === 'tipos' ? tipos.map(p => <div data-resultado>
+          <ProductCard title={anchorText(p.href)} href={p.href} description={p.blurb} image={p.image} imageAlt={p.imageAlt}/>
+        </div>) : todas.filter(p => p.grupo === id).map(p => <div data-resultado><TarjetaPieza pieza={p}/></div>)}
+      </div>
+    </section>)}
+    <script is:inline defer src="/js/catalogo-familias.js"></script>
+  </div></section>
+) : (
+  <>
+    <section class="section" id="familias"><div class="container">
+      <h2>Familias de mosquiteros</h2>
+      <div class="reticula reticula--cuatro">{familias.map(id => {
+        const f = GRUPOS[id];
+        return <ProductCard title={f.nombre} href={enlaceFamilia(id)} ctaLabel={f.nombre}
+          description={f.descripcion} image={f.foto} imageAlt={f.nombre} ilustrativa={id !== 'usos' && id !== 'tipos'}/>;
+      })}</div>
+    </div></section>
+    <section class="section" id="mas-buscado"><div class="container">
+      <h2>Lo más buscado</h2>
+      <div class="reticula reticula--cuatro">{masBuscadas(todas).map(p => <TarjetaPieza pieza={p}/>)}</div>
+    </div></section>
+  </>
+)}
+<style>
+  [hidden] {display:none!important}
+  [data-controles]:not([hidden]) {display:flex;flex-wrap:wrap;align-items:end;gap:1rem}
+  label {display:grid;gap:.25rem;max-width:100%;min-width:0}
+  input,select,button {min-height:44px;max-width:100%;font:inherit}
+  [data-estado] {flex-basis:100%}
+  [data-grupo] {margin-block:var(--sp-6);scroll-margin-top:var(--header-height)}
+  [data-grupo]>a {display:inline-flex;align-items:center;min-height:44px}
+  [data-resultado] {min-width:0}
+</style>
