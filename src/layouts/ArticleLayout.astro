@@ -320,13 +320,15 @@ const waLink = waUrl(waMessage);
     .post__header { padding-top: var(--sp-10); }
     .post__body { grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem); gap: var(--sp-10); }
     /* El sticky lo pone la PÁGINA (aquí), no BlogSidebar: un componente que se
-       posiciona a sí mismo no se puede reutilizar en otra retícula. El offset
-       descuenta la altura COMPACTA del header (su estado pegado).
+       posiciona a sí mismo no se puede reutilizar en otra retícula.
        :global() es obligatorio — .bsb es una clase de OTRO componente y el scope
        de este <style> no la alcanza. */
     .post__body > :global(.bsb) {
       position: sticky;
-      top: calc(var(--header-height) + var(--sp-4));
+      /* La barra es más alta que la pantalla: se pega por abajo para que el
+         banner del final acompañe la lectura. */
+      align-self: end;
+      bottom: var(--sp-4);
     }
   }
 </style>

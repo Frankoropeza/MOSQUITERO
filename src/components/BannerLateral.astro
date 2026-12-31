@@ -1,0 +1,71 @@
+---
+// Banner de la barra lateral: foto completa, una idea y un solo enlace a otra
+// página del sitio. Se mueve una vez al entrar en pantalla; sin JavaScript o con
+// movimiento reducido queda completo y quieto. Datos en src/data/banners-laterales.ts.
+import Img from './Img.astro';
+import { elegirBanner } from '../data/banners-laterales';
+
+interface Props {
+  /** Destinos que la página ya muestra cerca y no conviene repetir. */
+  excluir?: string[];
+}
+
+const { excluir = [] } = Astro.props;
+const b = elegirBanner(Astro.url.pathname, excluir);
+---
+
+{b && (
+  <div class="banl" data-banner-lateral>
+    <div class="banl__caja">
+      <picture class="banl__foto">
+        <source media="(min-width: 640px) and (max-width: 1023px)" srcset={`/images/banners/banner-${b.id}-h.avif`} width="1200" height="600" />
+        <Img src={`/images/banners/banner-${b.id}-v.avif`} alt={b.alt} sizes="(min-width: 640px) 24rem, 100vw" />
+      </picture>
+      <span class="banl__velo" aria-hidden="true"></span>
+      <span class="banl__malla" aria-hidden="true"></span>
+      <div class="banl__txt">
+        <p class="banl__t">{b.titular}</p>
+        <p class="banl__s">{b.apoyo}</p>
+        <a class="banl__a" href={b.href}>{b.ancla}<i aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+)}
+
+<script is:inline src="/js/banner-lateral.js" defer></script>
+
+<style>
+  .banl { container: banl / inline-size; }
+  .banl__caja { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 30rem; border-radius: 0; background: var(--c-primary); color: #fff; }
+  .banl__foto, .banl__foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .banl__foto { z-index: -2; }
+  .banl__foto img { object-fit: cover; object-position: 50% 0; max-width: none; border-radius: 0; }
+  .banl__velo { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(11 19 14 / 0.95) 0, rgb(11 19 14 / 0.82) 36%, rgb(11 19 14 / 0) 68%); }
+  .banl__t { margin: 0; font-family: var(--font-heading); font-size: 2rem; font-weight: 600; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; color: #fff; }
+  @container banl (min-width: 20rem) { .banl__t { font-size: 2.375rem; } }
+  .banl__s { margin: 0; font-size: 1rem; line-height: 1.45; text-wrap: pretty; color: #fff; }
+  .banl .banl__a { display: inline-flex; align-items: center; gap: .6em; min-height: 48px; font-size: 1rem; line-height: 1.2; font-weight: 700; text-decoration: none; }
+  .banl__a::after { content: ''; position: absolute; inset: 0; }
+  .banl__a i { flex: none; width: 1.1em; height: .7em; background: currentColor; clip-path: polygon(0 42%, 72% 42%, 50% 8%, 62% 0, 100% 50%, 62% 100%, 50% 92%, 72% 58%, 0 58%); }
+  .banl__caja:has(.banl__a:focus-visible) { outline: 3px solid var(--c-primary); outline-offset: 3px; }
+  .banl .banl__a:focus-visible { outline: none; }
+  .banl__malla { position: absolute; inset: 0; z-index: -2; pointer-events: none; border: solid #c9ccc8; border-width: 0 0 0 14px; background: repeating-linear-gradient(0deg, rgb(20 26 22 / .55) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgb(20 26 22 / .55) 0 1px, transparent 1px 4px), rgb(20 26 22 / .3); transform: translateX(104%); }
+  .banl__txt { margin-top: auto; padding: 1.25rem; display: grid; justify-items: start; gap: .75rem; }
+  .banl .banl__a, .banl .banl__a:hover { padding: .7em 1.1em; background: var(--c-accent); color: var(--c-ink); }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    @container banl (min-width: 34rem) {
+      .banl__caja { min-height: 23rem; justify-content: center; }
+      .banl__velo { background: linear-gradient(90deg, rgb(11 19 14 / .94) 0, rgb(11 19 14 / .76) 44%, rgb(11 19 14 / 0) 76%); }
+      .banl__txt { margin-block: auto; max-width: 26rem; padding: 2rem; }
+    }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .banl__a i { transition: transform .25s; }
+    .banl__caja:hover .banl__a i { transform: translateX(5px); }
+    /* La hoja del mosquitero corre hacia un lado. */
+    .espera .banl__malla { animation: banl-corre 2.2s .3s cubic-bezier(.5, 0, .2, 1) backwards; }
+    .espera :is(.banl__malla) { animation-play-state: paused !important; }
+    .va :is(.banl__malla) { animation-play-state: running !important; }
+  }
+  @keyframes banl-corre { from { transform: none; } }
+</style>

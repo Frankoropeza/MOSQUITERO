@@ -1,5 +1,7 @@
 ---
+import BannerLateral from "@components/BannerLateral.astro";
 import Img from "@components/Img.astro";
+import { elegirBanner } from "../data/banners-laterales";
 import { getCollection } from "astro:content";
 import { BLOG_CATEGORIES, PRODUCT_CATEGORIES, WA_MESSAGES, waUrl } from "@config/site";
 import { tagLabel } from "@config/tags";
@@ -33,6 +35,8 @@ const catalogo = PRODUCT_CATEGORIES.flatMap((categoria) => {
 // Orden por volumen de búsqueda (Ahrefs): primero las categorías con más demanda.
 const rango = (href: string) => { const i = (PRIORIDAD_ENLACES as readonly string[]).indexOf(href); return i === -1 ? 99 : i; };
 catalogo.sort((a, b) => rango(a.href) - rango(b.href));
+// El tipo que ya anuncia el banner no se repite en la lista.
+const destino = currentSlug ? elegirBanner(Astro.url.pathname)?.href : undefined;
 const waLink = waUrl(waMessage);
 ---
 
@@ -65,7 +69,7 @@ const waLink = waUrl(waMessage);
   <section class="bsb__w" aria-labelledby="bsb-catalogo">
     <h2 class="bsb__title" id="bsb-catalogo">Tipos de mosquitero</h2>
     <ul class="bsb__list" role="list">
-      {catalogo.map((categoria) => <li><a class="bsb__link-icon" href={categoria.href}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={navIcon(categoria.icon)} /><span>{anchorText(categoria.href)}</span><span class="bsb__price">desde {formatearPrecio(categoria.precio)}</span></a></li>)}
+      {catalogo.filter((categoria) => categoria.href !== destino).map((categoria) => <li><a class="bsb__link-icon" href={categoria.href}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={navIcon(categoria.icon)} /><span>{anchorText(categoria.href)}</span><span class="bsb__price">desde {formatearPrecio(categoria.precio)}</span></a></li>)}
     </ul>
   </section>
 
@@ -75,6 +79,9 @@ const waLink = waUrl(waMessage);
       {tags.map((tag) => <li><a class:list={["bsb__tag", { "is-active": currentTags.includes(tag) }]} href={`/blog/tag/${tag}/`}>{tagLabel(tag)}</a></li>)}
     </ul>
   </section>}
+
+  {/* Solo en artículos: los listados ya son una lista de enlaces. */}
+  {currentSlug && <BannerLateral />}
 </aside>
 
 <style>

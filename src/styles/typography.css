@@ -202,6 +202,9 @@
 }
 .prosa tbody tr:last-child td { border-bottom: 0; }
 
+/* Tabla más ancha que la columna: scroll horizontal en vez de desbordar. */
+.prosa .tabla-prosa { overflow-x: auto; }
+
 /* ── Código ── */
 .prosa code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -247,7 +250,5 @@
   .prosa { font-size: var(--text-base); }
   .prosa > p:first-child { font-size: var(--text-lg); }
   .prosa h2 { margin-top: var(--sp-6); }
-  /* Tabla ancha en pantalla estrecha: scroll horizontal en vez de desbordar. */
-  .prosa .tabla-prosa { overflow-x: auto; }
   .prosa .tabla-prosa table { white-space: nowrap; }
 }
